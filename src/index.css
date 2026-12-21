@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+  StayNear design tokens.
+  Taken from the supplied references: deep navy for brand, labels and active tabs;
+  coral for primary actions; peach for soft actions and banners; lavender for info bars.
+  Coral shades were darkened slightly where they carry text so they pass WCAG AA (4.5:1).
+*/
+@theme {
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand navy */
+  --color-navy-950: #0f0e47;
+  --color-navy-900: #13115a;
+  --color-navy-800: #1b1a75; /* logo, meta labels, prices */
+  --color-navy-700: #2b2a8f;
+  --color-navy-600: #4442a8;
+  --color-lavender: #ecebfa; /* info bars, incoming chat bubbles (mobile) */
+  --color-lavender-strong: #dcdaf5;
+
+  /* Coral actions */
+  --color-coral-400: #f37b78;
+  --color-coral-500: #ef5350; /* decorative only: pins, icons, dots */
+  --color-coral-600: #d63b37; /* filled buttons (white text 4.6:1) */
+  --color-coral-700: #c8322e; /* text links on white (5.3:1) */
+  --color-coral-800: #b42b27; /* text on peach (5.3:1) */
+  --color-peach: #fce6de; /* soft buttons, banners, outgoing highlights */
+  --color-peach-strong: #f9d6ca;
+
+  /* Neutrals */
+  --color-ink: #1a1a24;
+  --color-ink-soft: #3a3a46;
+  --color-muted: #6b6b76; /* secondary text (5.2:1 on white) */
+  --color-line: #e6e6ea;
+  --color-line-strong: #d6d6dc;
+  --color-page: #f6f6f7;
+  --color-surface: #ffffff;
+
+  /* Status */
+  --color-success: #187a45;
+  --color-success-soft: #e3f4ea;
+  --color-danger: #c62828;
+  --color-danger-soft: #fdecec;
+  --color-warning: #a35f00;
+  --color-warning-soft: #fff3dc;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-card: 0 1px 2px rgb(20 20 50 / 0.04), 0 4px 14px rgb(20 20 50 / 0.06);
+  --shadow-raised: 0 2px 6px rgb(20 20 50 / 0.06), 0 12px 32px rgb(20 20 50 / 0.1);
+  --shadow-bar: 0 -1px 0 rgb(20 20 50 / 0.06), 0 -6px 20px rgb(20 20 50 / 0.05);
+
+  --breakpoint-xs: 26rem;
+
+  /* Motion: one easing for things settling into place, one for panels that slide. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    /* Keeps focused controls and #anchors clear of the sticky header. */
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    font-feature-settings: 'ss01' on;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy-700);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-lavender-strong);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@layer base {
+  /*
+    Content fades in when it first appears: a new page under <main>, or a list or form
+    replacing its loading state inside a dashboard ([data-reveal]). Updates to content
+    that is already on screen don't animate. Opacity only under <main>, so fixed bars
+    inside a page never shift while it fades.
+  */
+  main > * {
+    transition: opacity 280ms var(--ease-smooth);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  [data-reveal] > * {
+    transition:
+      opacity 280ms var(--ease-smooth),
+      translate 360ms var(--ease-smooth);
+    @starting-style {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  /* Photos fade in once decoded instead of popping in line by line (see ui/img.tsx). */
+  img[data-fade] {
+    opacity: 0;
+    transition: opacity 320ms var(--ease-smooth);
+  }
+  img[data-fade][data-loaded] {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  40% {
+    scale: 1.25;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* Placeholder blocks with a soft light passing over them. */
+@utility shimmer {
+  background-color: var(--color-line);
+  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.55) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Waits before showing, so loads that finish quickly never flash a spinner. */
+@utility appear-delayed {
+  animation: appear 240ms var(--ease-smooth) 350ms both;
+}
+
+@utility animate-pop {
+  animation: pop 320ms var(--ease-smooth);
+}
+
+@utility meta-label {
+  /* The small uppercase navy line above titles: "APARTMENT • 24 m² • 3 ROOMS" */
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-navy-800);
+}
+
+@utility field-label {
+  /* Uppercase grey labels used in detail tables: "BUDGET", "SECURITY DEPOSIT" */
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

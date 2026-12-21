@@ -1,0 +1,34 @@
+import { Link } from 'react-router'
+import { Logo } from '@/components/common/Logo'
+import { ROUTES } from '@/constants/routes'
+
+const YEAR = new Date().getFullYear()
+
+const LINKS = [
+  { label: 'Explore', to: ROUTES.explore },
+  { label: 'About', to: ROUTES.about },
+  { label: 'Questions', to: ROUTES.faq },
+  { label: 'Contact', to: ROUTES.contact },
+]
+
+/** Footer from the references: logo, a short link row, and the right-hand block. */
+export function Footer() {
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:px-6 md:py-10">
+        <Logo size="lg" />
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2 md:ml-10">
+          {LINKS.map((link) => (
+            <Link key={link.to} to={link.to} className="text-sm text-ink transition-colors duration-150 hover:text-coral-700">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <p className="text-sm text-muted md:ml-auto md:text-right">
+          Find a place. Feel at home.
+          <br />© {YEAR} StayNear Philippines
+        </p>
+      </div>
+    </footer>
+  )
+}
