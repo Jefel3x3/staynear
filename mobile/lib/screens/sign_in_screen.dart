@@ -14,7 +14,11 @@ import '../widgets/logo.dart';
 /// PHASE 1 VERSION: only the demo accounts, so the renting and owner tabs can be tried.
 /// Phase 3 adds email sign-in, sign-up and password reset above this block.
 class SignInScreen extends ConsumerStatefulWidget {
-  const SignInScreen({super.key});
+  const SignInScreen({super.key, this.returnTo});
+
+  /// Where the person was when they were asked to sign in, e.g. a listing they tried
+  /// to save. They go back there afterwards.
+  final String? returnTo;
 
   @override
   ConsumerState<SignInScreen> createState() => _SignInScreenState();
@@ -39,10 +43,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       final demo = await db.auth.listDemoAccounts();
       final user = demo.firstWhere((u) => role == 'owner' ? u.ownerEnabled : !u.ownerEnabled);
       await ref.read(sessionProvider.notifier).signInAsDemo(user.id);
+      // The router refreshes for the new session on the next frame; navigating before
+      // that would be undone by the refresh.
+      await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
       final session = ref.read(sessionProvider);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Welcome back, ${session.user!.firstName}')));
-      context.go(session.workspace == Workspace.owner ? Routes.ownerHome : Routes.explore);
+      final back = widget.returnTo;
+      if (back != null && back.startsWith('/') && context.canPop()) {
+        context.pop();
+      } else if (back != null && back.startsWith('/')) {
+        context.go(back);
+      } else {
+        context.go(session.workspace == Workspace.owner ? Routes.ownerHome : Routes.explore);
+      }
     } on ServiceException catch (e) {
       setState(() {
         _error = e.message;

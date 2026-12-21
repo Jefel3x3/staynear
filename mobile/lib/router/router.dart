@@ -5,8 +5,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 import '../models/enums.dart';
+import '../screens/explore_screen.dart';
+import '../screens/map_screen.dart';
 import '../screens/menu_screen.dart';
 import '../screens/placeholder_screen.dart';
+import '../screens/property_screen.dart';
 import '../screens/sign_in_screen.dart';
 import '../state/session.dart';
 import '../widgets/app_shell.dart';
@@ -64,17 +67,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell, tabs: _renterTabs),
         branches: [
-          _branch(
-            Routes.explore,
-            () => const PlaceholderScreen(
-              title: 'Search',
-              icon: LucideIcons.search,
-              phase: 2,
-              description: 'Listings, filters, the map and listing details are next.',
-              isTabRoot: true,
-              showLogo: true,
-            ),
-          ),
+          _branch(Routes.explore, () => const ExploreScreen()),
           _branch(
             Routes.saved,
             () => const SignInGate(
@@ -146,11 +139,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           _branch(Routes.ownerMenu, () => const MenuScreen()),
         ],
       ),
-      GoRoute(path: Routes.signIn, builder: (context, state) => const SignInScreen()),
+      GoRoute(
+        path: Routes.signIn,
+        builder: (context, state) => SignInScreen(returnTo: state.uri.queryParameters['from']),
+      ),
       _soon(Routes.register, 'Sign up', LucideIcons.userPlus, 3, 'Create an account with your name and email.'),
       _soon(Routes.forgotPassword, 'Password reset', LucideIcons.keyRound, 3, 'Get a link to choose a new password.'),
-      _soon(Routes.map, 'Map view', LucideIcons.map, 2, 'Listings on a map, near your school or work.'),
-      _soon('/properties/:id', 'Listing details', LucideIcons.house, 2, 'Photos, rooms, prices and house rules.'),
+      GoRoute(path: Routes.map, builder: (context, state) => const MapScreen()),
+      GoRoute(
+        path: '/properties/:id',
+        builder: (context, state) =>
+            PropertyScreen(id: state.pathParameters['id']!, openInquiry: state.uri.queryParameters['inquire'] == '1'),
+      ),
       _soon('/chat/:id', 'Chat', LucideIcons.messageSquare, 6, 'Your conversation with the owner or renter.'),
       _soon(Routes.notifications, 'Notifications', LucideIcons.bell, 6, 'Replies, inquiry updates and listing news.'),
       _soon(

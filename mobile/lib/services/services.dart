@@ -10,22 +10,47 @@ import '../models/places.dart';
 import 'contracts.dart';
 import 'mock/demo_db.dart';
 import 'mock/mock_auth.dart';
+import 'mock/mock_lists.dart';
+import 'mock/mock_properties.dart';
 import 'mock/mock_settings.dart';
+import 'mock/mock_users.dart';
 
 class Services {
-  const Services({required this.auth, required this.settings, required this.places});
+  const Services({
+    required this.auth,
+    required this.users,
+    required this.properties,
+    required this.favorites,
+    required this.recentlyViewed,
+    required this.reviews,
+    required this.settings,
+    required this.places,
+  });
 
-  factory Services.demo(DemoDb db) =>
-      Services(auth: MockAuthService(db), settings: MockSettingsService(db), places: db.places);
+  factory Services.demo(DemoDb db) => Services(
+    auth: MockAuthService(db),
+    users: MockUserService(db),
+    properties: MockPropertyService(db),
+    favorites: MockFavoriteService(db),
+    recentlyViewed: MockRecentlyViewedService(db),
+    reviews: MockReviewService(db),
+    settings: MockSettingsService(db),
+    places: db.places,
+  );
 
   final AuthService auth;
+  final UserService users;
+  final PropertyService properties;
+  final FavoriteService favorites;
+  final RecentlyViewedService recentlyViewed;
+  final ReviewService reviews;
   final SettingsService settings;
 
   /// Cities and landmarks for suggestions. Bundled with the app, not fetched.
   final Places places;
 
-  // Properties, favorites, inquiries, messaging and notifications are added in the
-  // phases that build their screens.
+  // Inquiries, messaging and notifications are added in the phases that build their
+  // screens.
 }
 
 /// Set in `main.dart` once the demo data has loaded.

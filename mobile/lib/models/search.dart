@@ -46,7 +46,41 @@ class PropertyFilters {
   final NearbyQuery? near;
 
   static const empty = PropertyFilters();
+
+  /// Pass `null` to clear an optional field: `copyWith(city: null)`. Leave it out to keep it.
+  PropertyFilters copyWith({
+    String? query,
+    Object? province = _keep,
+    Object? city = _keep,
+    Set<PropertyType>? types,
+    Object? minPrice = _keep,
+    Object? maxPrice = _keep,
+    Set<RoomType>? roomTypes,
+    Set<Amenity>? amenities,
+    bool? availableOnly,
+    Set<Furnishing>? furnishing,
+    Object? gender = _keep,
+    Object? near = _keep,
+  }) => PropertyFilters(
+    query: query ?? this.query,
+    province: province == _keep ? this.province : province as String?,
+    city: city == _keep ? this.city : city as String?,
+    types: types ?? this.types,
+    minPrice: minPrice == _keep ? this.minPrice : minPrice as int?,
+    maxPrice: maxPrice == _keep ? this.maxPrice : maxPrice as int?,
+    roomTypes: roomTypes ?? this.roomTypes,
+    amenities: amenities ?? this.amenities,
+    availableOnly: availableOnly ?? this.availableOnly,
+    furnishing: furnishing ?? this.furnishing,
+    gender: gender == _keep ? this.gender : gender as GenderPolicy?,
+    near: near == _keep ? this.near : near as NearbyQuery?,
+  );
+
+  /// Every filter cleared, keeping the text query.
+  PropertyFilters cleared() => PropertyFilters(query: query);
 }
+
+const _keep = Object();
 
 class PropertySearchParams {
   const PropertySearchParams({

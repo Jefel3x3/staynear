@@ -73,11 +73,12 @@ class FieldLabel extends StatelessWidget {
   );
 }
 
-/// A small coral bubble with an unread count.
+/// A small coral bubble with an unread count (navy for filter counts).
 class CountBubble extends StatelessWidget {
-  const CountBubble(this.count, {super.key});
+  const CountBubble(this.count, {super.key, this.color = AppColors.coral600});
 
   final int count;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +87,7 @@ class CountBubble extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 20),
       height: 20,
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: BoxDecoration(color: AppColors.coral600, borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(10)),
       alignment: Alignment.center,
       child: Text(
         count > 99 ? '99+' : '$count',

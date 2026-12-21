@@ -11,13 +11,16 @@ import 'logo.dart';
 /// The top bar of each tab's first screen: the logo or a title, then the notification
 /// bell for signed-in people or a sign-in link for guests, as on the website.
 class TabHeader extends ConsumerWidget implements PreferredSizeWidget {
-  const TabHeader({super.key, this.title, this.showSignIn = true});
+  const TabHeader({super.key, this.title, this.showSignIn = true, this.actions = const []});
 
   /// Null shows the StayNear logo.
   final String? title;
 
   /// Off on screens whose content already offers signing in.
   final bool showSignIn;
+
+  /// Extra buttons before the bell, e.g. the list or cards switch on Search.
+  final List<Widget> actions;
 
   @override
   Size get preferredSize => const Size.fromHeight(56);
@@ -30,6 +33,7 @@ class TabHeader extends ConsumerWidget implements PreferredSizeWidget {
       title: title == null ? const Logo() : Text(title!, style: Theme.of(context).textTheme.headlineSmall),
       shape: const Border(bottom: BorderSide(color: AppColors.line)),
       actions: [
+        ...actions,
         if (session.isSignedIn)
           IconButton(
             tooltip: 'Notifications',

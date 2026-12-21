@@ -322,6 +322,40 @@ class Property {
 
   bool get isVerified => verificationStatus == VerificationStatus.verified;
 
+  /// Room types this place offers, in the standard order.
+  List<RoomType> get roomTypes {
+    final set = {for (final r in rooms) r.type};
+    return [
+      for (final t in RoomType.values)
+        if (set.contains(t)) t,
+    ];
+  }
+
+  Property copyWith({int? viewCount}) => Property(
+    id: id,
+    ownerId: ownerId,
+    name: name,
+    type: type,
+    category: category,
+    description: description,
+    location: location,
+    terms: terms,
+    rooms: rooms,
+    amenities: amenities,
+    rules: rules,
+    photos: photos,
+    floorAreaSqm: floorAreaSqm,
+    genderPolicy: genderPolicy,
+    furnishing: furnishing,
+    status: status,
+    verificationStatus: verificationStatus,
+    rejectionReason: rejectionReason,
+    reportCount: reportCount,
+    viewCount: viewCount ?? this.viewCount,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+  );
+
   factory Property.fromJson(Json json) => Property(
     id: json['id'] as String,
     ownerId: json['ownerId'] as String,
