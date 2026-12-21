@@ -1,0 +1,3263 @@
+{
+ "exportedAt": "2026-12-21T13:46:17.843Z",
+ "demo": {
+  "ids": {
+   "renter": "u-andrea",
+   "owner": "u-ramon",
+   "admin": "u-admin"
+  },
+  "password": "staynear-demo"
+ },
+ "users": [
+  {
+   "phoneNumber": "+63 917 555 0142",
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": {
+    "budgetMonthly": 6000,
+    "occupation": "student",
+    "occupationDetail": "BS Nursing, 3rd year",
+    "schoolOrWorkplace": "University of San Carlos",
+    "preferredMoveIn": "2027-01-11T13:46:17.773Z",
+    "occupants": 1,
+    "presentation": "I study nursing at USC Talamban and do hospital duty some mornings, so I keep early hours. I am quiet, tidy and happy to follow house rules. My parents will pay the deposit.",
+    "certified": true
+   },
+   "emailVerified": true,
+   "id": "u-andrea",
+   "fullName": "Andrea Villanueva",
+   "email": "andrea.demo@staynear.test",
+   "city": "Cebu City",
+   "createdAt": "2026-08-03T13:46:17.773Z",
+   "updatedAt": "2026-12-18T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": "+63 918 555 0199",
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": true,
+   "ownerVerificationStatus": "verified",
+   "isAdmin": false,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-ramon",
+   "fullName": "Ramon Dela Cruz",
+   "email": "ramon.demo@staynear.test",
+   "city": "Cebu City",
+   "createdAt": "2025-10-27T13:46:17.773Z",
+   "updatedAt": "2026-12-09T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": true,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-admin",
+   "fullName": "Kim Santos",
+   "email": "kim.admin@staynear.test",
+   "city": "Quezon City",
+   "createdAt": "2025-04-30T13:46:17.773Z",
+   "updatedAt": "2026-12-20T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": true,
+   "ownerVerificationStatus": "verified",
+   "isAdmin": false,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-teresita",
+   "fullName": "Teresita Ong",
+   "email": "teresita.demo@staynear.test",
+   "city": "Tagbilaran City",
+   "createdAt": "2025-12-06T13:46:17.773Z",
+   "updatedAt": "2026-11-21T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": true,
+   "ownerVerificationStatus": "verified",
+   "isAdmin": false,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-jun",
+   "fullName": "Jun Bacalso",
+   "email": "jun.demo@staynear.test",
+   "city": "Quezon City",
+   "createdAt": "2026-02-24T13:46:17.773Z",
+   "updatedAt": "2026-12-12T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": true,
+   "ownerVerificationStatus": "pending",
+   "isAdmin": false,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-liza",
+   "fullName": "Liza Mercado",
+   "email": "liza.demo@staynear.test",
+   "city": "Davao City",
+   "createdAt": "2026-12-01T13:46:17.773Z",
+   "updatedAt": "2026-12-19T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": true,
+   "ownerVerificationStatus": "pending",
+   "isAdmin": false,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-marco",
+   "fullName": "Marco Lim",
+   "email": "marco.demo@staynear.test",
+   "city": "Baguio",
+   "createdAt": "2026-12-10T13:46:17.773Z",
+   "updatedAt": "2026-12-20T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": "+63 917 555 0167",
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": {
+    "budgetMonthly": 9000,
+    "occupation": "employed",
+    "occupationDetail": "Customer support, night shift",
+    "schoolOrWorkplace": "Cebu IT Park",
+    "preferredMoveIn": "2026-12-31T13:46:17.773Z",
+    "occupants": 1,
+    "presentation": "I work nights at IT Park and sleep during the day, so a quiet room matters most to me. I have rented in Lahug for two years and can share a reference from my last landlord.",
+    "certified": true
+   },
+   "emailVerified": true,
+   "id": "u-paolo",
+   "fullName": "Paolo Reyes",
+   "email": "paolo.demo@staynear.test",
+   "city": "Cebu City",
+   "createdAt": "2026-09-17T13:46:17.773Z",
+   "updatedAt": "2026-12-17T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": "+63 927 555 0123",
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": {
+    "budgetMonthly": 4500,
+    "occupation": "student",
+    "occupationDetail": "BS Accountancy, 1st year",
+    "schoolOrWorkplace": "University of San Carlos",
+    "preferredMoveIn": "2027-01-20T13:46:17.773Z",
+    "occupants": 1,
+    "presentation": "First year in Cebu, coming from Ormoc. Looking for a female-only boarding house close to campus. My mother will visit to check the place before I move in.",
+    "certified": false
+   },
+   "emailVerified": true,
+   "id": "u-mika",
+   "fullName": "Mika Fernandez",
+   "email": "mika.demo@staynear.test",
+   "city": "Cebu City",
+   "createdAt": "2026-12-06T13:46:17.773Z",
+   "updatedAt": "2026-12-06T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": "+63 905 555 0188",
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": {
+    "budgetMonthly": 14000,
+    "occupation": "self-employed",
+    "occupationDetail": "Freelance video editor",
+    "schoolOrWorkplace": "Works from home",
+    "preferredMoveIn": "2027-01-04T13:46:17.773Z",
+    "occupants": 2,
+    "presentation": "My partner and I need a studio or one-bedroom with reliable Wi-Fi because I edit from home. We are both non-smokers with no pets.",
+    "certified": true
+   },
+   "emailVerified": true,
+   "id": "u-joshua",
+   "fullName": "Joshua Tan",
+   "email": "joshua.demo@staynear.test",
+   "city": "Cebu City",
+   "createdAt": "2026-10-22T13:46:17.773Z",
+   "updatedAt": "2026-12-15T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": "+63 939 555 0104",
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": {
+    "budgetMonthly": 7500,
+    "occupation": "student",
+    "occupationDetail": "BS Architecture, 4th year",
+    "schoolOrWorkplace": "University of the Philippines Diliman",
+    "preferredMoveIn": "2026-12-28T13:46:17.773Z",
+    "occupants": 1,
+    "presentation": "Thesis year, so I need a desk and good light. Happy with a shared room if it is quiet.",
+    "certified": false
+   },
+   "emailVerified": true,
+   "id": "u-bea",
+   "fullName": "Bea Lim",
+   "email": "bea.demo@staynear.test",
+   "city": "Quezon City",
+   "createdAt": "2026-11-18T13:46:17.773Z",
+   "updatedAt": "2026-11-18T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "suspended",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": null,
+   "emailVerified": true,
+   "id": "u-carlo",
+   "fullName": "Carlo Aquino",
+   "email": "carlo.demo@staynear.test",
+   "city": "Manila",
+   "createdAt": "2026-10-12T13:46:17.773Z",
+   "updatedAt": "2026-12-16T13:46:17.773Z"
+  },
+  {
+   "phoneNumber": null,
+   "avatarUrl": null,
+   "accountStatus": "active",
+   "ownerEnabled": false,
+   "ownerVerificationStatus": "unverified",
+   "isAdmin": false,
+   "renterProfile": {
+    "budgetMonthly": 3500,
+    "occupation": "student",
+    "occupationDetail": "BS Education, 2nd year",
+    "schoolOrWorkplace": "Bohol Island State University",
+    "preferredMoveIn": "2027-02-04T13:46:17.773Z",
+    "occupants": 1,
+    "presentation": "Looking for a bedspace near BISU for next semester.",
+    "certified": false
+   },
+   "emailVerified": false,
+   "id": "u-nina",
+   "fullName": "Nina Robles",
+   "email": "nina.demo@staynear.test",
+   "city": "Tagbilaran City",
+   "createdAt": "2026-12-17T13:46:17.773Z",
+   "updatedAt": "2026-12-17T13:46:17.773Z"
+  }
+ ],
+ "properties": [
+  {
+   "reportCount": 0,
+   "viewCount": 1284,
+   "rejectionReason": null,
+   "id": "sn-001",
+   "ownerId": "u-ramon",
+   "name": "Casa Talamban Boarding House",
+   "type": "boarding-house",
+   "category": "students",
+   "description": "A three-storey boarding house a five-minute walk from the USC Talamban gate. Each floor has its own study area and shared bathroom, and the ground floor has a kitchen you can use until 9 PM. A caretaker lives on site.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Cebu",
+    "city": "Cebu City",
+    "barangay": "Talamban",
+    "street": "18 Pope John Paul II Ave",
+    "landmark": "5 min walk to USC Talamban",
+    "lat": 10.3549,
+    "lng": 123.9112
+   },
+   "terms": {
+    "monthlyRent": 3500,
+    "securityDeposit": 3500,
+    "advancePayment": 3500,
+    "minimumStayMonths": 5
+   },
+   "rooms": [
+    {
+     "id": "r-1",
+     "name": "Bedspace 2A",
+     "type": "bedspace",
+     "price": 3500,
+     "capacity": 4,
+     "occupied": 2,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-2",
+     "name": "Bedspace 2B",
+     "type": "bedspace",
+     "price": 3500,
+     "capacity": 4,
+     "occupied": 3,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-3",
+     "name": "Private 3A",
+     "type": "private",
+     "price": 6000,
+     "capacity": 1,
+     "occupied": 1,
+     "amenities": [
+      "electric-fan",
+      "furnished"
+     ],
+     "status": "full"
+    },
+    {
+     "id": "r-4",
+     "name": "Private 3B (aircon)",
+     "type": "private",
+     "price": 7500,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "furnished"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "electric-fan",
+    "kitchen",
+    "laundry",
+    "cctv",
+    "shared-bathroom",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": "10:00 PM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": [
+     "Quiet hours from 10 PM to 6 AM",
+     "Cook only in the ground-floor kitchen"
+    ]
+   },
+   "photos": [
+    {
+     "id": "ext-03",
+     "url": "assets/images/properties/ext-03.jpg",
+     "thumbUrl": "assets/images/properties/ext-03-sm.jpg",
+     "alt": "Three-storey building behind a garden hedge",
+     "isPrimary": true,
+     "credit": {
+      "author": "OathOn",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_brick_residential_apartment_block_43-65_Eldon_Street_in_Chatham,_Kent,_featuring_balconies_and_a_St_George%27s_Cross_flag.jpg"
+     }
+    },
+    {
+     "id": "bed-02",
+     "url": "assets/images/properties/bed-02.jpg",
+     "thumbUrl": "assets/images/properties/bed-02-sm.jpg",
+     "alt": "Bunk beds with lockers in a shared room",
+     "isPrimary": false,
+     "credit": {
+      "author": "Aigars Mahinovs from Riga, Latvia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Budget_Backpackers_room_(542725264).jpg"
+     }
+    },
+    {
+     "id": "bed-05",
+     "url": "assets/images/properties/bed-05.jpg",
+     "thumbUrl": "assets/images/properties/bed-05-sm.jpg",
+     "alt": "Room with a bed, study desk and TV",
+     "isPrimary": false,
+     "credit": {
+      "author": "J o",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Sunroute_Ariake_Standard_Single_bedroom_20110603-001.jpg"
+     }
+    },
+    {
+     "id": "kit-01",
+     "url": "assets/images/properties/kit-01.jpg",
+     "thumbUrl": "assets/images/properties/kit-01-sm.jpg",
+     "alt": "Small kitchen with a sink and a window",
+     "isPrimary": false,
+     "credit": {
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitchen_of_1940s_apartment_at_Nordiska_museet.jpg"
+     }
+    },
+    {
+     "id": "bath-01",
+     "url": "assets/images/properties/bath-01.jpg",
+     "thumbUrl": "assets/images/properties/bath-01-sm.jpg",
+     "alt": "Tiled shared bathroom with a sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Valdres_videreg%C3%A5ende_skole_(secondary_school_Norway)_2025-04-09_Toalett_bad_funksjonshemmede_(toilet_bathroom_people_with_disabilities)_fliser_papir_speil_vaskeservant_dusj_langkost_nal_(paper_towels_washbasin_shower_mirror_squeegee.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "mixed",
+   "furnishing": "semi-furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-05-25T13:46:17.773Z",
+   "updatedAt": "2026-12-18T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 932,
+   "rejectionReason": null,
+   "id": "sn-002",
+   "ownerId": "u-ramon",
+   "name": "Lahug Garden Studios",
+   "type": "studio-unit",
+   "category": "professionals",
+   "description": "Six fully furnished studios around a small garden, ten minutes by jeepney from Cebu IT Park. Every unit has its own aircon, bathroom and kitchenette. Electricity is on a separate meter; water and Wi-Fi are included.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Cebu",
+    "city": "Cebu City",
+    "barangay": "Lahug",
+    "street": "42 Gorordo Ave",
+    "landmark": "10 min to Cebu IT Park",
+    "lat": 10.3318,
+    "lng": 123.8986
+   },
+   "terms": {
+    "monthlyRent": 12500,
+    "securityDeposit": 25000,
+    "advancePayment": 12500,
+    "minimumStayMonths": 6
+   },
+   "rooms": [
+    {
+     "id": "r-5",
+     "name": "Studio A",
+     "type": "studio",
+     "price": 12500,
+     "capacity": 2,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "furnished",
+      "kitchen"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-6",
+     "name": "Studio B",
+     "type": "studio",
+     "price": 12500,
+     "capacity": 2,
+     "occupied": 2,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "furnished",
+      "kitchen"
+     ],
+     "status": "full"
+    },
+    {
+     "id": "r-7",
+     "name": "Studio C (garden view)",
+     "type": "studio",
+     "price": 13500,
+     "capacity": 2,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "furnished",
+      "kitchen"
+     ],
+     "status": "reserved"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "kitchen",
+    "parking",
+    "cctv",
+    "private-bathroom",
+    "furnished",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "case-by-case",
+    "smoking": "outside-only",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "liv-01",
+     "url": "assets/images/properties/liv-01.jpg",
+     "thumbUrl": "assets/images/properties/liv-01-sm.jpg",
+     "alt": "Studio with a sofa and a kitchenette",
+     "isPrimary": true,
+     "credit": {
+      "author": "Icade",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Montpellier_studio_icade.jpg"
+     }
+    },
+    {
+     "id": "bed-01",
+     "url": "assets/images/properties/bed-01.jpg",
+     "thumbUrl": "assets/images/properties/bed-01-sm.jpg",
+     "alt": "Bedroom with a large window and a double bed",
+     "isPrimary": false,
+     "credit": {
+      "author": "Moran Tsai",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Double_bedroom_in_the_Zengin_Cafe.jpg"
+     }
+    },
+    {
+     "id": "kit-02",
+     "url": "assets/images/properties/kit-02.jpg",
+     "thumbUrl": "assets/images/properties/kit-02-sm.jpg",
+     "alt": "Modern kitchenette with an island counter",
+     "isPrimary": false,
+     "credit": {
+      "author": "Chris Olszewski",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitchen,_Interior_of_apartment_in_Brisbane,_2025,_03.jpg"
+     }
+    },
+    {
+     "id": "bath-02",
+     "url": "assets/images/properties/bath-02.jpg",
+     "thumbUrl": "assets/images/properties/bath-02-sm.jpg",
+     "alt": "Bathroom with a glass shower",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc_(low_view)._Also_wall_and_floor_tiles.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 24,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-07-14T13:46:17.773Z",
+   "updatedAt": "2026-12-15T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 418,
+   "rejectionReason": null,
+   "id": "sn-003",
+   "ownerId": "u-ramon",
+   "name": "Apas Workers Dorm",
+   "type": "dormitory",
+   "category": "professionals",
+   "description": "A clean, air-conditioned dorm for men working at IT Park, which is a seven-minute walk away. Lockers, a pantry with a microwave and a rice cooker, and blackout curtains for night-shift workers.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Cebu",
+    "city": "Cebu City",
+    "barangay": "Apas",
+    "street": "7 Salinas Drive Ext.",
+    "landmark": "7 min walk to Cebu IT Park",
+    "lat": 10.3342,
+    "lng": 123.9071
+   },
+   "terms": {
+    "monthlyRent": 3800,
+    "securityDeposit": 3800,
+    "advancePayment": 3800,
+    "minimumStayMonths": 3
+   },
+   "rooms": [
+    {
+     "id": "r-8",
+     "name": "Dorm 1 (8 beds)",
+     "type": "bedspace",
+     "price": 3800,
+     "capacity": 8,
+     "occupied": 6,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-9",
+     "name": "Dorm 2 (8 beds)",
+     "type": "bedspace",
+     "price": 3800,
+     "capacity": 8,
+     "occupied": 8,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "full"
+    },
+    {
+     "id": "r-10",
+     "name": "Dorm 3 (4 beds)",
+     "type": "bedspace",
+     "price": 4500,
+     "capacity": 4,
+     "occupied": 1,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "laundry",
+    "cctv",
+    "shared-bathroom",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "not-allowed",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": [
+     "Lights out in dorms at 11 PM",
+     "Keep the pantry clean"
+    ]
+   },
+   "photos": [
+    {
+     "id": "bed-03",
+     "url": "assets/images/properties/bed-03.jpg",
+     "thumbUrl": "assets/images/properties/bed-03-sm.jpg",
+     "alt": "Dorm room with white bunk beds",
+     "isPrimary": true,
+     "credit": {
+      "author": "Sgroey",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg"
+     }
+    },
+    {
+     "id": "liv-04",
+     "url": "assets/images/properties/liv-04.jpg",
+     "thumbUrl": "assets/images/properties/liv-04-sm.jpg",
+     "alt": "Lounge with a sofa and armchairs",
+     "isPrimary": false,
+     "credit": {
+      "author": "Kotivalo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg"
+     }
+    },
+    {
+     "id": "ext-04",
+     "url": "assets/images/properties/ext-04.jpg",
+     "thumbUrl": "assets/images/properties/ext-04-sm.jpg",
+     "alt": "Concrete apartment building with balconies",
+     "isPrimary": false,
+     "credit": {
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balconies_in_Romania.jpg"
+     }
+    },
+    {
+     "id": "bath-03",
+     "url": "assets/images/properties/bath-03.jpg",
+     "thumbUrl": "assets/images/properties/bath-03-sm.jpg",
+     "alt": "Bathroom with a shower, toilet and sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._Hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc._Also_wall_and_floor_tiles.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "male-only",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "pending",
+   "createdAt": "2026-11-03T13:46:17.773Z",
+   "updatedAt": "2026-12-19T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 0,
+   "rejectionReason": null,
+   "id": "sn-004",
+   "ownerId": "u-ramon",
+   "name": "Capitol Site Family Apartment",
+   "type": "apartment",
+   "category": "families",
+   "description": "A two-bedroom apartment on a quiet street behind the Capitol, close to schools and Fuente Osmeña. Comes with a covered parking slot and a small balcony.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Cebu",
+    "city": "Cebu City",
+    "barangay": "Capitol Site",
+    "street": "15 R. Landon St",
+    "landmark": "Near Cebu Provincial Capitol",
+    "lat": 10.3166,
+    "lng": 123.8915
+   },
+   "terms": {
+    "monthlyRent": 18000,
+    "securityDeposit": 36000,
+    "advancePayment": 18000,
+    "minimumStayMonths": 12
+   },
+   "rooms": [
+    {
+     "id": "r-11",
+     "name": "Whole unit, 2 bedrooms",
+     "type": "whole-unit",
+     "price": 18000,
+     "capacity": 5,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "kitchen"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "parking",
+    "kitchen",
+    "laundry",
+    "private-bathroom",
+    "water-supply",
+    "aircon"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "allowed",
+    "smoking": "outside-only",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "liv-02",
+     "url": "assets/images/properties/liv-02.jpg",
+     "thumbUrl": "assets/images/properties/liv-02-sm.jpg",
+     "alt": "Living room with a sofa and a balcony door",
+     "isPrimary": true,
+     "credit": {
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg"
+     }
+    },
+    {
+     "id": "bed-06",
+     "url": "assets/images/properties/bed-06.jpg",
+     "thumbUrl": "assets/images/properties/bed-06-sm.jpg",
+     "alt": "Bright bedroom with a double bed",
+     "isPrimary": false,
+     "credit": {
+      "author": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bedroom_with_a_view_of_S%C3%A3o_Jorge_Castle,_Alfama,_Lisbon,_Portugal_(51324424971).jpg"
+     }
+    },
+    {
+     "id": "kit-03",
+     "url": "assets/images/properties/kit-03.jpg",
+     "thumbUrl": "assets/images/properties/kit-03-sm.jpg",
+     "alt": "Open kitchen with wooden floors",
+     "isPrimary": false,
+     "credit": {
+      "author": "SmashingIt99",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair_2.jpg"
+     }
+    },
+    {
+     "id": "ext-02",
+     "url": "assets/images/properties/ext-02.jpg",
+     "thumbUrl": "assets/images/properties/ext-02-sm.jpg",
+     "alt": "White apartment block with rows of windows",
+     "isPrimary": false,
+     "credit": {
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Apartment_building_Vitrolles_6.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 62,
+   "genderPolicy": "mixed",
+   "furnishing": "semi-furnished",
+   "status": "pending",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-12-19T13:46:17.773Z",
+   "updatedAt": "2026-12-19T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 0,
+   "rejectionReason": "The only photo does not match the room described. Add at least three recent photos of the actual room and bathroom, then submit again.",
+   "id": "sn-005",
+   "ownerId": "u-ramon",
+   "name": "Kamputhaw Room for Rent",
+   "type": "room-for-rent",
+   "category": "general",
+   "description": "A private room in a family home near Ayala Center Cebu. Shared kitchen and bathroom with the family.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Cebu",
+    "city": "Cebu City",
+    "barangay": "Kamputhaw",
+    "street": "220 V. Rama Ave",
+    "landmark": null,
+    "lat": 10.3128,
+    "lng": 123.8889
+   },
+   "terms": {
+    "monthlyRent": 5500,
+    "securityDeposit": 5500,
+    "advancePayment": 5500,
+    "minimumStayMonths": 3
+   },
+   "rooms": [
+    {
+     "id": "r-12",
+     "name": "Upstairs room",
+     "type": "private",
+     "price": 5500,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "electric-fan",
+    "kitchen",
+    "shared-bathroom"
+   ],
+   "rules": {
+    "curfew": "11:00 PM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "bed-07",
+     "url": "assets/images/properties/bed-07.jpg",
+     "thumbUrl": "assets/images/properties/bed-07-sm.jpg",
+     "alt": "Simple room with a single bed and a dresser",
+     "isPrimary": true,
+     "credit": {
+      "author": "Tim Evanson",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oldest_child_bedroom_001_-_second_floor_-_Tinsley_Living_Farm_-_Museum_of_the_Rockies_-_2013-07-08.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 10,
+   "genderPolicy": "female-only",
+   "furnishing": "semi-furnished",
+   "status": "rejected",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-12-12T13:46:17.773Z",
+   "updatedAt": "2026-12-14T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 0,
+   "rejectionReason": null,
+   "id": "sn-006",
+   "ownerId": "u-ramon",
+   "name": "Mabolo Shared House",
+   "type": "shared-accommodation",
+   "category": "professionals",
+   "description": "Draft — finishing the room list before submitting.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Cebu",
+    "city": "Cebu City",
+    "barangay": "Lahug",
+    "street": "",
+    "landmark": null,
+    "lat": 10.3255,
+    "lng": 123.9087
+   },
+   "terms": {
+    "monthlyRent": 7000,
+    "securityDeposit": 7000,
+    "advancePayment": 7000,
+    "minimumStayMonths": 6
+   },
+   "rooms": [],
+   "amenities": [
+    "wifi",
+    "kitchen"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [],
+   "floorAreaSqm": null,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "draft",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-12-20T13:46:17.773Z",
+   "updatedAt": "2026-12-20T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 611,
+   "rejectionReason": null,
+   "id": "sn-007",
+   "ownerId": "u-teresita",
+   "name": "Dampas Ladies Boarding House",
+   "type": "boarding-house",
+   "category": "students",
+   "description": "A female-only boarding house run by a retired teacher, a short tricycle ride from BISU. Bedspaces come with a locker and study desk. Free drinking water, and laundry can be arranged for a small fee.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Bohol",
+    "city": "Tagbilaran City",
+    "barangay": "Dampas",
+    "street": "31 J.A. Clarin St",
+    "landmark": "6 min to Bohol Island State University",
+    "lat": 9.6553,
+    "lng": 123.8703
+   },
+   "terms": {
+    "monthlyRent": 2500,
+    "securityDeposit": 2500,
+    "advancePayment": 2500,
+    "minimumStayMonths": 5
+   },
+   "rooms": [
+    {
+     "id": "r-13",
+     "name": "Room 1 (4 beds)",
+     "type": "bedspace",
+     "price": 2500,
+     "capacity": 4,
+     "occupied": 3,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-14",
+     "name": "Room 2 (4 beds)",
+     "type": "bedspace",
+     "price": 2500,
+     "capacity": 4,
+     "occupied": 4,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "full"
+    },
+    {
+     "id": "r-15",
+     "name": "Room 3 (2 beds)",
+     "type": "shared",
+     "price": 3200,
+     "capacity": 2,
+     "occupied": 0,
+     "amenities": [
+      "electric-fan",
+      "furnished"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "electric-fan",
+    "laundry",
+    "shared-bathroom",
+    "water-supply",
+    "cctv"
+   ],
+   "rules": {
+    "curfew": "9:00 PM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": [
+     "Male visitors stay in the receiving area"
+    ]
+   },
+   "photos": [
+    {
+     "id": "ext-05",
+     "url": "assets/images/properties/ext-05.jpg",
+     "thumbUrl": "assets/images/properties/ext-05-sm.jpg",
+     "alt": "White apartment building with glass balconies",
+     "isPrimary": true,
+     "credit": {
+      "author": "Danrok",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Apartment_block_st_clement.jpg"
+     }
+    },
+    {
+     "id": "bed-04",
+     "url": "assets/images/properties/bed-04.jpg",
+     "thumbUrl": "assets/images/properties/bed-04-sm.jpg",
+     "alt": "Two single beds with a wooden headboard",
+     "isPrimary": false,
+     "credit": {
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_with_wooden_mountain_headboard_in_cozy_space.jpg"
+     }
+    },
+    {
+     "id": "liv-05",
+     "url": "assets/images/properties/liv-05.jpg",
+     "thumbUrl": "assets/images/properties/liv-05-sm.jpg",
+     "alt": "White living room with a sectional sofa",
+     "isPrimary": false,
+     "credit": {
+      "author": "Artchapiz",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Artchapiz1_artchapiz.es_apartment_rental_granada_01.jpg"
+     }
+    },
+    {
+     "id": "bath-01",
+     "url": "assets/images/properties/bath-01.jpg",
+     "thumbUrl": "assets/images/properties/bath-01-sm.jpg",
+     "alt": "Tiled shared bathroom with a sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Valdres_videreg%C3%A5ende_skole_(secondary_school_Norway)_2025-04-09_Toalett_bad_funksjonshemmede_(toilet_bathroom_people_with_disabilities)_fliser_papir_speil_vaskeservant_dusj_langkost_nal_(paper_towels_washbasin_shower_mirror_squeegee.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "female-only",
+   "furnishing": "semi-furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-06-14T13:46:17.773Z",
+   "updatedAt": "2026-12-11T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 377,
+   "rejectionReason": null,
+   "id": "sn-008",
+   "ownerId": "u-teresita",
+   "name": "Cogon Apartelle",
+   "type": "apartment",
+   "category": "general",
+   "description": "One-bedroom apartments in the city centre, walking distance to the Cogon market and jeepney routes. Each unit has a separate kitchen and a bathroom with a water heater.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Bohol",
+    "city": "Tagbilaran City",
+    "barangay": "Cogon",
+    "street": "88 CPG Ave",
+    "landmark": "Near Cogon public market",
+    "lat": 9.6481,
+    "lng": 123.8589
+   },
+   "terms": {
+    "monthlyRent": 9000,
+    "securityDeposit": 9000,
+    "advancePayment": 9000,
+    "minimumStayMonths": 6
+   },
+   "rooms": [
+    {
+     "id": "r-16",
+     "name": "Unit 1",
+     "type": "whole-unit",
+     "price": 9000,
+     "capacity": 3,
+     "occupied": 2,
+     "amenities": [],
+     "status": "available"
+    },
+    {
+     "id": "r-17",
+     "name": "Unit 2",
+     "type": "whole-unit",
+     "price": 9000,
+     "capacity": 3,
+     "occupied": 0,
+     "amenities": [],
+     "status": "available"
+    },
+    {
+     "id": "r-18",
+     "name": "Unit 3",
+     "type": "whole-unit",
+     "price": 9500,
+     "capacity": 3,
+     "occupied": 0,
+     "amenities": [],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "kitchen",
+    "private-bathroom",
+    "parking",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "not-allowed",
+    "smoking": "outside-only",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "ext-02",
+     "url": "assets/images/properties/ext-02.jpg",
+     "thumbUrl": "assets/images/properties/ext-02-sm.jpg",
+     "alt": "White apartment block with rows of windows",
+     "isPrimary": true,
+     "credit": {
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Apartment_building_Vitrolles_6.jpg"
+     }
+    },
+    {
+     "id": "liv-03",
+     "url": "assets/images/properties/liv-03.jpg",
+     "thumbUrl": "assets/images/properties/liv-03-sm.jpg",
+     "alt": "Living area with plants by the windows",
+     "isPrimary": false,
+     "credit": {
+      "author": "Aaaatu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Studio_apartment_in_Finland.jpg"
+     }
+    },
+    {
+     "id": "bed-08",
+     "url": "assets/images/properties/bed-08.jpg",
+     "thumbUrl": "assets/images/properties/bed-08-sm.jpg",
+     "alt": "Bedroom with a double bed and reading lamps",
+     "isPrimary": false,
+     "credit": {
+      "author": "Jakehutai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Taipei_bedroom_in_Grand_Premier_Room.JPG"
+     }
+    },
+    {
+     "id": "kit-02",
+     "url": "assets/images/properties/kit-02.jpg",
+     "thumbUrl": "assets/images/properties/kit-02-sm.jpg",
+     "alt": "Modern kitchenette with an island counter",
+     "isPrimary": false,
+     "credit": {
+      "author": "Chris Olszewski",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitchen,_Interior_of_apartment_in_Brisbane,_2025,_03.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 32,
+   "genderPolicy": "mixed",
+   "furnishing": "semi-furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-08-23T13:46:17.773Z",
+   "updatedAt": "2026-12-07T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 145,
+   "rejectionReason": null,
+   "id": "sn-009",
+   "ownerId": "u-teresita",
+   "name": "Taloto Studio near ICM",
+   "type": "studio-unit",
+   "category": "professionals",
+   "description": "A compact furnished studio a short walk from Island City Mall. Good for one person working in town.",
+   "location": {
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "province": "Bohol",
+    "city": "Tagbilaran City",
+    "barangay": "Taloto",
+    "street": "5 Belderol St",
+    "landmark": "4 min walk to Island City Mall",
+    "lat": 9.6427,
+    "lng": 123.8681
+   },
+   "terms": {
+    "monthlyRent": 7500,
+    "securityDeposit": 7500,
+    "advancePayment": 7500,
+    "minimumStayMonths": 6
+   },
+   "rooms": [
+    {
+     "id": "r-19",
+     "name": "Studio",
+     "type": "studio",
+     "price": 7500,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "furnished"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "private-bathroom",
+    "furnished",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "bed-01",
+     "url": "assets/images/properties/bed-01.jpg",
+     "thumbUrl": "assets/images/properties/bed-01-sm.jpg",
+     "alt": "Bedroom with a large window and a double bed",
+     "isPrimary": true,
+     "credit": {
+      "author": "Moran Tsai",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Double_bedroom_in_the_Zengin_Cafe.jpg"
+     }
+    },
+    {
+     "id": "bath-02",
+     "url": "assets/images/properties/bath-02.jpg",
+     "thumbUrl": "assets/images/properties/bath-02-sm.jpg",
+     "alt": "Bathroom with a glass shower",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc_(low_view)._Also_wall_and_floor_tiles.jpg"
+     }
+    },
+    {
+     "id": "kit-01",
+     "url": "assets/images/properties/kit-01.jpg",
+     "thumbUrl": "assets/images/properties/kit-01-sm.jpg",
+     "alt": "Small kitchen with a sink and a window",
+     "isPrimary": false,
+     "credit": {
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitchen_of_1940s_apartment_at_Nordiska_museet.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 18,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-11-16T13:46:17.773Z",
+   "updatedAt": "2026-11-16T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 1502,
+   "rejectionReason": null,
+   "id": "sn-010",
+   "ownerId": "u-jun",
+   "name": "Krus na Ligas Student Dorm",
+   "type": "dormitory",
+   "category": "students",
+   "description": "A student dorm just outside the UP Diliman campus. Air-conditioned rooms for two or four, a study hall that stays open late, and a guard at the door all night.",
+   "location": {
+    "country": "Philippines",
+    "region": "NCR",
+    "province": "Metro Manila",
+    "city": "Quezon City",
+    "barangay": "Krus na Ligas",
+    "street": "12 Mapagkawanggawa St",
+    "landmark": "8 min walk to UP Diliman",
+    "lat": 14.6487,
+    "lng": 121.0634
+   },
+   "terms": {
+    "monthlyRent": 5500,
+    "securityDeposit": 5500,
+    "advancePayment": 5500,
+    "minimumStayMonths": 5
+   },
+   "rooms": [
+    {
+     "id": "r-20",
+     "name": "Quad 201",
+     "type": "shared",
+     "price": 5500,
+     "capacity": 4,
+     "occupied": 2,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-21",
+     "name": "Quad 202",
+     "type": "shared",
+     "price": 5500,
+     "capacity": 4,
+     "occupied": 4,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "full"
+    },
+    {
+     "id": "r-22",
+     "name": "Double 301",
+     "type": "shared",
+     "price": 7500,
+     "capacity": 2,
+     "occupied": 1,
+     "amenities": [
+      "aircon",
+      "furnished"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-23",
+     "name": "Double 302",
+     "type": "shared",
+     "price": 7500,
+     "capacity": 2,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "furnished"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "laundry",
+    "cctv",
+    "shared-bathroom",
+    "water-supply",
+    "furnished"
+   ],
+   "rules": {
+    "curfew": "11:00 PM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": [
+     "Study hall quiet after 9 PM"
+    ]
+   },
+   "photos": [
+    {
+     "id": "ext-04",
+     "url": "assets/images/properties/ext-04.jpg",
+     "thumbUrl": "assets/images/properties/ext-04-sm.jpg",
+     "alt": "Concrete apartment building with balconies",
+     "isPrimary": true,
+     "credit": {
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balconies_in_Romania.jpg"
+     }
+    },
+    {
+     "id": "bed-03",
+     "url": "assets/images/properties/bed-03.jpg",
+     "thumbUrl": "assets/images/properties/bed-03-sm.jpg",
+     "alt": "Dorm room with white bunk beds",
+     "isPrimary": false,
+     "credit": {
+      "author": "Sgroey",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg"
+     }
+    },
+    {
+     "id": "liv-04",
+     "url": "assets/images/properties/liv-04.jpg",
+     "thumbUrl": "assets/images/properties/liv-04-sm.jpg",
+     "alt": "Lounge with a sofa and armchairs",
+     "isPrimary": false,
+     "credit": {
+      "author": "Kotivalo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg"
+     }
+    },
+    {
+     "id": "bath-03",
+     "url": "assets/images/properties/bath-03.jpg",
+     "thumbUrl": "assets/images/properties/bath-03-sm.jpg",
+     "alt": "Bathroom with a shower, toilet and sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._Hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc._Also_wall_and_floor_tiles.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-04-05T13:46:17.773Z",
+   "updatedAt": "2026-12-17T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 703,
+   "rejectionReason": null,
+   "id": "sn-011",
+   "ownerId": "u-jun",
+   "name": "Teachers Village Shared House",
+   "type": "shared-accommodation",
+   "category": "professionals",
+   "description": "Rooms in a renovated house shared with four young professionals. Big kitchen, a backyard, and a cleaner who comes twice a week.",
+   "location": {
+    "country": "Philippines",
+    "region": "NCR",
+    "province": "Metro Manila",
+    "city": "Quezon City",
+    "barangay": "Teachers Village East",
+    "street": "27 Maginoo St",
+    "landmark": "Near Maginhawa food street",
+    "lat": 14.6431,
+    "lng": 121.0614
+   },
+   "terms": {
+    "monthlyRent": 6500,
+    "securityDeposit": 6500,
+    "advancePayment": 6500,
+    "minimumStayMonths": 6
+   },
+   "rooms": [
+    {
+     "id": "r-24",
+     "name": "Front room",
+     "type": "private",
+     "price": 8000,
+     "capacity": 1,
+     "occupied": 1,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "full"
+    },
+    {
+     "id": "r-25",
+     "name": "Garden room",
+     "type": "private",
+     "price": 7000,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-26",
+     "name": "Attic room",
+     "type": "private",
+     "price": 6500,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "laundry",
+    "shared-bathroom",
+    "furnished",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "case-by-case",
+    "smoking": "outside-only",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "liv-03",
+     "url": "assets/images/properties/liv-03.jpg",
+     "thumbUrl": "assets/images/properties/liv-03-sm.jpg",
+     "alt": "Living area with plants by the windows",
+     "isPrimary": true,
+     "credit": {
+      "author": "Aaaatu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Studio_apartment_in_Finland.jpg"
+     }
+    },
+    {
+     "id": "bed-05",
+     "url": "assets/images/properties/bed-05.jpg",
+     "thumbUrl": "assets/images/properties/bed-05-sm.jpg",
+     "alt": "Room with a bed, study desk and TV",
+     "isPrimary": false,
+     "credit": {
+      "author": "J o",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Sunroute_Ariake_Standard_Single_bedroom_20110603-001.jpg"
+     }
+    },
+    {
+     "id": "kit-03",
+     "url": "assets/images/properties/kit-03.jpg",
+     "thumbUrl": "assets/images/properties/kit-03-sm.jpg",
+     "alt": "Open kitchen with wooden floors",
+     "isPrimary": false,
+     "credit": {
+      "author": "SmashingIt99",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair_2.jpg"
+     }
+    },
+    {
+     "id": "ext-03",
+     "url": "assets/images/properties/ext-03.jpg",
+     "thumbUrl": "assets/images/properties/ext-03-sm.jpg",
+     "alt": "Three-storey building behind a garden hedge",
+     "isPrimary": false,
+     "credit": {
+      "author": "OathOn",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_brick_residential_apartment_block_43-65_Eldon_Street_in_Chatham,_Kent,_featuring_balconies_and_a_St_George%27s_Cross_flag.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-07-24T13:46:17.773Z",
+   "updatedAt": "2026-12-01T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 864,
+   "rejectionReason": null,
+   "id": "sn-012",
+   "ownerId": "u-jun",
+   "name": "Sampaloc Bedspace near UST",
+   "type": "room-for-rent",
+   "category": "students",
+   "description": "Affordable bedspace in the university belt, two blocks from UST. Water and electricity included up to a limit.",
+   "location": {
+    "country": "Philippines",
+    "region": "NCR",
+    "province": "Metro Manila",
+    "city": "Manila",
+    "barangay": "Sampaloc",
+    "street": "1120 Dapitan St",
+    "landmark": "3 min walk to UST",
+    "lat": 14.6105,
+    "lng": 120.9874
+   },
+   "terms": {
+    "monthlyRent": 3200,
+    "securityDeposit": 3200,
+    "advancePayment": 3200,
+    "minimumStayMonths": 5
+   },
+   "rooms": [
+    {
+     "id": "r-27",
+     "name": "Room A (6 beds)",
+     "type": "bedspace",
+     "price": 3200,
+     "capacity": 6,
+     "occupied": 4,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-28",
+     "name": "Room B (6 beds)",
+     "type": "bedspace",
+     "price": 3200,
+     "capacity": 6,
+     "occupied": 6,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "full"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "electric-fan",
+    "shared-bathroom",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": "10:00 PM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "bed-02",
+     "url": "assets/images/properties/bed-02.jpg",
+     "thumbUrl": "assets/images/properties/bed-02-sm.jpg",
+     "alt": "Bunk beds with lockers in a shared room",
+     "isPrimary": true,
+     "credit": {
+      "author": "Aigars Mahinovs from Riga, Latvia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Budget_Backpackers_room_(542725264).jpg"
+     }
+    },
+    {
+     "id": "ext-04",
+     "url": "assets/images/properties/ext-04.jpg",
+     "thumbUrl": "assets/images/properties/ext-04-sm.jpg",
+     "alt": "Concrete apartment building with balconies",
+     "isPrimary": false,
+     "credit": {
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balconies_in_Romania.jpg"
+     }
+    },
+    {
+     "id": "bath-01",
+     "url": "assets/images/properties/bath-01.jpg",
+     "thumbUrl": "assets/images/properties/bath-01-sm.jpg",
+     "alt": "Tiled shared bathroom with a sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Valdres_videreg%C3%A5ende_skole_(secondary_school_Norway)_2025-04-09_Toalett_bad_funksjonshemmede_(toilet_bathroom_people_with_disabilities)_fliser_papir_speil_vaskeservant_dusj_langkost_nal_(paper_towels_washbasin_shower_mirror_squeegee.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "male-only",
+   "furnishing": "semi-furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-05-05T13:46:17.773Z",
+   "updatedAt": "2026-11-21T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 1120,
+   "rejectionReason": null,
+   "id": "sn-013",
+   "ownerId": "u-jun",
+   "name": "Poblacion Makati Studio",
+   "type": "studio-unit",
+   "category": "professionals",
+   "description": "A 22 m² condo studio in Poblacion with a pool and gym in the building. Ten minutes on foot to the Ayala business district.",
+   "location": {
+    "country": "Philippines",
+    "region": "NCR",
+    "province": "Metro Manila",
+    "city": "Makati",
+    "barangay": "Poblacion",
+    "street": "5050 P. Burgos St",
+    "landmark": "10 min walk to Ayala Ave",
+    "lat": 14.5649,
+    "lng": 121.0302
+   },
+   "terms": {
+    "monthlyRent": 16500,
+    "securityDeposit": 33000,
+    "advancePayment": 16500,
+    "minimumStayMonths": 12
+   },
+   "rooms": [
+    {
+     "id": "r-29",
+     "name": "Unit 1208",
+     "type": "studio",
+     "price": 16500,
+     "capacity": 2,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "furnished",
+      "kitchen"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "kitchen",
+    "cctv",
+    "private-bathroom",
+    "furnished",
+    "water-supply",
+    "laundry"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "kit-02",
+     "url": "assets/images/properties/kit-02.jpg",
+     "thumbUrl": "assets/images/properties/kit-02-sm.jpg",
+     "alt": "Modern kitchenette with an island counter",
+     "isPrimary": true,
+     "credit": {
+      "author": "Chris Olszewski",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitchen,_Interior_of_apartment_in_Brisbane,_2025,_03.jpg"
+     }
+    },
+    {
+     "id": "liv-01",
+     "url": "assets/images/properties/liv-01.jpg",
+     "thumbUrl": "assets/images/properties/liv-01-sm.jpg",
+     "alt": "Studio with a sofa and a kitchenette",
+     "isPrimary": false,
+     "credit": {
+      "author": "Icade",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Montpellier_studio_icade.jpg"
+     }
+    },
+    {
+     "id": "bed-06",
+     "url": "assets/images/properties/bed-06.jpg",
+     "thumbUrl": "assets/images/properties/bed-06-sm.jpg",
+     "alt": "Bright bedroom with a double bed",
+     "isPrimary": false,
+     "credit": {
+      "author": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bedroom_with_a_view_of_S%C3%A3o_Jorge_Castle,_Alfama,_Lisbon,_Portugal_(51324424971).jpg"
+     }
+    },
+    {
+     "id": "bath-02",
+     "url": "assets/images/properties/bath-02.jpg",
+     "thumbUrl": "assets/images/properties/bath-02-sm.jpg",
+     "alt": "Bathroom with a glass shower",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc_(low_view)._Also_wall_and_floor_tiles.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 22,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "verified",
+   "createdAt": "2026-10-07T13:46:17.773Z",
+   "updatedAt": "2026-12-13T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 0,
+   "rejectionReason": null,
+   "id": "sn-014",
+   "ownerId": "u-liza",
+   "name": "Matina Townhouse Rooms",
+   "type": "room-for-rent",
+   "category": "general",
+   "description": "Two private rooms in a townhouse in Matina, near SM Ecoland. Shared kitchen and bathroom.",
+   "location": {
+    "country": "Philippines",
+    "region": "Davao Region",
+    "province": "Davao del Sur",
+    "city": "Davao City",
+    "barangay": "Matina",
+    "street": "9 Ecoland Drive",
+    "landmark": "Near SM City Davao",
+    "lat": 7.0496,
+    "lng": 125.5904
+   },
+   "terms": {
+    "monthlyRent": 5000,
+    "securityDeposit": 5000,
+    "advancePayment": 5000,
+    "minimumStayMonths": 6
+   },
+   "rooms": [
+    {
+     "id": "r-30",
+     "name": "Room 1",
+     "type": "private",
+     "price": 5000,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-31",
+     "name": "Room 2",
+     "type": "private",
+     "price": 5500,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "aircon"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "shared-bathroom",
+    "water-supply",
+    "parking"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "bed-08",
+     "url": "assets/images/properties/bed-08.jpg",
+     "thumbUrl": "assets/images/properties/bed-08-sm.jpg",
+     "alt": "Bedroom with a double bed and reading lamps",
+     "isPrimary": true,
+     "credit": {
+      "author": "Jakehutai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Taipei_bedroom_in_Grand_Premier_Room.JPG"
+     }
+    },
+    {
+     "id": "ext-05",
+     "url": "assets/images/properties/ext-05.jpg",
+     "thumbUrl": "assets/images/properties/ext-05-sm.jpg",
+     "alt": "White apartment building with glass balconies",
+     "isPrimary": false,
+     "credit": {
+      "author": "Danrok",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Apartment_block_st_clement.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "mixed",
+   "furnishing": "semi-furnished",
+   "status": "pending",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-12-20T13:46:17.773Z",
+   "updatedAt": "2026-12-20T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 0,
+   "rejectionReason": null,
+   "id": "sn-015",
+   "ownerId": "u-marco",
+   "name": "Session Road Loft",
+   "type": "apartment",
+   "category": "professionals",
+   "description": "A loft apartment two minutes from Session Road with a view of the hills. Cool all year, so no aircon needed.",
+   "location": {
+    "country": "Philippines",
+    "region": "CAR",
+    "province": "Benguet",
+    "city": "Baguio",
+    "barangay": "Session Road Area",
+    "street": "14 Upper Session Rd",
+    "landmark": "2 min walk to Session Road",
+    "lat": 16.4128,
+    "lng": 120.5973
+   },
+   "terms": {
+    "monthlyRent": 11000,
+    "securityDeposit": 22000,
+    "advancePayment": 11000,
+    "minimumStayMonths": 6
+   },
+   "rooms": [
+    {
+     "id": "r-32",
+     "name": "Loft",
+     "type": "whole-unit",
+     "price": 11000,
+     "capacity": 2,
+     "occupied": 0,
+     "amenities": [
+      "private-bathroom",
+      "kitchen",
+      "furnished"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "private-bathroom",
+    "furnished",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "kit-03",
+     "url": "assets/images/properties/kit-03.jpg",
+     "thumbUrl": "assets/images/properties/kit-03-sm.jpg",
+     "alt": "Open kitchen with wooden floors",
+     "isPrimary": true,
+     "credit": {
+      "author": "SmashingIt99",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair_2.jpg"
+     }
+    },
+    {
+     "id": "liv-04",
+     "url": "assets/images/properties/liv-04.jpg",
+     "thumbUrl": "assets/images/properties/liv-04-sm.jpg",
+     "alt": "Lounge with a sofa and armchairs",
+     "isPrimary": false,
+     "credit": {
+      "author": "Kotivalo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg"
+     }
+    },
+    {
+     "id": "bed-04",
+     "url": "assets/images/properties/bed-04.jpg",
+     "thumbUrl": "assets/images/properties/bed-04-sm.jpg",
+     "alt": "Two single beds with a wooden headboard",
+     "isPrimary": false,
+     "credit": {
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_with_wooden_mountain_headboard_in_cozy_space.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 40,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "pending",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-12-18T13:46:17.773Z",
+   "updatedAt": "2026-12-18T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 98,
+   "rejectionReason": null,
+   "id": "sn-016",
+   "ownerId": "u-liza",
+   "name": "Jaro Boarding House",
+   "type": "boarding-house",
+   "category": "students",
+   "description": "A family-run boarding house near Jaro Cathedral and the plaza. Meals can be added for an extra fee.",
+   "location": {
+    "country": "Philippines",
+    "region": "Western Visayas",
+    "province": "Iloilo",
+    "city": "Iloilo City",
+    "barangay": "Jaro",
+    "street": "64 E. Lopez St",
+    "landmark": "Near Jaro Plaza",
+    "lat": 10.7253,
+    "lng": 122.5566
+   },
+   "terms": {
+    "monthlyRent": 3000,
+    "securityDeposit": 3000,
+    "advancePayment": 3000,
+    "minimumStayMonths": 5
+   },
+   "rooms": [
+    {
+     "id": "r-33",
+     "name": "Room 1",
+     "type": "bedspace",
+     "price": 3000,
+     "capacity": 4,
+     "occupied": 1,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    },
+    {
+     "id": "r-34",
+     "name": "Room 2",
+     "type": "private",
+     "price": 4500,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "electric-fan"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "electric-fan",
+    "laundry",
+    "shared-bathroom",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": "10:00 PM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "bed-04",
+     "url": "assets/images/properties/bed-04.jpg",
+     "thumbUrl": "assets/images/properties/bed-04-sm.jpg",
+     "alt": "Two single beds with a wooden headboard",
+     "isPrimary": true,
+     "credit": {
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_with_wooden_mountain_headboard_in_cozy_space.jpg"
+     }
+    },
+    {
+     "id": "bed-07",
+     "url": "assets/images/properties/bed-07.jpg",
+     "thumbUrl": "assets/images/properties/bed-07-sm.jpg",
+     "alt": "Simple room with a single bed and a dresser",
+     "isPrimary": false,
+     "credit": {
+      "author": "Tim Evanson",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oldest_child_bedroom_001_-_second_floor_-_Tinsley_Living_Farm_-_Museum_of_the_Rockies_-_2013-07-08.jpg"
+     }
+    },
+    {
+     "id": "bath-03",
+     "url": "assets/images/properties/bath-03.jpg",
+     "thumbUrl": "assets/images/properties/bath-03-sm.jpg",
+     "alt": "Bathroom with a shower, toilet and sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._Hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc._Also_wall_and_floor_tiles.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": null,
+   "genderPolicy": "mixed",
+   "furnishing": "semi-furnished",
+   "status": "active",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-12-03T13:46:17.773Z",
+   "updatedAt": "2026-12-03T13:46:17.773Z"
+  },
+  {
+   "reportCount": 2,
+   "viewCount": 540,
+   "rejectionReason": null,
+   "id": "sn-017",
+   "ownerId": "u-jun",
+   "name": "Loyola Heights Studio",
+   "type": "studio-unit",
+   "category": "students",
+   "description": "A studio across from the Ateneo gate on Katipunan. Comes with a desk, bed and mini fridge.",
+   "location": {
+    "country": "Philippines",
+    "region": "NCR",
+    "province": "Metro Manila",
+    "city": "Quezon City",
+    "barangay": "Loyola Heights",
+    "street": "322 Katipunan Ave",
+    "landmark": "Across Ateneo Gate 2",
+    "lat": 14.6377,
+    "lng": 121.0757
+   },
+   "terms": {
+    "monthlyRent": 13000,
+    "securityDeposit": 13000,
+    "advancePayment": 13000,
+    "minimumStayMonths": 10
+   },
+   "rooms": [
+    {
+     "id": "r-35",
+     "name": "Studio 4F",
+     "type": "studio",
+     "price": 13000,
+     "capacity": 1,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "furnished"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "private-bathroom",
+    "furnished",
+    "cctv",
+    "water-supply"
+   ],
+   "rules": {
+    "curfew": "12:00 AM",
+    "visitors": "daytime-only",
+    "pets": "not-allowed",
+    "smoking": "not-allowed",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "bed-05",
+     "url": "assets/images/properties/bed-05.jpg",
+     "thumbUrl": "assets/images/properties/bed-05-sm.jpg",
+     "alt": "Room with a bed, study desk and TV",
+     "isPrimary": true,
+     "credit": {
+      "author": "J o",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Sunroute_Ariake_Standard_Single_bedroom_20110603-001.jpg"
+     }
+    },
+    {
+     "id": "kit-01",
+     "url": "assets/images/properties/kit-01.jpg",
+     "thumbUrl": "assets/images/properties/kit-01-sm.jpg",
+     "alt": "Small kitchen with a sink and a window",
+     "isPrimary": false,
+     "credit": {
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitchen_of_1940s_apartment_at_Nordiska_museet.jpg"
+     }
+    },
+    {
+     "id": "bath-03",
+     "url": "assets/images/properties/bath-03.jpg",
+     "thumbUrl": "assets/images/properties/bath-03-sm.jpg",
+     "alt": "Bathroom with a shower, toilet and sink",
+     "isPrimary": false,
+     "credit": {
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathroom_in_hotel_in_Bergen,_Norway._2016-03-16._Hand_wash_basin_sink,_mirror,_toilet,_shower_cabinet,_etc._Also_wall_and_floor_tiles.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 16,
+   "genderPolicy": "mixed",
+   "furnishing": "furnished",
+   "status": "active",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-11-11T13:46:17.773Z",
+   "updatedAt": "2026-12-16T13:46:17.773Z"
+  },
+  {
+   "reportCount": 0,
+   "viewCount": 210,
+   "rejectionReason": null,
+   "id": "sn-018",
+   "ownerId": "u-liza",
+   "name": "Bajada Apartment",
+   "type": "apartment",
+   "category": "families",
+   "description": "A two-bedroom ground-floor apartment in Bajada with a small yard. Near Abreeza Mall and hospitals.",
+   "location": {
+    "country": "Philippines",
+    "region": "Davao Region",
+    "province": "Davao del Sur",
+    "city": "Davao City",
+    "barangay": "Bajada",
+    "street": "31 J.P. Laurel Ave",
+    "landmark": "Near Abreeza Mall",
+    "lat": 7.0905,
+    "lng": 125.6107
+   },
+   "terms": {
+    "monthlyRent": 15000,
+    "securityDeposit": 30000,
+    "advancePayment": 15000,
+    "minimumStayMonths": 12
+   },
+   "rooms": [
+    {
+     "id": "r-36",
+     "name": "Whole unit",
+     "type": "whole-unit",
+     "price": 15000,
+     "capacity": 5,
+     "occupied": 0,
+     "amenities": [
+      "aircon",
+      "private-bathroom",
+      "kitchen"
+     ],
+     "status": "available"
+    }
+   ],
+   "amenities": [
+    "wifi",
+    "aircon",
+    "kitchen",
+    "parking",
+    "private-bathroom",
+    "water-supply",
+    "laundry"
+   ],
+   "rules": {
+    "curfew": null,
+    "visitors": "allowed",
+    "pets": "allowed",
+    "smoking": "outside-only",
+    "other": []
+   },
+   "photos": [
+    {
+     "id": "liv-05",
+     "url": "assets/images/properties/liv-05.jpg",
+     "thumbUrl": "assets/images/properties/liv-05-sm.jpg",
+     "alt": "White living room with a sectional sofa",
+     "isPrimary": true,
+     "credit": {
+      "author": "Artchapiz",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Artchapiz1_artchapiz.es_apartment_rental_granada_01.jpg"
+     }
+    },
+    {
+     "id": "bed-06",
+     "url": "assets/images/properties/bed-06.jpg",
+     "thumbUrl": "assets/images/properties/bed-06-sm.jpg",
+     "alt": "Bright bedroom with a double bed",
+     "isPrimary": false,
+     "credit": {
+      "author": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bedroom_with_a_view_of_S%C3%A3o_Jorge_Castle,_Alfama,_Lisbon,_Portugal_(51324424971).jpg"
+     }
+    },
+    {
+     "id": "kit-03",
+     "url": "assets/images/properties/kit-03.jpg",
+     "thumbUrl": "assets/images/properties/kit-03-sm.jpg",
+     "alt": "Open kitchen with wooden floors",
+     "isPrimary": false,
+     "credit": {
+      "author": "SmashingIt99",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair_2.jpg"
+     }
+    },
+    {
+     "id": "ext-02",
+     "url": "assets/images/properties/ext-02.jpg",
+     "thumbUrl": "assets/images/properties/ext-02-sm.jpg",
+     "alt": "White apartment block with rows of windows",
+     "isPrimary": false,
+     "credit": {
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Apartment_building_Vitrolles_6.jpg"
+     }
+    }
+   ],
+   "floorAreaSqm": 70,
+   "genderPolicy": "mixed",
+   "furnishing": "unfurnished",
+   "status": "active",
+   "verificationStatus": "unverified",
+   "createdAt": "2026-11-26T13:46:17.773Z",
+   "updatedAt": "2026-12-09T13:46:17.773Z"
+  }
+ ],
+ "conversations": [
+  {
+   "id": "c-1",
+   "propertyId": "sn-001",
+   "renterId": "u-andrea",
+   "ownerId": "u-ramon",
+   "participantIds": [
+    "u-andrea",
+    "u-ramon"
+   ],
+   "inquiryId": "i-1",
+   "lastMessage": {
+    "senderId": "u-ramon",
+    "type": "text",
+    "text": "See you Saturday. Bring a valid ID so we can prepare the contract if you like the room.",
+    "createdAt": "2026-12-21T12:12:17.773Z"
+   },
+   "lastMessageAt": "2026-12-21T12:12:17.773Z",
+   "unreadCounts": {
+    "u-andrea": 1,
+    "u-ramon": 0
+   },
+   "blockedBy": []
+  },
+  {
+   "id": "c-2",
+   "propertyId": "sn-002",
+   "renterId": "u-paolo",
+   "ownerId": "u-ramon",
+   "participantIds": [
+    "u-paolo",
+    "u-ramon"
+   ],
+   "inquiryId": "i-2",
+   "lastMessage": {
+    "senderId": "u-paolo",
+    "type": "text",
+    "text": "And could I move in on the 15th?",
+    "createdAt": "2026-12-21T13:05:17.773Z"
+   },
+   "lastMessageAt": "2026-12-21T13:05:17.773Z",
+   "unreadCounts": {
+    "u-paolo": 0,
+    "u-ramon": 2
+   },
+   "blockedBy": []
+  },
+  {
+   "id": "c-3",
+   "propertyId": "sn-002",
+   "renterId": "u-joshua",
+   "ownerId": "u-ramon",
+   "participantIds": [
+    "u-joshua",
+    "u-ramon"
+   ],
+   "inquiryId": "i-3",
+   "lastMessage": {
+    "senderId": "u-joshua",
+    "type": "text",
+    "text": "Thanks! My partner and I will talk it over and get back to you this week.",
+    "createdAt": "2026-12-20T09:26:17.773Z"
+   },
+   "lastMessageAt": "2026-12-20T09:26:17.773Z",
+   "unreadCounts": {
+    "u-joshua": 0,
+    "u-ramon": 0
+   },
+   "blockedBy": []
+  },
+  {
+   "id": "c-4",
+   "propertyId": "sn-009",
+   "renterId": "u-andrea",
+   "ownerId": "u-teresita",
+   "participantIds": [
+    "u-andrea",
+    "u-teresita"
+   ],
+   "inquiryId": "i-6",
+   "lastMessage": {
+    "senderId": "u-teresita",
+    "type": "text",
+    "text": "Hi Andrea, it should be. My current tenant leaves in May. I will confirm by next week.",
+    "createdAt": "2026-12-20T12:46:17.773Z"
+   },
+   "lastMessageAt": "2026-12-20T12:46:17.773Z",
+   "unreadCounts": {
+    "u-andrea": 0,
+    "u-teresita": 0
+   },
+   "blockedBy": []
+  },
+  {
+   "id": "c-5",
+   "propertyId": "sn-001",
+   "renterId": "u-mika",
+   "ownerId": "u-ramon",
+   "participantIds": [
+    "u-mika",
+    "u-ramon"
+   ],
+   "inquiryId": "i-4",
+   "lastMessage": {
+    "senderId": "u-mika",
+    "type": "text",
+    "text": "Hello po, is the boarding house female-only? My mother is asking.",
+    "createdAt": "2026-12-21T13:28:17.773Z"
+   },
+   "lastMessageAt": "2026-12-21T13:28:17.773Z",
+   "unreadCounts": {
+    "u-mika": 0,
+    "u-ramon": 1
+   },
+   "blockedBy": []
+  },
+  {
+   "id": "c-6",
+   "propertyId": "sn-002",
+   "renterId": "u-bea",
+   "ownerId": "u-ramon",
+   "participantIds": [
+    "u-bea",
+    "u-ramon"
+   ],
+   "inquiryId": "i-5",
+   "lastMessage": {
+    "senderId": "u-ramon",
+    "type": "text",
+    "text": "Sorry Bea, Studio B is promised to a returning tenant. Studio C may open in March.",
+    "createdAt": "2026-12-15T15:47:17.773Z"
+   },
+   "lastMessageAt": "2026-12-15T15:47:17.773Z",
+   "unreadCounts": {
+    "u-bea": 0,
+    "u-ramon": 0
+   },
+   "blockedBy": []
+  }
+ ],
+ "messages": [
+  {
+   "id": "c-1-m1",
+   "conversationId": "c-1",
+   "senderId": "u-andrea",
+   "type": "text",
+   "text": "Hi po! Is Private 3B (aircon) still available for next month?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-19T11:46:17.773Z",
+   "readAt": "2026-12-19T11:48:17.773Z"
+  },
+  {
+   "id": "c-1-m2",
+   "conversationId": "c-1",
+   "senderId": "u-ramon",
+   "type": "text",
+   "text": "Hi Andrea! Yes, it is free from the 1st. The aircon has its own meter, usually about ₱1,200 a month if you use it at night.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-19T12:36:17.773Z",
+   "readAt": "2026-12-19T12:38:17.773Z"
+  },
+  {
+   "id": "c-1-m3",
+   "conversationId": "c-1",
+   "senderId": "u-andrea",
+   "type": "text",
+   "text": "That is fine. Can I visit on Saturday morning to see the room?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-19T13:26:17.773Z",
+   "readAt": "2026-12-19T13:28:17.773Z"
+  },
+  {
+   "id": "c-1-m4",
+   "conversationId": "c-1",
+   "senderId": "u-ramon",
+   "type": "text",
+   "text": "Saturday 10 AM works. Ask for Manang Lorna at the gate, she is our caretaker.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-19T13:46:17.773Z",
+   "readAt": "2026-12-19T13:48:17.773Z"
+  },
+  {
+   "id": "c-1-m5",
+   "conversationId": "c-1",
+   "senderId": "u-andrea",
+   "type": "text",
+   "text": "Thank you po! I will bring my mom too.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-19T13:56:17.773Z",
+   "readAt": "2026-12-19T13:58:17.773Z"
+  },
+  {
+   "id": "c-1-m6",
+   "conversationId": "c-1",
+   "senderId": "u-ramon",
+   "type": "system",
+   "text": "Ramon accepted your inquiry for Private 3B (aircon).",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T12:11:17.773Z",
+   "readAt": "2026-12-21T12:13:17.773Z"
+  },
+  {
+   "id": "c-1-m7",
+   "conversationId": "c-1",
+   "senderId": "u-ramon",
+   "type": "text",
+   "text": "See you Saturday. Bring a valid ID so we can prepare the contract if you like the room.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T12:12:17.773Z",
+   "readAt": null
+  },
+  {
+   "id": "c-2-m1",
+   "conversationId": "c-2",
+   "senderId": "u-paolo",
+   "type": "text",
+   "text": "Good evening. I work nights at IT Park. Is Studio A quiet during the day?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T07:06:17.773Z",
+   "readAt": "2026-12-21T07:08:17.773Z"
+  },
+  {
+   "id": "c-2-m2",
+   "conversationId": "c-2",
+   "senderId": "u-ramon",
+   "type": "text",
+   "text": "Yes, Studio A faces the garden, not the street. Most of our tenants work regular hours, so daytime is very quiet.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T07:26:17.773Z",
+   "readAt": "2026-12-21T07:28:17.773Z"
+  },
+  {
+   "id": "c-2-m3",
+   "conversationId": "c-2",
+   "senderId": "u-paolo",
+   "type": "text",
+   "text": "Great. Is the ₱25,000 deposit refundable when I move out?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T13:04:17.773Z",
+   "readAt": null
+  },
+  {
+   "id": "c-2-m4",
+   "conversationId": "c-2",
+   "senderId": "u-paolo",
+   "type": "text",
+   "text": "And could I move in on the 15th?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T13:05:17.773Z",
+   "readAt": null
+  },
+  {
+   "id": "c-3-m1",
+   "conversationId": "c-3",
+   "senderId": "u-joshua",
+   "type": "text",
+   "text": "Hi, is the Wi-Fi fast enough for uploading video? I edit from home.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-20T07:46:17.773Z",
+   "readAt": "2026-12-20T07:48:17.773Z"
+  },
+  {
+   "id": "c-3-m2",
+   "conversationId": "c-3",
+   "senderId": "u-ramon",
+   "type": "text",
+   "text": "It is fiber, 200 Mbps shared by six units. Two tenants work from home and have had no problems.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-20T08:36:17.773Z",
+   "readAt": "2026-12-20T08:38:17.773Z"
+  },
+  {
+   "id": "c-3-m3",
+   "conversationId": "c-3",
+   "senderId": "u-joshua",
+   "type": "text",
+   "text": "Thanks! My partner and I will talk it over and get back to you this week.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-20T09:26:17.773Z",
+   "readAt": "2026-12-20T09:28:17.773Z"
+  },
+  {
+   "id": "c-5-m1",
+   "conversationId": "c-5",
+   "senderId": "u-mika",
+   "type": "text",
+   "text": "Hello po, is the boarding house female-only? My mother is asking.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-21T13:28:17.773Z",
+   "readAt": null
+  },
+  {
+   "id": "c-4-m1",
+   "conversationId": "c-4",
+   "senderId": "u-andrea",
+   "type": "text",
+   "text": "Hello! I may do my clinical rotation in Tagbilaran next semester. Is the studio available from June?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-20T11:46:17.773Z",
+   "readAt": "2026-12-20T11:48:17.773Z"
+  },
+  {
+   "id": "c-4-m2",
+   "conversationId": "c-4",
+   "senderId": "u-teresita",
+   "type": "text",
+   "text": "Hi Andrea, it should be. My current tenant leaves in May. I will confirm by next week.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-20T12:46:17.773Z",
+   "readAt": "2026-12-20T12:48:17.773Z"
+  },
+  {
+   "id": "c-6-m1",
+   "conversationId": "c-6",
+   "senderId": "u-bea",
+   "type": "text",
+   "text": "Is Studio B available for a one-year lease?",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-15T13:46:17.773Z",
+   "readAt": "2026-12-15T13:48:17.773Z"
+  },
+  {
+   "id": "c-6-m2",
+   "conversationId": "c-6",
+   "senderId": "u-ramon",
+   "type": "system",
+   "text": "Ramon declined the inquiry.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-15T15:46:17.773Z",
+   "readAt": "2026-12-15T15:48:17.773Z"
+  },
+  {
+   "id": "c-6-m3",
+   "conversationId": "c-6",
+   "senderId": "u-ramon",
+   "type": "text",
+   "text": "Sorry Bea, Studio B is promised to a returning tenant. Studio C may open in March.",
+   "attachmentUrl": null,
+   "createdAt": "2026-12-15T15:47:17.773Z",
+   "readAt": "2026-12-15T15:49:17.773Z"
+  }
+ ],
+ "inquiries": [
+  {
+   "id": "i-1",
+   "propertyId": "sn-001",
+   "roomId": "r-4",
+   "renterId": "u-andrea",
+   "ownerId": "u-ramon",
+   "message": "Hi po! Is Private 3B (aircon) still available for next month?",
+   "moveInDate": "2027-01-11T13:46:17.773Z",
+   "occupants": 1,
+   "status": "accepted",
+   "conversationId": "c-1",
+   "createdAt": "2026-12-19T11:46:17.773Z"
+  },
+  {
+   "id": "i-2",
+   "propertyId": "sn-002",
+   "roomId": "r-5",
+   "renterId": "u-paolo",
+   "ownerId": "u-ramon",
+   "message": "Good evening. I work nights at IT Park. Is Studio A quiet during the day?",
+   "moveInDate": "2026-12-31T13:46:17.773Z",
+   "occupants": 1,
+   "status": "pending",
+   "conversationId": "c-2",
+   "createdAt": "2026-12-21T07:06:17.773Z"
+  },
+  {
+   "id": "i-3",
+   "propertyId": "sn-002",
+   "roomId": "r-7",
+   "renterId": "u-joshua",
+   "ownerId": "u-ramon",
+   "message": "Hi, is the Wi-Fi fast enough for uploading video? I edit from home.",
+   "moveInDate": "2027-01-04T13:46:17.773Z",
+   "occupants": 2,
+   "status": "pending",
+   "conversationId": "c-3",
+   "createdAt": "2026-12-20T07:46:17.773Z"
+  },
+  {
+   "id": "i-4",
+   "propertyId": "sn-001",
+   "roomId": "r-1",
+   "renterId": "u-mika",
+   "ownerId": "u-ramon",
+   "message": "Hello po, is the boarding house female-only? My mother is asking.",
+   "moveInDate": "2027-01-20T13:46:17.773Z",
+   "occupants": 1,
+   "status": "pending",
+   "conversationId": "c-5",
+   "createdAt": "2026-12-21T13:28:17.773Z"
+  },
+  {
+   "id": "i-5",
+   "propertyId": "sn-002",
+   "roomId": "r-6",
+   "renterId": "u-bea",
+   "ownerId": "u-ramon",
+   "message": "Is Studio B available for a one-year lease?",
+   "moveInDate": "2026-12-28T13:46:17.773Z",
+   "occupants": 1,
+   "status": "declined",
+   "conversationId": "c-6",
+   "createdAt": "2026-12-15T13:46:17.773Z"
+  },
+  {
+   "id": "i-6",
+   "propertyId": "sn-009",
+   "roomId": "r-19",
+   "renterId": "u-andrea",
+   "ownerId": "u-teresita",
+   "message": "Hello! I may do my clinical rotation in Tagbilaran next semester. Is the studio available from June?",
+   "moveInDate": "2027-02-19T13:46:17.773Z",
+   "occupants": 1,
+   "status": "pending",
+   "conversationId": "c-4",
+   "createdAt": "2026-12-20T11:46:17.773Z"
+  }
+ ],
+ "notifications": [
+  {
+   "id": "n-1",
+   "userId": "u-andrea",
+   "type": "message",
+   "actor": {
+    "id": "u-ramon",
+    "name": "Ramon Dela Cruz",
+    "avatarUrl": null
+   },
+   "place": {
+    "id": "sn-001",
+    "name": "Casa Talamban Boarding House",
+    "photoUrl": "assets/images/properties/ext-03-sm.jpg"
+   },
+   "title": "sent you a message",
+   "body": "“See you Saturday. Bring a valid ID so we can prepare the contract…”",
+   "link": "/messages/c-1",
+   "read": false,
+   "createdAt": "2026-12-21T12:12:17.773Z"
+  },
+  {
+   "id": "n-2",
+   "userId": "u-andrea",
+   "type": "inquiry-update",
+   "actor": {
+    "id": "u-ramon",
+    "name": "Ramon Dela Cruz",
+    "avatarUrl": null
+   },
+   "place": {
+    "id": "sn-001",
+    "name": "Casa Talamban Boarding House",
+    "photoUrl": "assets/images/properties/ext-03-sm.jpg"
+   },
+   "title": "accepted your inquiry for Private 3B",
+   "body": "Their mobile number is now in your chat.",
+   "link": "/messages/c-1",
+   "read": false,
+   "createdAt": "2026-12-21T12:11:17.773Z"
+  },
+  {
+   "id": "n-3",
+   "userId": "u-andrea",
+   "type": "availability",
+   "actor": null,
+   "place": {
+    "id": "sn-010",
+    "name": "Krus na Ligas Student Dorm",
+    "photoUrl": "assets/images/properties/ext-04-sm.jpg"
+   },
+   "title": "Double 302 at Krus na Ligas Student Dorm is free again",
+   "body": "You saved this place.",
+   "link": "/properties/sn-010",
+   "read": true,
+   "createdAt": "2026-12-19T13:46:17.773Z"
+  },
+  {
+   "id": "n-4",
+   "userId": "u-andrea",
+   "type": "verification",
+   "actor": null,
+   "place": null,
+   "title": "Your renter profile is certified",
+   "body": "Owners see the certified mark on your inquiries.",
+   "link": "/account",
+   "read": true,
+   "createdAt": "2026-12-12T13:46:17.773Z"
+  },
+  {
+   "id": "n-5",
+   "userId": "u-ramon",
+   "type": "inquiry",
+   "actor": {
+    "id": "u-mika",
+    "name": "Mika Fernandez",
+    "avatarUrl": null
+   },
+   "place": {
+    "id": "sn-001",
+    "name": "Casa Talamban Boarding House",
+    "photoUrl": "assets/images/properties/ext-03-sm.jpg"
+   },
+   "title": "sent an inquiry for Bedspace 2A",
+   "body": "“Hello po, is the boarding house female-only? My mother is asking.”",
+   "link": "/owner/inquiries",
+   "read": false,
+   "createdAt": "2026-12-21T13:28:17.773Z"
+  },
+  {
+   "id": "n-6",
+   "userId": "u-ramon",
+   "type": "message",
+   "actor": {
+    "id": "u-paolo",
+    "name": "Paolo Reyes",
+    "avatarUrl": null
+   },
+   "place": {
+    "id": "sn-002",
+    "name": "Lahug Garden Studios",
+    "photoUrl": "assets/images/properties/liv-01-sm.jpg"
+   },
+   "title": "sent you 2 messages",
+   "body": "“And could I move in on the 15th?”",
+   "link": "/messages/c-2",
+   "read": false,
+   "createdAt": "2026-12-21T13:05:17.773Z"
+  },
+  {
+   "id": "n-7",
+   "userId": "u-ramon",
+   "type": "listing-rejected",
+   "actor": null,
+   "place": {
+    "id": "sn-005",
+    "name": "Kamputhaw Room for Rent",
+    "photoUrl": "assets/images/properties/bed-07-sm.jpg"
+   },
+   "title": "Kamputhaw Room for Rent needs a few changes",
+   "body": "The only photo doesn’t match the room described. Add at least three recent photos of the room and bathroom.",
+   "link": "/owner/properties",
+   "read": false,
+   "createdAt": "2026-12-14T13:46:17.773Z"
+  },
+  {
+   "id": "n-8",
+   "userId": "u-ramon",
+   "type": "listing-approved",
+   "actor": null,
+   "place": {
+    "id": "sn-003",
+    "name": "Apas Workers Dorm",
+    "photoUrl": "assets/images/properties/bed-03-sm.jpg"
+   },
+   "title": "Apas Workers Dorm is live",
+   "body": "Renters can find it in search now.",
+   "link": "/properties/sn-003",
+   "read": true,
+   "createdAt": "2026-11-05T13:46:17.773Z"
+  },
+  {
+   "id": "n-9",
+   "userId": "u-ramon",
+   "type": "verification",
+   "actor": null,
+   "place": null,
+   "title": "You’re a verified owner",
+   "body": "Your listings now show the verified badge.",
+   "link": "/owner/verification",
+   "read": true,
+   "createdAt": "2025-11-16T13:46:17.773Z"
+  }
+ ],
+ "reports": [
+  {
+   "id": "rep-1",
+   "targetType": "property",
+   "targetId": "sn-017",
+   "reporterId": "u-bea",
+   "reason": "wrong-price",
+   "details": "The owner told me the rent is ₱15,000, not ₱13,000 as listed.",
+   "status": "open",
+   "resolutionNote": null,
+   "createdAt": "2026-12-18T13:46:17.773Z"
+  },
+  {
+   "id": "rep-2",
+   "targetType": "property",
+   "targetId": "sn-017",
+   "reporterId": "u-andrea",
+   "reason": "not-available",
+   "details": "Says available but the owner replied it was taken last month.",
+   "status": "open",
+   "resolutionNote": null,
+   "createdAt": "2026-12-20T13:46:17.773Z"
+  },
+  {
+   "id": "rep-3",
+   "targetType": "user",
+   "targetId": "u-carlo",
+   "reporterId": "u-teresita",
+   "reason": "harassment",
+   "details": "Sent repeated rude messages after I declined his inquiry.",
+   "status": "resolved",
+   "resolutionNote": "Account suspended after review of the conversation.",
+   "createdAt": "2026-12-15T13:46:17.773Z"
+  },
+  {
+   "id": "rep-4",
+   "targetType": "conversation",
+   "targetId": "c-3",
+   "reporterId": "u-joshua",
+   "reason": "other",
+   "details": "Testing the report button, please ignore.",
+   "status": "dismissed",
+   "resolutionNote": "No issue found.",
+   "createdAt": "2026-12-09T13:46:17.773Z"
+  }
+ ],
+ "reviews": [
+  {
+   "id": "rv-1",
+   "propertyId": "sn-001",
+   "authorId": "u-mika",
+   "rating": 5,
+   "text": "Caretaker is kind and the place is always clean. Very close to USC.",
+   "status": "published",
+   "createdAt": "2026-11-11T13:46:17.773Z"
+  },
+  {
+   "id": "rv-2",
+   "propertyId": "sn-001",
+   "authorId": "u-paolo",
+   "rating": 4,
+   "text": "Good value. Wi-Fi slows down at night when everyone is online.",
+   "status": "published",
+   "createdAt": "2026-09-22T13:46:17.773Z"
+  },
+  {
+   "id": "rv-3",
+   "propertyId": "sn-002",
+   "authorId": "u-joshua",
+   "rating": 5,
+   "text": "Quiet studio and the garden is lovely. Owner replies fast.",
+   "status": "published",
+   "createdAt": "2026-12-01T13:46:17.773Z"
+  },
+  {
+   "id": "rv-4",
+   "propertyId": "sn-010",
+   "authorId": "u-bea",
+   "rating": 4,
+   "text": "Study hall saved my thesis year. Bathrooms get busy at 7 AM.",
+   "status": "published",
+   "createdAt": "2026-10-27T13:46:17.773Z"
+  },
+  {
+   "id": "rv-5",
+   "propertyId": "sn-017",
+   "authorId": "u-carlo",
+   "rating": 1,
+   "text": "Worst place ever, owner is a scammer!!! Contact me for a better deal.",
+   "status": "flagged",
+   "createdAt": "2026-12-13T13:46:17.773Z"
+  },
+  {
+   "id": "rv-6",
+   "propertyId": "sn-007",
+   "authorId": "u-nina",
+   "rating": 5,
+   "text": "Feels like home. Tita Teresita checks on us every night.",
+   "status": "published",
+   "createdAt": "2026-12-07T13:46:17.773Z"
+  }
+ ],
+ "verifications": [
+  {
+   "id": "v-1",
+   "kind": "owner",
+   "subjectId": "u-liza",
+   "submittedBy": "u-liza",
+   "documents": [
+    {
+     "label": "Government ID",
+     "fileName": "umid-front.jpg"
+    },
+    {
+     "label": "Proof of ownership",
+     "fileName": "tax-declaration-2026.pdf"
+    }
+   ],
+   "status": "pending",
+   "note": null,
+   "submittedAt": "2026-12-19T13:46:17.773Z",
+   "reviewedAt": null
+  },
+  {
+   "id": "v-2",
+   "kind": "owner",
+   "subjectId": "u-marco",
+   "submittedBy": "u-marco",
+   "documents": [
+    {
+     "label": "Government ID",
+     "fileName": "drivers-license.jpg"
+    },
+    {
+     "label": "Business permit",
+     "fileName": "mayors-permit.pdf"
+    }
+   ],
+   "status": "pending",
+   "note": null,
+   "submittedAt": "2026-12-20T13:46:17.773Z",
+   "reviewedAt": null
+  },
+  {
+   "id": "v-3",
+   "kind": "owner",
+   "subjectId": "u-ramon",
+   "submittedBy": "u-ramon",
+   "documents": [
+    {
+     "label": "Government ID",
+     "fileName": "passport.jpg"
+    },
+    {
+     "label": "Proof of ownership",
+     "fileName": "land-title.pdf"
+    }
+   ],
+   "status": "verified",
+   "note": "Documents match. Approved.",
+   "submittedAt": "2025-11-11T13:46:17.773Z",
+   "reviewedAt": "2025-11-16T13:46:17.773Z"
+  },
+  {
+   "id": "v-4",
+   "kind": "property",
+   "subjectId": "sn-003",
+   "submittedBy": "u-ramon",
+   "documents": [
+    {
+     "label": "Barangay permit",
+     "fileName": "brgy-apas-permit.pdf"
+    },
+    {
+     "label": "Fire safety certificate",
+     "fileName": "fsic-2026.pdf"
+    }
+   ],
+   "status": "pending",
+   "note": null,
+   "submittedAt": "2026-12-16T13:46:17.773Z",
+   "reviewedAt": null
+  },
+  {
+   "id": "v-5",
+   "kind": "property",
+   "subjectId": "sn-009",
+   "submittedBy": "u-teresita",
+   "documents": [
+    {
+     "label": "Barangay permit",
+     "fileName": "taloto-permit.pdf"
+    }
+   ],
+   "status": "pending",
+   "note": null,
+   "submittedAt": "2026-12-17T13:46:17.773Z",
+   "reviewedAt": null
+  }
+ ],
+ "favorites": {
+  "u-andrea": [
+   "sn-002",
+   "sn-007",
+   "sn-010"
+  ]
+ },
+ "recentlyViewed": {
+  "u-andrea": [
+   "sn-001",
+   "sn-002",
+   "sn-003",
+   "sn-009"
+  ]
+ }
+}

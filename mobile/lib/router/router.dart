@@ -1,0 +1,187 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
+
+import '../models/enums.dart';
+import '../screens/menu_screen.dart';
+import '../screens/placeholder_screen.dart';
+import '../screens/sign_in_screen.dart';
+import '../state/session.dart';
+import '../widgets/app_shell.dart';
+import 'routes.dart';
+
+/// Renting tabs: Search, Saved, Messages, Menu (as on the website's phone bar).
+const _renterTabs = [
+  TabItem(label: 'Search', icon: LucideIcons300.search, activeIcon: LucideIcons.search),
+  TabItem(label: 'Saved', icon: LucideIcons300.heart, activeIcon: LucideIcons.heart),
+  TabItem(label: 'Messages', icon: LucideIcons300.messageSquare, activeIcon: LucideIcons.messageSquare),
+  TabItem(label: 'Menu', icon: LucideIcons300.menu, activeIcon: LucideIcons.menu),
+];
+
+/// Owner tabs: Home, Inquiries, Messages, Menu.
+const _ownerTabs = [
+  TabItem(label: 'Home', icon: LucideIcons300.house, activeIcon: LucideIcons.house),
+  TabItem(label: 'Inquiries', icon: LucideIcons300.userCheck, activeIcon: LucideIcons.userCheck),
+  TabItem(label: 'Messages', icon: LucideIcons300.messageSquare, activeIcon: LucideIcons.messageSquare),
+  TabItem(label: 'Menu', icon: LucideIcons300.menu, activeIcon: LucideIcons.menu),
+];
+
+GoRoute _soon(String path, String title, IconData icon, int phase, String description) => GoRoute(
+  path: path,
+  builder: (context, state) => PlaceholderScreen(title: title, icon: icon, phase: phase, description: description),
+);
+
+StatefulShellBranch _branch(String path, Widget Function() screen) => StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: path,
+      pageBuilder: (context, state) => NoTransitionPage(child: screen()),
+    ),
+  ],
+);
+
+final routerProvider = Provider<GoRouter>((ref) {
+  // Re-checks the redirect whenever someone signs in or out or switches workspace.
+  final refresh = ValueNotifier<SessionState>(ref.read(sessionProvider));
+  ref.listen(sessionProvider, (_, next) => refresh.value = next);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: Routes.explore,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider);
+      final path = state.uri.path;
+      final owner = session.isSignedIn && session.workspace == Workspace.owner;
+      // Each workspace has its own tabs; send people to theirs.
+      if (!owner && Routes.isOwnerPath(path)) return Routes.explore;
+      if (owner && Routes.renterTabs.contains(path)) return Routes.ownerHome;
+      return null;
+    },
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell, tabs: _renterTabs),
+        branches: [
+          _branch(
+            Routes.explore,
+            () => const PlaceholderScreen(
+              title: 'Search',
+              icon: LucideIcons.search,
+              phase: 2,
+              description: 'Listings, filters, the map and listing details are next.',
+              isTabRoot: true,
+              showLogo: true,
+            ),
+          ),
+          _branch(
+            Routes.saved,
+            () => const SignInGate(
+              title: 'Saved',
+              heading: 'Sign in to see your saved places',
+              icon: LucideIcons.heart,
+              reason: 'Keep the places you like in one list, on any device.',
+              child: PlaceholderScreen(
+                title: 'Saved',
+                icon: LucideIcons.heart,
+                phase: 4,
+                description: 'The places you save with the heart will be listed here.',
+                isTabRoot: true,
+              ),
+            ),
+          ),
+          _branch(
+            Routes.messages,
+            () => const SignInGate(
+              title: 'Messages',
+              heading: 'Sign in to see your messages',
+              icon: LucideIcons.messageSquare,
+              reason: 'Chat with owners about the places you’re interested in.',
+              child: PlaceholderScreen(
+                title: 'Messages',
+                icon: LucideIcons.messageSquare,
+                phase: 6,
+                description: 'Your chats with owners will be listed here.',
+                isTabRoot: true,
+              ),
+            ),
+          ),
+          _branch(Routes.menu, () => const MenuScreen()),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell, tabs: _ownerTabs),
+        branches: [
+          _branch(
+            Routes.ownerHome,
+            () => const PlaceholderScreen(
+              title: 'Overview',
+              icon: LucideIcons.house,
+              phase: 5,
+              description: 'Your listings, new inquiries and tasks at a glance.',
+              isTabRoot: true,
+            ),
+          ),
+          _branch(
+            Routes.ownerInquiries,
+            () => const PlaceholderScreen(
+              title: 'Inquiries',
+              icon: LucideIcons.userCheck,
+              phase: 5,
+              description: 'Renters’ inquiries, ready to accept or decline.',
+              isTabRoot: true,
+            ),
+          ),
+          _branch(
+            Routes.ownerMessages,
+            () => const PlaceholderScreen(
+              title: 'Messages',
+              icon: LucideIcons.messageSquare,
+              phase: 6,
+              description: 'Your chats with renters will be listed here.',
+              isTabRoot: true,
+            ),
+          ),
+          _branch(Routes.ownerMenu, () => const MenuScreen()),
+        ],
+      ),
+      GoRoute(path: Routes.signIn, builder: (context, state) => const SignInScreen()),
+      _soon(Routes.register, 'Sign up', LucideIcons.userPlus, 3, 'Create an account with your name and email.'),
+      _soon(Routes.forgotPassword, 'Password reset', LucideIcons.keyRound, 3, 'Get a link to choose a new password.'),
+      _soon(Routes.map, 'Map view', LucideIcons.map, 2, 'Listings on a map, near your school or work.'),
+      _soon('/properties/:id', 'Listing details', LucideIcons.house, 2, 'Photos, rooms, prices and house rules.'),
+      _soon('/chat/:id', 'Chat', LucideIcons.messageSquare, 6, 'Your conversation with the owner or renter.'),
+      _soon(Routes.notifications, 'Notifications', LucideIcons.bell, 6, 'Replies, inquiry updates and listing news.'),
+      _soon(
+        Routes.account,
+        'Profile & settings',
+        LucideIcons.settings,
+        4,
+        'Your details, renter profile and password.',
+      ),
+      _soon(Routes.recent, 'Recently viewed', LucideIcons.history, 4, 'The listings you opened lately.'),
+      _soon(Routes.renterInquiries, 'Inquiries', LucideIcons.send, 4, 'The inquiries you sent and their answers.'),
+      _soon(Routes.ownerProperties, 'My properties', LucideIcons.building, 5, 'Every listing you own and its status.'),
+      _soon(Routes.ownerNewProperty, 'Add property', LucideIcons.plus, 5, 'List a place in a few steps.'),
+      _soon(Routes.ownerRooms, 'Rooms', LucideIcons.bedDouble, 5, 'Prices, beds and availability per room.'),
+      _soon(
+        Routes.ownerVerification,
+        'Verification',
+        LucideIcons.shieldCheck,
+        5,
+        'Send your documents for the verified badge.',
+      ),
+      _soon(
+        Routes.listYourProperty,
+        'List your property',
+        LucideIcons.plus,
+        5,
+        'Turn on the owner side of your account.',
+      ),
+      _soon(Routes.about, 'About', LucideIcons.info, 7, 'What StayNear is and who it’s for.'),
+      _soon(Routes.faq, 'Questions & answers', LucideIcons.circleHelp, 7, 'Answers for renters and owners.'),
+      _soon(Routes.contact, 'Contact us', LucideIcons.mail, 7, 'Send the StayNear team a message.'),
+    ],
+  );
+});
