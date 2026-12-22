@@ -94,7 +94,7 @@ class MockUserService implements UserService {
         fullName: fullName?.trim(),
         phoneNumber: phoneNumber == null ? user.phoneNumber : (phoneNumber.isEmpty ? null : phoneNumber),
         city: city == null ? user.city : (city.trim().isEmpty ? null : city.trim()),
-        avatarUrl: avatarUrl ?? user.avatarUrl,
+        avatarUrl: avatarUrl == null ? user.avatarUrl : (avatarUrl.isEmpty ? null : avatarUrl),
       ),
     );
   }

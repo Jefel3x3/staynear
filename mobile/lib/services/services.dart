@@ -31,6 +31,7 @@ class Services {
     required this.notifications,
     required this.reports,
     required this.verification,
+    required this.support,
     required this.settings,
     required this.places,
   });
@@ -48,6 +49,7 @@ class Services {
     notifications: MockNotificationService(db),
     reports: MockReportService(db),
     verification: MockVerificationService(db),
+    support: MockSupportService(db),
     settings: MockSettingsService(db),
     places: db.places,
   );
@@ -64,6 +66,7 @@ class Services {
   final NotificationService notifications;
   final ReportService reports;
   final VerificationService verification;
+  final SupportService support;
   final SettingsService settings;
 
   /// Cities and landmarks for suggestions. Bundled with the app, not fetched.

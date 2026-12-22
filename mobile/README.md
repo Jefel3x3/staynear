@@ -22,6 +22,52 @@ flutter analyze
 flutter test
 ```
 
+## Release builds
+
+```bash
+flutter build apk --release --split-per-abi   # one APK per phone type, about 25 MB each
+flutter build appbundle --release             # for the Play Store
+```
+
+The APKs land in `build/app/outputs/flutter-apk/`. Most phones need
+`app-arm64-v8a-release.apk`; the emulator on a PC needs `app-x86_64-release.apk`.
+
+Without an upload key, release builds are signed with the debug key. That's fine for
+trying the app, but the Play Store won't accept them.
+
+### Upload key (Play Store)
+
+Create the key once and keep it somewhere safe. If it's lost, you can't publish updates
+under the same listing without asking Google to reset it.
+
+```bash
+keytool -genkey -v -keystore android/upload-keystore.jks -keyalg RSA -keysize 2048 \
+  -validity 10000 -alias upload
+```
+
+Then create `android/key.properties`:
+
+```properties
+storePassword=<the password you chose>
+keyPassword=<the password you chose>
+keyAlias=upload
+storeFile=../upload-keystore.jks
+```
+
+`storeFile` is relative to `android/app`. Both files are git-ignored. Never commit them
+or send them to anyone.
+
+## App icon and splash screen
+
+The icon and splash are vector drawables in `android/app/src/main/res`
+(`drawable/ic_launcher_*.xml`, `drawable/splash_*.xml`, `mipmap-anydpi-v26/`), so they
+stay sharp at every size. Android 13 and later can also show the plain themed icon.
+The PNG icons are for Android 7 and older. After changing the logo, redraw them with:
+
+```bash
+flutter test tool/render_launcher_icons_test.dart
+```
+
 ## How it's put together
 
 | Folder | What's in it |
@@ -34,6 +80,8 @@ flutter test
 | `lib/router` | Every path (`routes.dart`) and the two sets of tabs (`router.dart`) |
 | `lib/theme` | Colours and text styles, from `src/index.css` |
 | `lib/widgets`, `lib/screens` | Shared pieces and the screens |
+| `lib/content` | Longer help text, such as the questions and answers |
+| `tool` | Fixture export and the icon renderer |
 | `assets/demo` | Demo data exported from the website |
 
 Admin tools stay on the website, so the app has renting and owner tabs only.

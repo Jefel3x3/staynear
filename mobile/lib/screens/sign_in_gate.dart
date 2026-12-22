@@ -8,41 +8,6 @@ import '../state/session.dart';
 import '../widgets/common.dart';
 import '../widgets/tab_header.dart';
 
-/// Stands in for a screen a later build phase adds, so navigation can be tried end to
-/// end now. Each one says which phase replaces it.
-class PlaceholderScreen extends StatelessWidget {
-  const PlaceholderScreen({
-    super.key,
-    required this.title,
-    required this.icon,
-    required this.phase,
-    required this.description,
-    this.isTabRoot = false,
-    this.showLogo = false,
-  });
-
-  final String title;
-  final IconData icon;
-  final int phase;
-  final String description;
-
-  /// Tab roots get the tab header (logo or title, bell); other screens a back button.
-  final bool isTabRoot;
-  final bool showLogo;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: isTabRoot ? TabHeader(title: showLogo ? null : title) : AppBar(title: Text(title)),
-      body: Center(
-        child: SingleChildScrollView(
-          child: EmptyState(icon: icon, title: '$title comes in phase $phase', description: description),
-        ),
-      ),
-    );
-  }
-}
-
 /// Shown on tabs that need an account, such as Saved and Messages, when nobody is
 /// signed in.
 class SignInGate extends ConsumerWidget {

@@ -8,6 +8,7 @@ import '../models/enums.dart';
 import '../screens/account_screen.dart';
 import '../screens/chat_screen.dart';
 import '../screens/explore_screen.dart';
+import '../screens/help_screens.dart';
 import '../screens/list_your_property_screen.dart';
 import '../screens/listing_editor_screen.dart';
 import '../screens/map_screen.dart';
@@ -20,7 +21,7 @@ import '../screens/owner_properties_screen.dart';
 import '../screens/owner_rooms_screen.dart';
 import '../screens/owner_verification_screen.dart';
 import '../screens/password_reset_screens.dart';
-import '../screens/placeholder_screen.dart';
+import '../screens/sign_in_gate.dart';
 import '../screens/property_screen.dart';
 import '../screens/recent_screen.dart';
 import '../screens/register_screen.dart';
@@ -58,11 +59,6 @@ const _ownerTabs = [
   ),
   TabItem(label: 'Menu', icon: LucideIcons300.menu, activeIcon: LucideIcons.menu),
 ];
-
-GoRoute _soon(String path, String title, IconData icon, int phase, String description) => GoRoute(
-  path: path,
-  builder: (context, state) => PlaceholderScreen(title: title, icon: icon, phase: phase, description: description),
-);
 
 /// A full-screen page for signed-in people; [screen] shows the sign-in prompt to guests.
 GoRoute _signedIn(String path, Widget Function() screen) => GoRoute(path: path, builder: (context, state) => screen());
@@ -233,9 +229,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: Routes.listYourProperty, builder: (context, state) => const ListYourPropertyScreen()),
-      _soon(Routes.about, 'About', LucideIcons.info, 7, 'What StayNear is and who it’s for.'),
-      _soon(Routes.faq, 'Questions & answers', LucideIcons.circleHelp, 7, 'Answers for renters and owners.'),
-      _soon(Routes.contact, 'Contact us', LucideIcons.mail, 7, 'Send the StayNear team a message.'),
+      GoRoute(path: Routes.about, builder: (context, state) => const AboutScreen()),
+      GoRoute(path: Routes.faq, builder: (context, state) => const FaqScreen()),
+      GoRoute(path: Routes.contact, builder: (context, state) => const ContactScreen()),
     ],
   );
 });

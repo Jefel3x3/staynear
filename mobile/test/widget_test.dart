@@ -1247,4 +1247,92 @@ void main() {
       await letSnackBarsGo(tester);
     });
   });
+
+  group('help and profile photo', () {
+    test('a contact message gets a reference; a too-short one is refused', () async {
+      final services = Services.demo(loadDb());
+      final reference = await services.support.sendContactMessage(
+        name: 'Andrea',
+        email: 'andrea@example.com',
+        topic: SupportTopic.listing,
+        message: 'The listing photos do not match the place I visited.',
+      );
+      expect(reference, matches(RegExp(r'^SN-[0-9A-F]{6}$')));
+      await expectLater(
+        services.support.sendContactMessage(
+          name: 'Andrea',
+          email: 'andrea@example.com',
+          topic: SupportTopic.general,
+          message: 'Hi',
+        ),
+        throwsA(isA<ServiceException>()),
+      );
+    });
+
+    test('a profile photo is set, kept on other edits, and removed with an empty value', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      await services.users.update('u-andrea', avatarUrl: '/data/photo.jpg');
+      expect(db.userById('u-andrea')!.avatarUrl, '/data/photo.jpg');
+      await services.users.update('u-andrea', city: 'Cebu City');
+      expect(db.userById('u-andrea')!.avatarUrl, '/data/photo.jpg');
+      await services.users.update('u-andrea', avatarUrl: '');
+      expect(db.userById('u-andrea')!.avatarUrl, isNull);
+    });
+
+    Future<ProviderContainer> pumpGuest(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [servicesProvider.overrideWithValue(Services.demo(loadDb()))],
+          child: const StayNearApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return ProviderScope.containerOf(tester.element(find.byType(StayNearApp)));
+    }
+
+    Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the menu opens About and Questions; an answer opens', (tester) async {
+      final container = await pumpGuest(tester);
+      container.read(routerProvider).push(Routes.about);
+      await tester.pumpAndSettle();
+      expect(find.text('Find a room without scrolling a hundred posts.'), findsOneWidget);
+      expect(find.text('For owners'), findsOneWidget);
+
+      container.read(routerProvider).push(Routes.faq);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Deposits and rent are agreed directly'), findsNothing);
+      await tapAndSettle(tester, find.text('Do I pay through StayNear?'));
+      expect(find.textContaining('Deposits and rent are agreed directly'), findsOneWidget);
+    });
+
+    testWidgets('the contact form checks its fields, then gives a reference', (tester) async {
+      final container = await pumpGuest(tester);
+      container.read(routerProvider).push(Routes.contact);
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.text('Send message'));
+      expect(find.text('Enter your name.'), findsOneWidget);
+      expect(find.text('Tell us a bit more (at least 20 characters).'), findsOneWidget);
+
+      await tester.enterText(find.widgetWithText(TextFormField, 'Your name'), 'Lea Santos');
+      await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'lea@example.com');
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Message'),
+        'How long does it take to review a new listing?',
+      );
+      await tester.pump();
+      await tapAndSettle(tester, find.text('Send message'));
+      expect(find.text('Message received'), findsOneWidget);
+      expect(find.textContaining('SN-'), findsOneWidget);
+    });
+  });
 }

@@ -110,3 +110,19 @@ String? validateReportDetails(String? value) {
   if (v.length > 1000) return 'Keep it under 1,000 characters.';
   return null;
 }
+
+/* ---------- Contact form ---------- */
+
+String? validateContactName(String? value) {
+  final v = (value ?? '').trim();
+  if (v.length < 2) return 'Enter your name.';
+  if (v.length > 80) return 'Keep your name under 80 characters.';
+  return null;
+}
+
+String? validateContactMessage(String? value) {
+  final v = (value ?? '').trim();
+  if (v.length < 20) return 'Tell us a bit more (at least 20 characters).';
+  if (v.length > 2000) return 'Keep it under 2,000 characters.';
+  return null;
+}

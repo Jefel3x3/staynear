@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,7 +20,7 @@ import '../widgets/form_bits.dart';
 import '../widgets/property_bits.dart';
 
 /// "Profile & settings". Ported from src/pages/account/AccountPage.tsx and the forms
-/// in src/components/account. The profile photo waits for the image picker (Phase 7).
+/// in src/components/account.
 class AccountScreen extends ConsumerWidget {
   const AccountScreen({super.key});
 
@@ -269,7 +270,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
         children: [
           Row(
             children: [
-              Avatar(name: user.fullName, imageUrl: user.avatarUrl, size: 56),
+              _AvatarPicker(user: user),
               const SizedBox(width: 12),
               Expanded(
                 child: Container(
@@ -884,6 +885,133 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The profile photo: tap to take or choose one, or remove it. Demo: the photo stays on
+/// this phone. Ported from `AvatarPicker` in src/components/account/ProfileForm.tsx.
+class _AvatarPicker extends ConsumerStatefulWidget {
+  const _AvatarPicker({required this.user});
+
+  final User user;
+
+  @override
+  ConsumerState<_AvatarPicker> createState() => _AvatarPickerState();
+}
+
+enum _PhotoAction { camera, gallery, remove }
+
+class _AvatarPickerState extends ConsumerState<_AvatarPicker> {
+  var _busy = false;
+
+  Future<void> _choose() async {
+    final hasPhoto = widget.user.avatarUrl != null;
+    final action = await showModalBottomSheet<_PhotoAction>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(LucideIcons.camera),
+              title: const Text('Take a photo'),
+              onTap: () => Navigator.of(context).pop(_PhotoAction.camera),
+            ),
+            ListTile(
+              leading: const Icon(LucideIcons.images),
+              title: const Text('Choose from your photos'),
+              onTap: () => Navigator.of(context).pop(_PhotoAction.gallery),
+            ),
+            if (hasPhoto)
+              ListTile(
+                leading: const Icon(LucideIcons.trash2, color: AppColors.danger),
+                title: const Text('Remove photo', style: TextStyle(color: AppColors.danger)),
+                onTap: () => Navigator.of(context).pop(_PhotoAction.remove),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    if (action == _PhotoAction.remove) return _save('');
+    try {
+      final file = await ImagePicker().pickImage(
+        source: action == _PhotoAction.camera ? ImageSource.camera : ImageSource.gallery,
+        preferredCameraDevice: CameraDevice.front,
+        maxWidth: 600,
+        imageQuality: 85,
+      );
+      if (file != null && mounted) await _save(file.path);
+    } on PlatformException {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('The camera or photos couldn’t be opened. Allow StayNear to use them and try again.'),
+          ),
+        );
+      }
+    }
+  }
+
+  /// An empty [avatarUrl] removes the photo.
+  Future<void> _save(String avatarUrl) async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      final updated = await ref.read(servicesProvider).users.update(widget.user.id, avatarUrl: avatarUrl);
+      ref.read(sessionProvider.notifier).userChanged(updated);
+      messenger.showSnackBar(SnackBar(content: Text(avatarUrl.isEmpty ? 'Photo removed' : 'Photo updated')));
+    } on ServiceException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } on Exception {
+      messenger.showSnackBar(const SnackBar(content: Text('Your photo wasn’t saved. Try again.')));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasPhoto = widget.user.avatarUrl != null;
+    return Semantics(
+      button: true,
+      label: hasPhoto ? 'Change or remove your profile photo' : 'Add a profile photo',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: _busy ? null : _choose,
+        customBorder: const CircleBorder(),
+        child: SizedBox.square(
+          dimension: 64,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Avatar(name: widget.user.fullName, imageUrl: widget.user.avatarUrl, size: 64),
+              if (_busy)
+                const Positioned.fill(
+                  child: Center(
+                    child: SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2)),
+                  ),
+                ),
+              Positioned(
+                right: -2,
+                bottom: -2,
+                child: Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: AppColors.navy800,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                  child: const Icon(LucideIcons.camera, size: 13, color: Colors.white),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

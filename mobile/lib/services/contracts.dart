@@ -65,6 +65,8 @@ abstract interface class UserService {
   /// A renter's profile for an owner reviewing their inquiry. Null unless the viewer is
   /// that renter, or an owner who received an inquiry from them.
   Future<RenterCard?> getRenterCard(String renterId, String viewerId);
+
+  /// Leaves out fields given as null; an empty phone number, city or photo clears it.
   Future<User> update(String id, {String? fullName, String? phoneNumber, String? city, String? avatarUrl});
   Future<User> updateRenterProfile(String id, RenterProfile profile);
   Future<User> enableOwner(String id);
@@ -214,6 +216,32 @@ abstract interface class ReportService {
 
 abstract interface class ReviewService {
   Future<List<Review>> listForProperty(String propertyId);
+}
+
+/* ---------- Support ---------- */
+
+enum SupportTopic {
+  general('general', 'General question'),
+  listing('listing', 'A listing'),
+  account('account', 'My account'),
+  safety('safety', 'Safety or a scam'),
+  owners('owners', 'Listing my property');
+
+  const SupportTopic(this.wire, this.label);
+
+  final String wire;
+  final String label;
+}
+
+abstract interface class SupportService {
+  /// Sends a message to the StayNear team. Returns a reference the person can quote in
+  /// follow-ups, e.g. `SN-4F2A9C`.
+  Future<String> sendContactMessage({
+    required String name,
+    required String email,
+    required SupportTopic topic,
+    required String message,
+  });
 }
 
 /* ---------- Platform settings ---------- */
