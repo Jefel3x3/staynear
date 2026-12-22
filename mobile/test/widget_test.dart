@@ -8,12 +8,15 @@ import 'package:staynear/app.dart';
 import 'package:staynear/models/enums.dart';
 import 'package:staynear/models/property.dart';
 import 'package:staynear/models/search.dart';
+import 'package:staynear/services/contracts.dart';
 import 'package:staynear/services/mock/demo_db.dart';
 import 'package:staynear/services/services.dart';
 import 'package:staynear/state/favorites.dart';
 import 'package:staynear/state/session.dart';
 import 'package:staynear/utils/filter_properties.dart';
 import 'package:staynear/utils/format.dart';
+import 'package:staynear/utils/validators.dart';
+import 'package:staynear/widgets/auth_widgets.dart';
 
 /// Loads the bundled demo data straight from disk, with no simulated delay.
 /// The page's vertical list, not the photo carousels inside it.
@@ -231,6 +234,86 @@ void main() {
     });
   });
 
+  group('sign-in rules and email links', () {
+    const andrea = 'andrea.demo@staynear.test';
+
+    test('form rules match the website', () {
+      expect(validateEmail(' '), 'Enter your email address.');
+      expect(validateEmail('andrea@'), 'Enter a valid email address.');
+      expect(validateEmail(' $andrea '), isNull);
+      expect(validateFullName('Andrea'), 'Enter your first and last name.');
+      expect(validateFullName('Andrea Reyes'), isNull);
+      expect(validateNewPassword('house'), 'Your password needs: at least 8 characters, a number.');
+      expect(validateNewPassword('house1234'), isNull);
+      final confirm = validateConfirmPassword(() => 'house1234', emptyMessage: 'Type your password again.');
+      expect(confirm(''), 'Type your password again.');
+      expect(confirm('house12345'), 'The passwords don’t match.');
+      expect(confirm('house1234'), isNull);
+    });
+
+    test('a reset link works once and changes the password', () async {
+      final auth = Services.demo(loadDb()).auth;
+      await auth.sendPasswordReset('nobody@example.com');
+      expect(await auth.getDemoEmailLink('nobody@example.com', EmailLinkKind.reset), isNull);
+
+      await auth.sendPasswordReset(andrea.toUpperCase());
+      final first = await auth.getDemoEmailLink(andrea, EmailLinkKind.reset);
+      await auth.sendPasswordReset(andrea);
+      final link = (await auth.getDemoEmailLink(andrea, EmailLinkKind.reset))!;
+      expect(link, startsWith('/reset-password?code='));
+      expect(link, isNot(first), reason: 'a new link replaces the old one');
+      final oldCode = Uri.parse(first!).queryParameters['code']!;
+      await expectLater(auth.resetPassword(oldCode, 'house1234'), throwsA(isA<ServiceException>()));
+
+      final code = Uri.parse(link).queryParameters['code']!;
+      await auth.resetPassword(code, 'house1234');
+      await expectLater(auth.resetPassword(code, 'house5678'), throwsA(isA<ServiceException>()));
+      await expectLater(auth.signIn(andrea, 'staynear-demo'), throwsA(isA<ServiceException>()));
+      expect((await auth.signIn(andrea, 'house1234')).id, 'u-andrea');
+    });
+
+    test('sign-up sends a verify link that confirms the email', () async {
+      final db = loadDb();
+      final container = ProviderContainer(overrides: [servicesProvider.overrideWithValue(Services.demo(db))]);
+      addTearDown(container.dispose);
+      final auth = container.read(servicesProvider).auth;
+      final ok = await container
+          .read(sessionProvider.notifier)
+          .register(fullName: 'Lea Santos', email: 'lea@example.com', password: 'house1234', listProperty: true);
+      expect(ok, isTrue);
+      final session = container.read(sessionProvider);
+      expect(session.user!.emailVerified, isFalse);
+      expect(session.user!.ownerEnabled, isTrue);
+      expect(session.workspace, Workspace.owner);
+      await expectLater(
+        auth.register(fullName: 'Lea Santos', email: 'LEA@example.com', password: 'house1234'),
+        throwsA(isA<ServiceException>()),
+      );
+
+      final link = (await auth.getDemoEmailLink('lea@example.com', EmailLinkKind.verify))!;
+      final verified = await auth.confirmEmailVerification(Uri.parse(link).queryParameters['code']!);
+      expect(verified.emailVerified, isTrue);
+      container.read(sessionProvider.notifier).userChanged(verified);
+      expect(container.read(sessionProvider).user!.emailVerified, isTrue);
+      expect(container.read(sessionProvider).workspace, Workspace.owner);
+      expect(await auth.getDemoEmailLink('lea@example.com', EmailLinkKind.verify), isNull);
+
+      // Verified accounts get no new link.
+      await auth.sendEmailVerification();
+      expect(await auth.getDemoEmailLink('lea@example.com', EmailLinkKind.verify), isNull);
+    });
+
+    test('changing the password checks the current one', () async {
+      final auth = Services.demo(loadDb()).auth;
+      await expectLater(auth.changePassword('staynear-demo', 'house1234'), throwsA(isA<ServiceException>()));
+      await auth.signInAsDemo('u-andrea');
+      await expectLater(auth.changePassword('wrong', 'house1234'), throwsA(isA<ServiceException>()));
+      await expectLater(auth.changePassword('staynear-demo', 'staynear-demo'), throwsA(isA<ServiceException>()));
+      await auth.changePassword('staynear-demo', 'house1234');
+      expect((await auth.signIn(andrea, 'house1234')).id, 'u-andrea');
+    });
+  });
+
   group('app shell', () {
     Future<void> pumpApp(WidgetTester tester) async {
       await tester.pumpWidget(
@@ -331,6 +414,112 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Remove filter: Free rooms only'));
       await tester.pumpAndSettle();
       expect(find.text('Free rooms only'), findsNothing);
+    });
+
+    /// A phone-sized window, so the sign-in forms fit without scrolling.
+    Future<void> pumpPhone(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      await pumpApp(tester);
+    }
+
+    Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Finder field(String label) => find.widgetWithText(TextFormField, label);
+
+    testWidgets('email sign-in explains mistakes, then signs in', (tester) async {
+      await pumpPhone(tester);
+      await tapAndSettle(tester, find.byTooltip('Menu'));
+      await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Sign in'));
+      final submit = find.widgetWithText(FilledButton, 'Sign in');
+      await tapAndSettle(tester, submit);
+      expect(find.text('Enter your email address.'), findsOneWidget);
+      expect(find.text('Enter your password.'), findsOneWidget);
+
+      await tester.enterText(field('Email'), 'andrea.demo@staynear.test');
+      await tester.enterText(field('Password'), 'not-my-password');
+      await tapAndSettle(tester, submit);
+      expect(find.text('That email and password don’t match an account.'), findsOneWidget);
+
+      await tester.enterText(field('Password'), 'staynear-demo');
+      await tapAndSettle(tester, submit);
+      expect(find.textContaining('places found'), findsOneWidget);
+      expect(find.text('Welcome back, Andrea'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('signing up as an owner leads to confirming the email', (tester) async {
+      await pumpPhone(tester);
+      await tapAndSettle(tester, find.byTooltip('Menu'));
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Sign up'));
+      final submit = find.widgetWithText(FilledButton, 'Create account');
+      await tapAndSettle(tester, submit);
+      expect(find.text('Enter your full name.'), findsOneWidget);
+
+      await tester.enterText(field('Full name'), 'Lea Santos');
+      await tester.enterText(field('Email'), 'lea@example.com');
+      await tester.enterText(field('Password'), 'house');
+      await tester.pump();
+      // Screen readers hear the checklist as one item, each rule marked done or missing.
+      final rules = tester.getSemantics(find.byType(PasswordRulesList)).label;
+      expect(rules, contains('A letter, done'));
+      expect(rules, contains('A number, missing'));
+      await tester.enterText(field('Password'), 'house1234');
+      await tester.enterText(field('Confirm password'), 'house1243');
+      await tapAndSettle(tester, submit);
+      expect(find.text('The passwords don’t match.'), findsOneWidget);
+      await tester.enterText(field('Confirm password'), 'house1234');
+      await tapAndSettle(tester, find.text('I also want to list a property'));
+      await tapAndSettle(tester, submit);
+
+      // Becoming an owner mid-way must not wipe the pages underneath.
+      expect(find.text('Check your inbox'), findsOneWidget);
+      expect(find.byType(BackButton), findsOneWidget);
+      await tapAndSettle(tester, find.text('Verify my email'));
+      await tapAndSettle(tester, find.text('Confirm my email'));
+      expect(find.text('Email verified'), findsOneWidget);
+      await tapAndSettle(tester, find.text('Continue'));
+      expect(find.text('Overview comes in phase 5'), findsOneWidget);
+
+      await tapAndSettle(tester, find.byTooltip('Menu'));
+      expect(find.text('Lea Santos'), findsOneWidget);
+      expect(find.text('Verify your email'), findsNothing);
+    });
+
+    testWidgets('a forgotten password can be reset from the email link', (tester) async {
+      await pumpPhone(tester);
+      await tapAndSettle(tester, find.byTooltip('Menu'));
+      await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Sign in'));
+      await tapAndSettle(tester, find.text('Forgot password?'));
+      await tester.enterText(field('Email'), 'andrea.demo@staynear.test');
+      await tapAndSettle(tester, find.text('Send reset link'));
+      expect(find.text('Check your email'), findsOneWidget);
+
+      await tapAndSettle(tester, find.text('Choose a new password'));
+      await tester.enterText(field('New password'), 'house1234');
+      await tester.enterText(field('Confirm new password'), 'house1234');
+      await tapAndSettle(tester, find.text('Save new password'));
+      expect(find.text('Password updated'), findsOneWidget);
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Sign in'));
+
+      // Back on the sign-in form, where only the new password works.
+      expect(find.text('Welcome back to StayNear.'), findsOneWidget);
+      expect(find.text('Password updated. Sign in with your new one.'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      await tester.enterText(field('Email'), 'andrea.demo@staynear.test');
+      await tester.enterText(field('Password'), 'house1234');
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Sign in'));
+      expect(find.textContaining('places found'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
     });
   });
 }

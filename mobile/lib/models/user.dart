@@ -87,6 +87,23 @@ class User {
 
   String get firstName => fullName.trim().split(RegExp(r'\s+')).first;
 
+  User copyWith({bool? ownerEnabled, bool? emailVerified, DateTime? updatedAt}) => User(
+    id: id,
+    fullName: fullName,
+    email: email,
+    phoneNumber: phoneNumber,
+    avatarUrl: avatarUrl,
+    city: city,
+    accountStatus: accountStatus,
+    ownerEnabled: ownerEnabled ?? this.ownerEnabled,
+    ownerVerificationStatus: ownerVerificationStatus,
+    isAdmin: isAdmin,
+    renterProfile: renterProfile,
+    emailVerified: emailVerified ?? this.emailVerified,
+    createdAt: createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+
   factory User.fromJson(Json json) => User(
     id: json['id'] as String,
     fullName: json['fullName'] as String,

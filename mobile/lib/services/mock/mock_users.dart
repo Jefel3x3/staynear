@@ -71,7 +71,11 @@ class MockUserService implements UserService {
   Future<User> updateRenterProfile(String id, RenterProfile profile) => throw UnimplementedError('Phase 4');
 
   @override
-  Future<User> enableOwner(String id) => throw UnimplementedError('Phase 5');
+  Future<User> enableOwner(String id) async {
+    await _db.simulate();
+    final user = _db.userById(id) ?? _db.notFound('Account');
+    return _db.saveUser(user.copyWith(ownerEnabled: true));
+  }
 }
 
 /// DEMO: published reviews, newest first.

@@ -45,6 +45,35 @@ class SessionNotifier extends Notifier<SessionState> {
     state = _signedIn(user);
   }
 
+  /// Creates the account and signs in. With [listProperty], also turns on the owner
+  /// tools. Returns false if the account was made but the owner tools didn't turn on.
+  Future<bool> register({
+    required String fullName,
+    required String email,
+    required String password,
+    bool listProperty = false,
+  }) async {
+    final services = ref.read(servicesProvider);
+    var user = await services.auth.register(fullName: fullName, email: email, password: password);
+    var ownerOk = true;
+    if (listProperty) {
+      try {
+        user = await services.users.enableOwner(user.id);
+      } on Exception {
+        ownerOk = false;
+      }
+    }
+    if (ref.mounted) state = _signedIn(user);
+    return ownerOk;
+  }
+
+  /// After the signed-in account changes elsewhere, e.g. its email was confirmed.
+  /// Keeps the workspace the person is in.
+  void userChanged(User user) {
+    if (!state.isSignedIn || state.user!.id != user.id) return;
+    state = SessionState(status: state.status, user: user, workspace: state.workspace);
+  }
+
   Future<void> signInAsDemo(String userId) async {
     final user = await ref.read(servicesProvider).auth.signInAsDemo(userId);
     state = _signedIn(user);

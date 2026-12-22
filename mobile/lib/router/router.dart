@@ -8,9 +8,12 @@ import '../models/enums.dart';
 import '../screens/explore_screen.dart';
 import '../screens/map_screen.dart';
 import '../screens/menu_screen.dart';
+import '../screens/password_reset_screens.dart';
 import '../screens/placeholder_screen.dart';
 import '../screens/property_screen.dart';
+import '../screens/register_screen.dart';
 import '../screens/sign_in_screen.dart';
+import '../screens/verify_email_screen.dart';
 import '../state/session.dart';
 import '../widgets/app_shell.dart';
 import 'routes.dart';
@@ -46,14 +49,22 @@ StatefulShellBranch _branch(String path, Widget Function() screen) => StatefulSh
 );
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // Re-checks the redirect whenever someone signs in or out or switches workspace.
-  final refresh = ValueNotifier<SessionState>(ref.read(sessionProvider));
-  ref.listen(sessionProvider, (_, next) => refresh.value = next);
-  ref.onDispose(refresh.dispose);
+  // The router doesn't refresh itself when the session changes. A refresh re-checks
+  // every page in the stack, and the workspace redirect below would then flatten it
+  // (e.g. signing up as an owner while the renting Menu tab sits underneath), leaving
+  // nothing to go back to. Sign-in, sign-up, sign-out and the workspace switch each
+  // navigate on their own instead. The one case left is a remembered owner session:
+  // the app opens on Search while it loads, so move to the owner tabs once it does.
+  late final GoRouter router;
+  ref.listen(sessionProvider, (previous, next) {
+    if (previous?.status == SessionStatus.loading && next.isSignedIn && next.workspace == Workspace.owner) {
+      router.go(Routes.ownerHome);
+    }
+  });
 
-  return GoRouter(
+  return router = GoRouter(
     initialLocation: Routes.explore,
-    refreshListenable: refresh,
+    // Checked on every navigation.
     redirect: (context, state) {
       final session = ref.read(sessionProvider);
       final path = state.uri.path;
@@ -143,8 +154,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.signIn,
         builder: (context, state) => SignInScreen(returnTo: state.uri.queryParameters['from']),
       ),
-      _soon(Routes.register, 'Sign up', LucideIcons.userPlus, 3, 'Create an account with your name and email.'),
-      _soon(Routes.forgotPassword, 'Password reset', LucideIcons.keyRound, 3, 'Get a link to choose a new password.'),
+      GoRoute(
+        path: Routes.register,
+        builder: (context, state) => RegisterScreen(returnTo: state.uri.queryParameters['from']),
+      ),
+      GoRoute(path: Routes.forgotPassword, builder: (context, state) => const ForgotPasswordScreen()),
+      GoRoute(
+        path: Routes.resetPassword,
+        builder: (context, state) => ResetPasswordScreen(code: state.uri.queryParameters['code']?.trim() ?? ''),
+      ),
+      GoRoute(
+        path: Routes.verifyEmail,
+        builder: (context, state) =>
+            VerifyEmailScreen(code: state.uri.queryParameters['code'], returnTo: state.uri.queryParameters['from']),
+      ),
       GoRoute(path: Routes.map, builder: (context, state) => const MapScreen()),
       GoRoute(
         path: '/properties/:id',

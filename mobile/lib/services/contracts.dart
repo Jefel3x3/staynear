@@ -28,6 +28,9 @@ class ServiceException implements Exception {
 
 /* ---------- Authentication ---------- */
 
+/// The two emails that carry a one-time link.
+enum EmailLinkKind { reset, verify }
+
 abstract interface class AuthService {
   Future<User?> getCurrentUser();
   Future<User> signIn(String email, String password);
@@ -38,6 +41,11 @@ abstract interface class AuthService {
   Future<void> sendEmailVerification();
   Future<User> confirmEmailVerification(String code);
   Future<void> changePassword(String currentPassword, String newPassword);
+
+  /// Demo only: the link the last email of this kind would have held, as an app path
+  /// such as /reset-password?code=…, or null if no email went to that address. No email
+  /// leaves the phone in the demo. Remove with the backend phase.
+  Future<String?> getDemoEmailLink(String email, EmailLinkKind kind);
 
   /// Demo only: the accounts a reviewer can try without signing up.
   Future<List<User>> listDemoAccounts();

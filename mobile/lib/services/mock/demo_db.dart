@@ -127,6 +127,15 @@ class DemoDb {
 
   Property? propertyById(String id) => _firstOrNull(properties, (p) => p.id == id);
 
+  /// Swaps in a changed copy of a user, stamped with the time of the change.
+  User saveUser(User user) {
+    final saved = user.copyWith(updatedAt: DateTime.now().toUtc());
+    final i = users.indexWhere((u) => u.id == user.id);
+    if (i < 0) notFound('Account');
+    users[i] = saved;
+    return saved;
+  }
+
   User? get currentUser => sessionUserId == null ? null : userById(sessionUserId!);
 
   /// Open reports against a listing.

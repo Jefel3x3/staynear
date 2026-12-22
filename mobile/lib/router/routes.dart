@@ -16,6 +16,10 @@ abstract final class Routes {
   static const signIn = '/sign-in';
   static const register = '/register';
   static const forgotPassword = '/forgot-password';
+
+  /// Opened from the emails: `?code=` carries the one-time code.
+  static const resetPassword = '/reset-password';
+  static const verifyEmail = '/verify-email';
   static const map = '/map';
   static String property(String id) => '/properties/$id';
   static String conversation(String id) => '/chat/$id';

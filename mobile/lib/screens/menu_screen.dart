@@ -145,6 +145,24 @@ class _AccountHeader extends ConsumerWidget {
               ),
             ],
           ),
+          if (!user.emailVerified) ...[
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                // Comes back to this menu afterwards.
+                onPressed: () => context.push(
+                  Uri(
+                    path: Routes.verifyEmail,
+                    queryParameters: {'from': GoRouterState.of(context).uri.path},
+                  ).toString(),
+                ),
+                icon: const Icon(LucideIcons300.mailWarning, size: 18),
+                label: const Text('Verify your email'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 40)),
+              ),
+            ),
+          ],
           if (session.canOwn) ...[
             const SizedBox(height: 16),
             _WorkspaceSwitch(
