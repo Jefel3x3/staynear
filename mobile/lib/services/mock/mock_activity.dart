@@ -5,10 +5,18 @@ import '../../models/user.dart';
 import '../contracts.dart';
 import 'demo_db.dart';
 
-/// DEMO stand-ins for what the backend does around inquiries: opening a chat, posting
-/// to it, and notifying the other person. Ported from src/services/mock/messages.ts
-/// and notify.ts. Phase 6 builds the chat and notification screens on these.
+/// DEMO stand-ins for what the backend does around inquiries and chats: opening a
+/// chat, posting to it, and notifying the other person. Ported from
+/// src/services/mock/messages.ts and notify.ts.
 extension DemoActivity on DemoDb {
+  /// Tells both people's chat lists, and anyone with the chat open, that it changed.
+  void broadcastConversation(Conversation conversation) {
+    emit('messages:${conversation.id}');
+    for (final id in conversation.participantIds) {
+      emit('conversations:$id');
+    }
+  }
+
   /// One conversation per renter, owner and property: returns it, creating it if needed.
   Conversation findOrCreateConversation(String propertyId, String renterId, String ownerId) {
     for (final c in conversations) {
@@ -28,75 +36,59 @@ extension DemoActivity on DemoDb {
       blockedBy: const [],
     );
     conversations.insert(0, conversation);
+    broadcastConversation(conversation);
     return conversation;
   }
 
-  /// Swaps in a changed copy of a conversation.
+  Conversation conversationById(String id) =>
+      conversations.where((c) => c.id == id).firstOrNull ?? notFound('Conversation');
+
+  /// Swaps in a changed copy of a conversation and tells everyone who shows it.
   Conversation saveConversation(Conversation conversation) {
     final i = conversations.indexWhere((c) => c.id == conversation.id);
     if (i < 0) notFound('Conversation');
-    return conversations[i] = conversation;
+    conversations[i] = conversation;
+    broadcastConversation(conversation);
+    return conversation;
   }
 
   /// Adds a message and updates the conversation's preview and unread count.
-  void appendMessage(
+  Message appendMessage(
     String conversationId, {
     required String senderId,
     required MessageType type,
-    required String text,
+    required String? text,
+    String? attachmentUrl,
   }) {
-    final conversation = conversations.firstWhere((c) => c.id == conversationId);
-    final now = DateTime.now().toUtc();
-    messages.add(
-      Message(
-        id: newId('m'),
-        conversationId: conversationId,
-        senderId: senderId,
-        type: type,
-        text: text,
-        attachmentUrl: null,
-        createdAt: now,
-        readAt: null,
-      ),
+    final conversation = conversationById(conversationId);
+    final message = Message(
+      id: newId('m'),
+      conversationId: conversationId,
+      senderId: senderId,
+      type: type,
+      text: text,
+      attachmentUrl: attachmentUrl,
+      createdAt: DateTime.now().toUtc(),
+      readAt: null,
     );
+    messages.add(message);
     final unread = {...conversation.unreadCounts};
     if (type != MessageType.system) {
-      final recipient = conversation.participantIds.firstWhere((id) => id != senderId, orElse: () => senderId);
+      final recipient = conversation.otherParticipant(senderId);
       unread[recipient] = (unread[recipient] ?? 0) + 1;
     }
     saveConversation(
-      Conversation(
-        id: conversation.id,
-        propertyId: conversation.propertyId,
-        renterId: conversation.renterId,
-        ownerId: conversation.ownerId,
-        participantIds: conversation.participantIds,
-        inquiryId: conversation.inquiryId,
-        lastMessage: MessagePreview(senderId: senderId, type: type, text: text, createdAt: now),
-        lastMessageAt: now,
+      conversation.copyWith(
+        lastMessage: MessagePreview(senderId: senderId, type: type, text: text, createdAt: message.createdAt),
+        lastMessageAt: message.createdAt,
         unreadCounts: unread,
-        blockedBy: conversation.blockedBy,
       ),
     );
+    return message;
   }
 
-  void linkInquiry(String conversationId, String inquiryId) {
-    final c = conversations.firstWhere((c) => c.id == conversationId);
-    saveConversation(
-      Conversation(
-        id: c.id,
-        propertyId: c.propertyId,
-        renterId: c.renterId,
-        ownerId: c.ownerId,
-        participantIds: c.participantIds,
-        inquiryId: inquiryId,
-        lastMessage: c.lastMessage,
-        lastMessageAt: c.lastMessageAt,
-        unreadCounts: c.unreadCounts,
-        blockedBy: c.blockedBy,
-      ),
-    );
-  }
+  void linkInquiry(String conversationId, String inquiryId) =>
+      saveConversation(conversationById(conversationId).copyWith(inquiryId: inquiryId));
 
   /// What a backend would send the other person.
   void notify(
@@ -126,6 +118,7 @@ extension DemoActivity on DemoDb {
         createdAt: DateTime.now().toUtc(),
       ),
     );
+    emit('notifications:$userId');
   }
 }
 

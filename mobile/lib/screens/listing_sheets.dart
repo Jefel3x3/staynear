@@ -193,7 +193,34 @@ class _InquirySheetState extends ConsumerState<InquirySheet> {
 
 /// Opens the report form. Returns true once the report is sent.
 Future<bool> showReportSheet(BuildContext context, {required Property property, required String reporterId}) async =>
-    await showFormSheet<bool>(context, (_) => ReportSheet(property: property, reporterId: reporterId)) ?? false;
+    await showFormSheet<bool>(
+      context,
+      (_) => ReportSheet(
+        targetType: ReportTarget.property,
+        targetId: property.id,
+        targetName: property.name,
+        reporterId: reporterId,
+      ),
+    ) ??
+    false;
+
+/// The same form for a chat. [otherName] is the person on the other side.
+Future<bool> showConversationReportSheet(
+  BuildContext context, {
+  required String conversationId,
+  required String otherName,
+  required String reporterId,
+}) async =>
+    await showFormSheet<bool>(
+      context,
+      (_) => ReportSheet(
+        targetType: ReportTarget.conversation,
+        targetId: conversationId,
+        targetName: 'Your conversation with $otherName',
+        reporterId: reporterId,
+      ),
+    ) ??
+    false;
 
 /// Reasons that fit a listing. Harassment is only offered for people and chats.
 const listingReportReasons = [
@@ -205,12 +232,32 @@ const listingReportReasons = [
   ReportReason.other,
 ];
 
+/// Reasons that fit a chat.
+const conversationReportReasons = [
+  ReportReason.scam,
+  ReportReason.harassment,
+  ReportReason.inappropriate,
+  ReportReason.other,
+];
+
 /// Ported from src/components/inquiries/ReportDialog.tsx.
 class ReportSheet extends ConsumerStatefulWidget {
-  const ReportSheet({super.key, required this.property, required this.reporterId});
+  const ReportSheet({
+    super.key,
+    required this.targetType,
+    required this.targetId,
+    required this.targetName,
+    required this.reporterId,
+  });
 
-  final Property property;
+  final ReportTarget targetType;
+  final String targetId;
+
+  /// Shown above the title: the listing's name, or "Your conversation with Ramon C."
+  final String targetName;
   final String reporterId;
+
+  bool get isListing => targetType == ReportTarget.property;
 
   @override
   ConsumerState<ReportSheet> createState() => _ReportSheetState();
@@ -249,8 +296,8 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
           .read(servicesProvider)
           .reports
           .create(
-            targetType: ReportTarget.property,
-            targetId: widget.property.id,
+            targetType: widget.targetType,
+            targetId: widget.targetId,
             reporterId: widget.reporterId,
             reason: _reason!,
             details: _details.text,
@@ -272,9 +319,11 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
       key: _form,
       autovalidateMode: _autovalidate,
       child: SheetFrame(
-        eyebrow: widget.property.name,
-        title: 'Report this listing',
-        description: 'Reports are private. The owner won’t see who sent them.',
+        eyebrow: widget.targetName,
+        title: widget.isListing ? 'Report this listing' : 'Report this conversation',
+        description: widget.isListing
+            ? 'Reports are private. The owner won’t see who sent them.'
+            : 'Reports are private. The other person won’t see who sent them. Our team may read this chat.',
         primary: FilledButton(
           onPressed: _busy ? null : _submit,
           style: FilledButton.styleFrom(
@@ -297,7 +346,7 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
             onChanged: (r) => setState(() => _reason = r),
             child: Column(
               children: [
-                for (final reason in listingReportReasons) ...[
+                for (final reason in widget.isListing ? listingReportReasons : conversationReportReasons) ...[
                   _ReasonTile(
                     reason: reason,
                     selected: _reason == reason,

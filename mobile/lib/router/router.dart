@@ -6,11 +6,14 @@ import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 import '../models/enums.dart';
 import '../screens/account_screen.dart';
+import '../screens/chat_screen.dart';
 import '../screens/explore_screen.dart';
 import '../screens/list_your_property_screen.dart';
 import '../screens/listing_editor_screen.dart';
 import '../screens/map_screen.dart';
 import '../screens/menu_screen.dart';
+import '../screens/messages_screen.dart';
+import '../screens/notifications_screen.dart';
 import '../screens/owner_inquiries_screen.dart';
 import '../screens/owner_overview_screen.dart';
 import '../screens/owner_properties_screen.dart';
@@ -34,7 +37,12 @@ import 'routes.dart';
 const _renterTabs = [
   TabItem(label: 'Search', icon: LucideIcons300.search, activeIcon: LucideIcons.search),
   TabItem(label: 'Saved', icon: LucideIcons300.heart, activeIcon: LucideIcons.heart),
-  TabItem(label: 'Messages', icon: LucideIcons300.messageSquare, activeIcon: LucideIcons.messageSquare),
+  TabItem(
+    label: 'Messages',
+    icon: LucideIcons300.messageSquare,
+    activeIcon: LucideIcons.messageSquare,
+    isMessages: true,
+  ),
   TabItem(label: 'Menu', icon: LucideIcons300.menu, activeIcon: LucideIcons.menu),
 ];
 
@@ -42,7 +50,12 @@ const _renterTabs = [
 const _ownerTabs = [
   TabItem(label: 'Home', icon: LucideIcons300.house, activeIcon: LucideIcons.house),
   TabItem(label: 'Inquiries', icon: LucideIcons300.userCheck, activeIcon: LucideIcons.userCheck),
-  TabItem(label: 'Messages', icon: LucideIcons300.messageSquare, activeIcon: LucideIcons.messageSquare),
+  TabItem(
+    label: 'Messages',
+    icon: LucideIcons300.messageSquare,
+    activeIcon: LucideIcons.messageSquare,
+    isMessages: true,
+  ),
   TabItem(label: 'Menu', icon: LucideIcons300.menu, activeIcon: LucideIcons.menu),
 ];
 
@@ -111,13 +124,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               heading: 'Sign in to see your messages',
               icon: LucideIcons.messageSquare,
               reason: 'Chat with owners about the places you’re interested in.',
-              child: PlaceholderScreen(
-                title: 'Messages',
-                icon: LucideIcons.messageSquare,
-                phase: 6,
-                description: 'Your chats with owners will be listed here.',
-                isTabRoot: true,
-              ),
+              child: MessagesScreen(),
             ),
           ),
           _branch(Routes.menu, () => const MenuScreen()),
@@ -128,16 +135,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _branch(Routes.ownerHome, () => const OwnerOverviewScreen()),
           _branch(Routes.ownerInquiries, () => const OwnerInquiriesScreen()),
-          _branch(
-            Routes.ownerMessages,
-            () => const PlaceholderScreen(
-              title: 'Messages',
-              icon: LucideIcons.messageSquare,
-              phase: 6,
-              description: 'Your chats with renters will be listed here.',
-              isTabRoot: true,
-            ),
-          ),
+          _branch(Routes.ownerMessages, () => const MessagesScreen()),
           _branch(Routes.ownerMenu, () => const MenuScreen()),
         ],
       ),
@@ -165,8 +163,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             PropertyScreen(id: state.pathParameters['id']!, openInquiry: state.uri.queryParameters['inquire'] == '1'),
       ),
-      _soon('/chat/:id', 'Chat', LucideIcons.messageSquare, 6, 'Your conversation with the owner or renter.'),
-      _soon(Routes.notifications, 'Notifications', LucideIcons.bell, 6, 'Replies, inquiry updates and listing news.'),
+      GoRoute(
+        path: '/chat/:id',
+        builder: (context, state) => SignInGate(
+          title: 'Chat',
+          heading: 'Sign in to see this conversation',
+          icon: LucideIcons.messageSquare,
+          reason: 'Chat with owners about the places you’re interested in.',
+          child: ChatScreen(conversationId: state.pathParameters['id']!),
+        ),
+      ),
+      _signedIn(
+        Routes.notifications,
+        () => const SignInGate(
+          title: 'Notifications',
+          heading: 'Sign in to see your notifications',
+          icon: LucideIcons.bell,
+          reason: 'Replies, inquiry updates and news about your listings.',
+          child: NotificationsScreen(),
+        ),
+      ),
       _signedIn(
         Routes.account,
         () => const SignInGate(

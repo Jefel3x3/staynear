@@ -16,6 +16,7 @@ import 'package:staynear/services/contracts.dart';
 import 'package:staynear/services/mock/demo_db.dart';
 import 'package:staynear/services/services.dart';
 import 'package:staynear/state/favorites.dart';
+import 'package:staynear/state/messages.dart';
 import 'package:staynear/state/session.dart';
 import 'package:staynear/utils/filter_properties.dart';
 import 'package:staynear/utils/format.dart';
@@ -30,7 +31,13 @@ final verticalList = find.byWidgetPredicate((w) => w is Scrollable && w.axisDire
 DemoDb loadDb({DateTime? now}) {
   Map<String, dynamic> read(String name) =>
       jsonDecode(File('assets/demo/$name').readAsStringSync()) as Map<String, dynamic>;
-  return DemoDb.fromJson(read('fixtures.json'), read('places.json'), now: now, latency: () => Duration.zero);
+  return DemoDb.fromJson(
+    read('fixtures.json'),
+    read('places.json'),
+    now: now,
+    latency: () => Duration.zero,
+    demoReplies: false,
+  );
 }
 
 void main() {
@@ -1019,6 +1026,224 @@ void main() {
       await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Add room'));
       expect(find.textContaining('Room 9 added to'), findsOneWidget);
       expect(db.properties.where((p) => p.rooms.any((r) => r.name == 'Room 9')), hasLength(1));
+      await letSnackBarsGo(tester);
+    });
+  });
+
+  group('messaging services', () {
+    late DemoDb db;
+    late Services services;
+
+    setUp(() {
+      db = loadDb();
+      services = Services.demo(db);
+    });
+
+    Conversation chat(String id) => db.conversations.firstWhere((c) => c.id == id);
+
+    test('a message updates the chat and tells the other person; reading clears both', () async {
+      final sent = await services.messages.sendMessage('c-1', 'u-andrea', text: '  Is parking free?  ');
+      expect(sent.text, 'Is parking free?');
+      expect(sent.type, MessageType.text);
+      expect(chat('c-1').lastMessage?.text, 'Is parking free?');
+      expect(chat('c-1').unreadFor('u-ramon'), 1);
+      final note = db.notifications.first;
+      expect(note.userId, 'u-ramon');
+      expect(note.type, NotificationType.message);
+      expect(note.link, '/messages/c-1');
+      expect(note.body, '“Is parking free?”');
+
+      await services.messages.markRead('c-1', 'u-ramon');
+      expect(chat('c-1').unreadFor('u-ramon'), 0);
+      expect(
+        db.messages.where((m) => m.conversationId == 'c-1' && m.senderId == 'u-andrea').every((m) => m.readAt != null),
+        isTrue,
+      );
+      expect(db.notifications.where((n) => n.link == '/messages/c-1' && n.userId == 'u-ramon' && !n.read), isEmpty);
+    });
+
+    test('photos send without text; empty and outside messages are refused', () async {
+      final photo = await services.messages.sendMessage('c-1', 'u-andrea', attachmentUrl: '/tmp/room.jpg');
+      expect(photo.type, MessageType.image);
+      expect(db.notifications.first.title, 'sent you a photo');
+      await expectLater(
+        services.messages.sendMessage('c-1', 'u-andrea', text: '   '),
+        throwsA(isA<ServiceException>()),
+      );
+      await expectLater(services.messages.sendMessage('c-1', 'u-paolo', text: 'Hi'), throwsA(isA<ServiceException>()));
+    });
+
+    test('older messages load a page at a time, oldest first', () async {
+      final latest = await services.messages.getMessages('c-1', limit: 3);
+      expect(latest.messages, hasLength(3));
+      expect(latest.nextCursor, isNotNull);
+      final older = await services.messages.getMessages('c-1', cursor: latest.nextCursor, limit: 10);
+      expect(older.messages, hasLength(4));
+      expect(older.nextCursor, isNull);
+      final all = [...older.messages, ...latest.messages];
+      for (var i = 1; i < all.length; i++) {
+        expect(all[i].createdAt.isBefore(all[i - 1].createdAt), isFalse);
+      }
+    });
+
+    test('a blocked chat takes no messages until it is unblocked', () async {
+      await services.messages.block('c-2', 'u-ramon');
+      expect(chat('c-2').blockedBy, ['u-ramon']);
+      await expectLater(
+        services.messages.sendMessage('c-2', 'u-paolo', text: 'Hello?'),
+        throwsA(isA<ServiceException>()),
+      );
+      await services.messages.unblock('c-2', 'u-ramon');
+      expect(chat('c-2').blockedBy, isEmpty);
+      await services.messages.sendMessage('c-2', 'u-paolo', text: 'Hello?');
+    });
+
+    test('one chat per renter and place; owners can’t message themselves', () async {
+      final again = await services.messages.startConversation(
+        propertyId: 'sn-001',
+        renterId: 'u-andrea',
+        ownerId: 'u-ramon',
+      );
+      expect(again.id, 'c-1');
+      final fresh = await services.messages.startConversation(
+        propertyId: 'sn-003',
+        renterId: 'u-andrea',
+        ownerId: 'u-ramon',
+      );
+      expect(fresh.lastMessage, isNull);
+      expect(db.conversations, hasLength(7));
+      await expectLater(
+        services.messages.startConversation(propertyId: 'sn-003', renterId: 'u-ramon', ownerId: 'u-ramon'),
+        throwsA(isA<ServiceException>()),
+      );
+    });
+
+    test('chat lists and notifications update live', () async {
+      final lists = <List<Conversation>>[];
+      final notes = <List<AppNotification>>[];
+      final a = services.messages.watchConversations('u-ramon').listen(lists.add);
+      final b = services.notifications.watch('u-ramon').listen(notes.add);
+      await services.messages.sendMessage('c-1', 'u-andrea', text: 'Hi again');
+      await pumpEventQueue();
+      expect(lists.last.first.id, 'c-1');
+      expect(notes.last.first.title, 'sent you a message');
+      await services.notifications.markAllRead('u-ramon');
+      await pumpEventQueue();
+      expect(notes.last.every((n) => n.read), isTrue);
+      await a.cancel();
+      await b.cancel();
+    });
+
+    test('notification links map to app screens', () {
+      String? path(String link, [Workspace workspace = Workspace.renter]) => appPathForLink(link, workspace: workspace);
+      expect(path('/messages/c-1'), Routes.conversation('c-1'));
+      expect(path('/messages'), Routes.messages);
+      expect(path('/messages', Workspace.owner), Routes.ownerMessages);
+      expect(path('/renter/inquiries'), Routes.renterInquiries);
+      expect(path('/owner/inquiries?tab=closed'), Routes.ownerInquiries);
+      expect(path('/properties/sn-010'), Routes.property('sn-010'));
+      expect(path('/owner/verification'), Routes.ownerVerification);
+      expect(path('/account'), Routes.account);
+      expect(path('/admin/reports'), isNull);
+    });
+  });
+
+  group('messaging screens', () {
+    late DemoDb db;
+
+    Future<ProviderContainer> signedInAs(WidgetTester tester, String userId) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      db = loadDb();
+      await tester.pumpWidget(
+        ProviderScope(overrides: [servicesProvider.overrideWithValue(Services.demo(db))], child: const StayNearApp()),
+      );
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(tester.element(find.byType(StayNearApp)));
+      final signIn = container.read(sessionProvider.notifier).signInAsDemo(userId);
+      await tester.pump();
+      await tester.pumpAndSettle();
+      await signIn;
+      await tester.pumpAndSettle();
+      return container;
+    }
+
+    Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> letSnackBarsGo(WidgetTester tester) async {
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a renter reads a chat, which clears it, and replies', (tester) async {
+      final container = await signedInAs(tester, 'u-andrea');
+      container.read(routerProvider).go(Routes.messages);
+      await tester.pumpAndSettle();
+      expect(find.text('Messages'), findsWidgets);
+      expect(find.text('Ramon C.'), findsOneWidget);
+      expect(find.text('Unread · 1'), findsOneWidget);
+
+      await tapAndSettle(tester, find.text('Ramon C.'));
+      expect(find.textContaining('See you Saturday'), findsWidgets);
+      // The safety note sits above the oldest message, at the top of the thread.
+      await tester.scrollUntilVisible(
+        find.textContaining('Don’t send a deposit'),
+        300,
+        scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.up),
+      );
+      expect(db.conversations.firstWhere((c) => c.id == 'c-1').unreadFor('u-andrea'), 0);
+
+      await tester.enterText(find.widgetWithText(TextField, 'Message Ramon'), 'Can I visit at 10?');
+      await tester.pump();
+      await tapAndSettle(tester, find.byTooltip('Send'));
+      expect(find.text('Can I visit at 10?'), findsOneWidget);
+      expect(db.messages.last.text, 'Can I visit at 10?');
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('You: Can I visit at 10?'), findsOneWidget);
+      expect(find.text('Unread · 0'), findsOneWidget);
+    });
+
+    testWidgets('an owner opens a chat from a notification and accepts the inquiry there', (tester) async {
+      final container = await signedInAs(tester, 'u-ramon');
+      container.read(routerProvider).push(Routes.notifications);
+      await tester.pumpAndSettle();
+      expect(find.text('Mark all as read'), findsOneWidget);
+      await tapAndSettle(tester, find.textContaining('sent you 2 messages'));
+      expect(find.text('Accept inquiry'), findsOneWidget);
+      expect(db.notifications.firstWhere((n) => n.id == 'n-6').read, isTrue);
+
+      await tapAndSettle(tester, find.text('Accept inquiry'));
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Accept'));
+      expect(db.inquiries.firstWhere((i) => i.id == 'i-2').status, InquiryStatus.accepted);
+      expect(find.textContaining('accepted the inquiry'), findsOneWidget);
+      expect(find.text('Accept inquiry'), findsNothing);
+      await letSnackBarsGo(tester);
+    });
+
+    testWidgets('Message owner on a listing opens an empty chat; blocking closes it', (tester) async {
+      final container = await signedInAs(tester, 'u-andrea');
+      container.read(routerProvider).push(Routes.property('sn-003'));
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.text('Message owner'));
+      expect(find.textContaining('Say hello.'), findsOneWidget);
+
+      await tapAndSettle(tester, find.byTooltip('Conversation options'));
+      await tapAndSettle(tester, find.text('Block Ramon C.'));
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Block'));
+      expect(find.textContaining('You blocked Ramon C.'), findsOneWidget);
+      expect(find.byTooltip('Send'), findsNothing);
+
+      await letSnackBarsGo(tester);
+      await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Unblock'));
+      expect(find.byTooltip('Send'), findsOneWidget);
       await letSnackBarsGo(tester);
     });
   });

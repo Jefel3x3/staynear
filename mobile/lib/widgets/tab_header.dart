@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 import '../router/routes.dart';
+import '../state/messages.dart';
 import '../state/session.dart';
 import '../theme/colors.dart';
 import 'logo.dart';
@@ -28,6 +29,7 @@ class TabHeader extends ConsumerWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
+    final unread = session.isSignedIn ? ref.watch(unreadNotificationCountProvider) : 0;
     return AppBar(
       automaticallyImplyLeading: false,
       title: title == null ? const Logo() : Text(title!, style: Theme.of(context).textTheme.headlineSmall),
@@ -36,8 +38,13 @@ class TabHeader extends ConsumerWidget implements PreferredSizeWidget {
         ...actions,
         if (session.isSignedIn)
           IconButton(
-            tooltip: 'Notifications',
-            icon: const Icon(LucideIcons300.bell),
+            tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              smallSize: 9,
+              backgroundColor: AppColors.coral600,
+              child: const Icon(LucideIcons300.bell),
+            ),
             onPressed: () => context.push(Routes.notifications),
           )
         else if (session.status == SessionStatus.guest && showSignIn)

@@ -14,6 +14,7 @@ import '../models/enums.dart';
 import '../models/property.dart';
 import '../models/user.dart';
 import '../router/routes.dart';
+import '../services/contracts.dart';
 import '../services/services.dart';
 import '../state/renter.dart';
 import '../state/search.dart';
@@ -41,6 +42,7 @@ class PropertyScreen extends ConsumerStatefulWidget {
 
 class _PropertyScreenState extends ConsumerState<PropertyScreen> {
   bool _counted = false;
+  bool _messaging = false;
   int _tab = 0;
 
   /// Counts the visit once, and adds the place to the person's recently viewed.
@@ -56,14 +58,6 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
         if (mounted) _inquire(property);
       });
     }
-  }
-
-  bool get _signedIn => ref.read(sessionProvider).isSignedIn;
-
-  void _soon(String what, int phase) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('$what comes in phase $phase of the app.')));
   }
 
   Future<void> _inquire(Property property, {Room? room}) async {
@@ -95,9 +89,27 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
     context.push(chat != null ? Routes.conversation(chat) : Routes.renterInquiries);
   }
 
-  void _message() {
-    if (!_signedIn) return promptSignIn(context, title: 'Sign in to message the owner');
-    _soon('Chat', 6);
+  /// Opens the chat with the owner about this place, starting one if needed.
+  Future<void> _message(Property property) async {
+    final user = ref.read(sessionProvider).user;
+    if (user == null) return promptSignIn(context, title: 'Sign in to message the owner');
+    if (_messaging) return;
+    setState(() => _messaging = true);
+    try {
+      final conversation = await ref
+          .read(servicesProvider)
+          .messages
+          .startConversation(propertyId: property.id, renterId: user.id, ownerId: property.ownerId);
+      if (mounted) context.push(Routes.conversation(conversation.id));
+    } on ServiceException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } on Exception {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Couldn’t open the chat. Try again.')));
+      }
+    } finally {
+      if (mounted) setState(() => _messaging = false);
+    }
   }
 
   Future<void> _report(Property property) async {
@@ -261,7 +273,7 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
                             _OwnerSummary(data.owner),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
-                              onPressed: _message,
+                              onPressed: _messaging ? null : () => _message(data.property),
                               icon: const Icon(LucideIcons.messageCircle, size: 18),
                               label: const Text('Message owner'),
                             ),

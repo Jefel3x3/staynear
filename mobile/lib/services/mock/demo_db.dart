@@ -6,6 +6,7 @@
 /// never ship as one.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -36,6 +37,7 @@ class DemoDb {
     required this.recentlyViewed,
     required this.places,
     required this.latency,
+    required this.demoReplies,
   });
 
   /// `renter`, `owner` and `admin` demo account ids.
@@ -69,13 +71,36 @@ class DemoDb {
   /// How long a simulated network call takes. Tests pass zero.
   final Duration Function() latency;
 
+  /// Whether the other person sends a labelled auto-reply a few seconds after you write,
+  /// to show what a live chat feels like. Tests turn it off.
+  final bool demoReplies;
+
+  /// Who is typing in each conversation right now.
+  final Map<String, String?> typing = {};
+
+  final _changes = StreamController<String>.broadcast();
+
+  /// Tells listeners that something under [topic] changed, as a backend's live
+  /// listeners would. Topics: `messages:<conversation>`, `conversations:<user>`,
+  /// `notifications:<user>` and `typing:<conversation>`.
+  void emit(String topic) => _changes.add(topic);
+
+  /// Fires each time [topic] changes.
+  Stream<void> on(String topic) => _changes.stream.where((t) => t == topic);
+
   static Future<DemoDb> load(AssetBundle bundle, {DateTime? now, Duration Function()? latency}) async {
     final fixtures = jsonDecode(await bundle.loadString('assets/demo/fixtures.json')) as Json;
     final places = jsonDecode(await bundle.loadString('assets/demo/places.json')) as Json;
     return DemoDb.fromJson(fixtures, places, now: now, latency: latency);
   }
 
-  factory DemoDb.fromJson(Json fixtures, Json places, {DateTime? now, Duration Function()? latency}) {
+  factory DemoDb.fromJson(
+    Json fixtures,
+    Json places, {
+    DateTime? now,
+    Duration Function()? latency,
+    bool demoReplies = true,
+  }) {
     // The fixtures were written with dates relative to the export. Move them all by the
     // time since then, so "2 h ago" is still true today.
     final exportedAt = DateTime.parse(fixtures['exportedAt'] as String);
@@ -104,6 +129,7 @@ class DemoDb {
       recentlyViewed: idLists(data['recentlyViewed']),
       places: Places.fromJson(places),
       latency: latency ?? () => Duration(milliseconds: 180 + random.nextInt(300)),
+      demoReplies: demoReplies,
     );
   }
 

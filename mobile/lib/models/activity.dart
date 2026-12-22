@@ -15,6 +15,17 @@ class Message {
     required this.readAt,
   });
 
+  Message copyWith({DateTime? readAt}) => Message(
+    id: id,
+    conversationId: conversationId,
+    senderId: senderId,
+    type: type,
+    text: text,
+    attachmentUrl: attachmentUrl,
+    createdAt: createdAt,
+    readAt: readAt ?? this.readAt,
+  );
+
   final String id;
   final String conversationId;
   final String senderId;
@@ -66,6 +77,25 @@ class Conversation {
     required this.unreadCounts,
     required this.blockedBy,
   });
+
+  Conversation copyWith({
+    String? inquiryId,
+    MessagePreview? lastMessage,
+    DateTime? lastMessageAt,
+    Map<String, int>? unreadCounts,
+    List<String>? blockedBy,
+  }) => Conversation(
+    id: id,
+    propertyId: propertyId,
+    renterId: renterId,
+    ownerId: ownerId,
+    participantIds: participantIds,
+    inquiryId: inquiryId ?? this.inquiryId,
+    lastMessage: lastMessage ?? this.lastMessage,
+    lastMessageAt: lastMessageAt ?? this.lastMessageAt,
+    unreadCounts: unreadCounts ?? this.unreadCounts,
+    blockedBy: blockedBy ?? this.blockedBy,
+  );
 
   final String id;
   final String propertyId;
@@ -199,6 +229,19 @@ class AppNotification {
     required this.read,
     required this.createdAt,
   });
+
+  AppNotification copyWith({bool? read}) => AppNotification(
+    id: id,
+    userId: userId,
+    type: type,
+    actor: actor,
+    place: place,
+    title: title,
+    body: body,
+    link: link,
+    read: read ?? this.read,
+    createdAt: createdAt,
+  );
 
   final String id;
   final String userId;

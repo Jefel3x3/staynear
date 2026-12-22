@@ -12,6 +12,7 @@ import 'mock/demo_db.dart';
 import 'mock/mock_activity.dart';
 import 'mock/mock_auth.dart';
 import 'mock/mock_lists.dart';
+import 'mock/mock_messages.dart';
 import 'mock/mock_properties.dart';
 import 'mock/mock_settings.dart';
 import 'mock/mock_users.dart';
@@ -26,6 +27,8 @@ class Services {
     required this.recentlyViewed,
     required this.reviews,
     required this.inquiries,
+    required this.messages,
+    required this.notifications,
     required this.reports,
     required this.verification,
     required this.settings,
@@ -41,6 +44,8 @@ class Services {
     recentlyViewed: MockRecentlyViewedService(db),
     reviews: MockReviewService(db),
     inquiries: MockInquiryService(db),
+    messages: MockMessageService(db),
+    notifications: MockNotificationService(db),
     reports: MockReportService(db),
     verification: MockVerificationService(db),
     settings: MockSettingsService(db),
@@ -55,14 +60,14 @@ class Services {
   final RecentlyViewedService recentlyViewed;
   final ReviewService reviews;
   final InquiryService inquiries;
+  final MessageService messages;
+  final NotificationService notifications;
   final ReportService reports;
   final VerificationService verification;
   final SettingsService settings;
 
   /// Cities and landmarks for suggestions. Bundled with the app, not fetched.
   final Places places;
-
-  // Messaging and notifications are added in phase 6, with their screens.
 }
 
 /// Set in `main.dart` once the demo data has loaded.

@@ -1,13 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../state/messages.dart';
 import '../theme/colors.dart';
 
 /// One slot in the bottom bar. The bar shows icons only, as on the website; the label
 /// is read out by screen readers and shown on long press.
 class TabItem {
-  const TabItem({required this.label, required this.icon, required this.activeIcon, this.showDot = false});
+  const TabItem({
+    required this.label,
+    required this.icon,
+    required this.activeIcon,
+    this.showDot = false,
+    this.isMessages = false,
+  });
 
   final String label;
 
@@ -17,11 +25,17 @@ class TabItem {
 
   /// Coral dot for unread messages.
   final bool showDot;
+
+  /// The Messages tab, which gets the dot while any chat has something unread.
+  final bool isMessages;
+
+  TabItem withDot(bool dot) =>
+      TabItem(label: label, icon: icon, activeIcon: activeIcon, showDot: dot, isMessages: isMessages);
 }
 
 /// The phone layout: the current tab's screen above the bottom bar. Each tab keeps its
 /// own navigation stack and scroll position.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell, required this.tabs});
 
   final StatefulNavigationShell shell;
@@ -34,10 +48,15 @@ class AppShell extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unreadChats = ref.watch(unreadChatCountProvider) > 0;
     return Scaffold(
       body: shell,
-      bottomNavigationBar: AppTabBar(tabs: tabs, currentIndex: shell.currentIndex, onSelect: _select),
+      bottomNavigationBar: AppTabBar(
+        tabs: [for (final t in tabs) t.isMessages ? t.withDot(unreadChats) : t],
+        currentIndex: shell.currentIndex,
+        onSelect: _select,
+      ),
     );
   }
 }
