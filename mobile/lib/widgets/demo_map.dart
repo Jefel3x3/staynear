@@ -216,7 +216,7 @@ class _DemoMapState extends State<DemoMap> {
                       ),
                       child: const Text(
                         'Demo map · street layout is illustrative',
-                        style: TextStyle(fontSize: 10, color: AppColors.muted),
+                        style: TextStyle(fontSize: 12, color: AppColors.muted),
                       ),
                     ),
                   ),
@@ -242,7 +242,7 @@ class _DemoMapState extends State<DemoMap> {
               width: 16,
               height: 16,
               decoration: BoxDecoration(
-                color: AppColors.navy700,
+                color: AppColors.charcoalSoft,
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 3),
                 boxShadow: AppShadows.raised,
@@ -260,7 +260,7 @@ class _DemoMapState extends State<DemoMap> {
                 focus.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.navy800),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.charcoal),
               ),
             ),
           ],
@@ -327,7 +327,7 @@ class _DemoMapState extends State<DemoMap> {
                 height: 44,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.navy800,
+                  color: AppColors.charcoal,
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.white, width: 3),
                   boxShadow: AppShadows.card,
@@ -455,8 +455,8 @@ class _StreetsPainter extends CustomPainter {
     if (f != null && f.radiusKm != null) {
       final center = proj.toScreen(f.position);
       final radius = f.radiusKm! / (111.32 * _cosLat(f.position.lat)) * proj.pxPerDegLng;
-      canvas.drawCircle(center, radius, Paint()..color = AppColors.navy800.withValues(alpha: 0.07));
-      _dashedCircle(canvas, center, radius, AppColors.navy800.withValues(alpha: 0.45));
+      canvas.drawCircle(center, radius, Paint()..color = AppColors.charcoal.withValues(alpha: 0.07));
+      _dashedCircle(canvas, center, radius, AppColors.charcoal.withValues(alpha: 0.45));
     }
   }
 
@@ -491,7 +491,7 @@ class _PricePin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.coral600 : AppColors.navy800;
+    final color = selected ? AppColors.charcoal : AppColors.charcoal;
     // Anchored at the tail's tip, 6px above the place, and as wide as its label.
     return Positioned(
       left: at.dx,

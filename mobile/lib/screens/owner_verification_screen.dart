@@ -154,15 +154,15 @@ class OwnerVerificationScreen extends ConsumerWidget {
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: const BoxDecoration(color: AppColors.lavender, shape: BoxShape.circle),
-                      child: Icon(copy.icon, size: 20, color: AppColors.navy800),
+                      decoration: const BoxDecoration(color: AppColors.stone, shape: BoxShape.circle),
+                      child: Icon(copy.icon, size: 20, color: AppColors.charcoal),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const FieldLabel('OWNER CHECK'),
+                          const FieldLabel('Owner check'),
                           const SizedBox(height: 2),
                           Semantics(header: true, child: Text(copy.title, style: text.titleMedium)),
                           const SizedBox(height: 2),
@@ -286,9 +286,9 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
-      color: AppColors.surface,
-      border: Border.all(color: AppColors.line),
-      borderRadius: BorderRadius.circular(AppRadius.md),
+      color: AppColors.panel,
+      border: Border.all(color: AppColors.panelBorder),
+      borderRadius: BorderRadius.circular(AppRadius.xl),
     ),
     child: child,
   );

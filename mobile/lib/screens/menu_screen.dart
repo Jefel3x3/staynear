@@ -26,7 +26,7 @@ class MenuScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TabHeader(title: 'Menu', showSignIn: user != null),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: const EdgeInsets.only(top: 4, bottom: 24),
         children: [
           if (user != null) const _AccountHeader() else if (session.status == SessionStatus.guest) const _GuestHeader(),
           if (user != null)
@@ -64,11 +64,15 @@ class MenuScreen extends ConsumerWidget {
               _Link('Contact us', LucideIcons300.mail, Routes.contact),
             ],
           ),
-          if (user != null) ...[
-            const Divider(indent: 16, endIndent: 16),
-            const SizedBox(height: 8),
-            _MenuTile(label: 'Sign out', icon: LucideIcons300.logOut, onTap: () => _signOut(context, ref)),
-          ],
+          if (user != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 24),
+              child: PanelGroup(
+                children: [
+                  _MenuTile(label: 'Sign out', icon: LucideIcons300.logOut, onTap: () => _signOut(context, ref)),
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -181,7 +185,7 @@ class _AccountHeader extends ConsumerWidget {
   }
 }
 
-/// Renting | Owner, the website's segmented switch.
+/// Renting | Owner: the segmented control, a fog track with a white thumb.
 class _WorkspaceSwitch extends StatelessWidget {
   const _WorkspaceSwitch({required this.value, required this.onChanged});
 
@@ -194,12 +198,9 @@ class _WorkspaceSwitch extends StatelessWidget {
       label: 'Switch between renting and owning',
       container: true,
       child: Container(
-        height: 44,
-        padding: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.line),
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
+        height: 48,
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(color: AppColors.fog, borderRadius: BorderRadius.circular(24)),
         child: Row(
           children: [
             for (final w in Workspace.values)
@@ -215,16 +216,17 @@ class _WorkspaceSwitch extends StatelessWidget {
                       curve: AppMotion.smooth,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: w == value ? AppColors.navy800 : Colors.transparent,
-                        borderRadius: BorderRadius.circular(AppRadius.xs),
+                        color: w == value ? Colors.white : Colors.transparent,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: w == value ? AppShadows.card : null,
                       ),
                       child: AnimatedDefaultTextStyle(
                         duration: AppMotion.medium,
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: w == value ? Colors.white : AppColors.ink,
+                          fontWeight: FontWeight.w600,
+                          color: w == value ? AppColors.ink : AppColors.muted,
                         ),
                         child: Text(w.label),
                       ),
@@ -245,13 +247,7 @@ class _HeaderBox extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: AppColors.line)),
-    ),
-    child: child,
-  );
+  Widget build(BuildContext context) => FrostPanel(margin: const EdgeInsets.symmetric(horizontal: 16), child: child);
 }
 
 class _Section extends StatelessWidget {
@@ -262,14 +258,8 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 16),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FieldLabel(title, padding: const EdgeInsets.fromLTRB(16, 0, 16, 4)),
-        ...children,
-      ],
-    ),
+    padding: const EdgeInsets.only(top: 24),
+    child: PanelGroup(title: title, children: children),
   );
 }
 
@@ -296,9 +286,10 @@ class _MenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, size: 20, color: AppColors.muted),
-      title: Text(label, style: Theme.of(context).textTheme.bodyLarge),
-      trailing: trailing ? const Icon(LucideIcons300.chevronRight, size: 18, color: AppColors.lineStrong) : null,
+      leading: Icon(icon, size: 20, color: AppColors.ink),
+      title: Text(label, style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500)),
+      trailing: trailing ? const Icon(LucideIcons300.chevronRight, size: 18, color: AppColors.muted) : null,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       minLeadingWidth: 20,
       horizontalTitleGap: 14,
       minVerticalPadding: 0,

@@ -41,7 +41,7 @@ IconData landmarkIcon(LandmarkKind k) => switch (k) {
   LandmarkKind.landmark => LucideIcons.landmark,
 };
 
-/// The uppercase navy line: "BOARDING HOUSE • 2 ROOMS OPEN • 24 M²".
+/// The short facts line under a title: "Boarding house · 2 rooms open · 24 m²".
 class PropertyMeta extends StatelessWidget {
   const PropertyMeta(this.property, {super.key});
 
@@ -86,13 +86,14 @@ enum PriceSize { sm, md, lg }
 
 /// "from ₱3,500 /mo". "from" only when rooms are priced differently.
 class PriceText extends StatelessWidget {
-  const PriceText(this.property, {super.key, this.size = PriceSize.md, this.navy = false});
+  const PriceText(this.property, {super.key, this.size = PriceSize.md, this.strong = false});
 
   final Property property;
   final PriceSize size;
 
   /// Navy matches the blue prices in the phone list view.
-  final bool navy;
+  /// Charcoal figures, for compact rows.
+  final bool strong;
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +115,7 @@ class PriceText extends StatelessWidget {
             style: TextStyle(
               fontSize: amount,
               fontWeight: FontWeight.w600,
-              color: navy ? AppColors.navy800 : AppColors.ink,
+              color: strong ? AppColors.charcoal : AppColors.ink,
               letterSpacing: size == PriceSize.lg ? -0.4 : 0,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
@@ -244,7 +245,7 @@ class VerifiedPhotoBadge extends StatelessWidget {
   Widget build(BuildContext context) => const InfoPill(label: 'Verified', icon: LucideIcons.badgeCheck);
 }
 
-enum BadgeTone { navy, coral, success, warning, danger, neutral }
+enum BadgeTone { ink, success, warning, danger, neutral }
 
 /// A small tinted label: "Verified listing", "For students", "3 slots open".
 class StatusBadge extends StatelessWidget {
@@ -257,8 +258,7 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = switch (tone) {
-      BadgeTone.navy => (AppColors.lavender, AppColors.navy800),
-      BadgeTone.coral => (AppColors.peach, AppColors.coral800),
+      BadgeTone.ink => (AppColors.stone, AppColors.charcoal),
       BadgeTone.success => (AppColors.successSoft, AppColors.success),
       BadgeTone.warning => (AppColors.warningSoft, AppColors.warning),
       BadgeTone.danger => (AppColors.dangerSoft, AppColors.danger),

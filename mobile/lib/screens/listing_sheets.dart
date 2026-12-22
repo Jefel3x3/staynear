@@ -780,10 +780,10 @@ class _ReasonTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Material(
-      color: selected ? AppColors.lavender.withValues(alpha: 0.6) : AppColors.surface,
+      color: selected ? AppColors.stone.withValues(alpha: 0.6) : AppColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        side: BorderSide(color: selected ? AppColors.navy800 : AppColors.line),
+        side: BorderSide(color: selected ? AppColors.charcoal : AppColors.line),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -793,7 +793,7 @@ class _ReasonTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Radio<ReportReason>(value: reason, activeColor: AppColors.navy800),
+              Radio<ReportReason>(value: reason, activeColor: AppColors.charcoal),
               const SizedBox(width: 4),
               Expanded(
                 child: Padding(

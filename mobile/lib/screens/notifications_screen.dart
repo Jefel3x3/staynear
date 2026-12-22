@@ -139,9 +139,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: AppColors.surface,
-                border: Border.all(color: AppColors.line),
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                color: AppColors.panel,
+                border: Border.all(color: AppColors.panelBorder),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
               ),
               clipBehavior: Clip.antiAlias,
               child: Column(
@@ -164,7 +164,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           if (unread > 0)
             TextButton(
               onPressed: _marking ? null : _markAll,
-              style: TextButton.styleFrom(foregroundColor: AppColors.coral700),
+              style: TextButton.styleFrom(foregroundColor: AppColors.charcoal),
               child: const Text('Mark all as read'),
             ),
           const SizedBox(width: 4),
@@ -219,7 +219,7 @@ class NotificationTile extends ConsumerWidget {
       child: InkWell(
         onTap: () => openNotification(context, ref, n),
         child: Container(
-          color: n.read ? null : AppColors.lavender.withValues(alpha: 0.35),
+          color: n.read ? null : AppColors.stone.withValues(alpha: 0.35),
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,7 +276,7 @@ class NotificationTile extends ConsumerWidget {
                           Container(
                             width: 6,
                             height: 6,
-                            decoration: const BoxDecoration(color: AppColors.navy700, shape: BoxShape.circle),
+                            decoration: const BoxDecoration(color: AppColors.charcoalSoft, shape: BoxShape.circle),
                           ),
                           const SizedBox(width: 6),
                         ],

@@ -99,11 +99,8 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.line)),
-      ),
+    return FrostPanel(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -137,7 +134,10 @@ class _FormButtons extends StatelessWidget {
   final VoidCallback? onCancel;
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       FilledButton(
         onPressed: dirty && !busy ? onSave : null,
@@ -149,7 +149,6 @@ class _FormButtons extends StatelessWidget {
             : Text(label),
       ),
       if (dirty && onCancel != null && !busy) ...[
-        const SizedBox(width: 8),
         TextButton(
           onPressed: onCancel,
           style: TextButton.styleFrom(foregroundColor: AppColors.inkSoft),
@@ -304,7 +303,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                                 child: Text(
                                   'Verify now',
                                   style: text.bodyMedium!.copyWith(
-                                    color: AppColors.coral700,
+                                    color: AppColors.charcoal,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
@@ -536,7 +535,7 @@ class _RenterProfileFormState extends ConsumerState<_RenterProfileForm> {
           Align(
             alignment: Alignment.centerLeft,
             child: certified
-                ? const StatusBadge('ID checked by StayNear', tone: BadgeTone.navy, icon: LucideIcons.badgeCheck)
+                ? const StatusBadge('ID checked by StayNear', tone: BadgeTone.ink, icon: LucideIcons.badgeCheck)
                 : const StatusBadge('ID not checked yet'),
           ),
           const SizedBox(height: 16),
@@ -715,7 +714,7 @@ class _OwnerToolsState extends ConsumerState<_OwnerTools> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(LucideIcons.building, size: 28, color: AppColors.navy700),
+                const Icon(LucideIcons.building, size: 28, color: AppColors.charcoalSoft),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -728,7 +727,7 @@ class _OwnerToolsState extends ConsumerState<_OwnerTools> {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: _busy ? null : _enable,
-              style: FilledButton.styleFrom(backgroundColor: AppColors.navy800),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.charcoal),
               child: _busy
                   ? const SizedBox.square(
                       dimension: 18,
@@ -765,7 +764,7 @@ class _OwnerToolsState extends ConsumerState<_OwnerTools> {
             children: [
               FilledButton(
                 onPressed: _openOwner,
-                style: FilledButton.styleFrom(backgroundColor: AppColors.navy800),
+                style: FilledButton.styleFrom(backgroundColor: AppColors.charcoal),
                 child: const Text('Owner dashboard'),
               ),
               if (!verified)
@@ -875,7 +874,7 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
               alignment: Alignment.centerLeft,
               child: FilledButton(
                 onPressed: _busy ? null : _submit,
-                style: FilledButton.styleFrom(backgroundColor: AppColors.navy800),
+                style: FilledButton.styleFrom(backgroundColor: AppColors.charcoal),
                 child: _busy
                     ? const SizedBox.square(
                         dimension: 18,
@@ -1003,7 +1002,7 @@ class _AvatarPickerState extends ConsumerState<_AvatarPicker> {
                   width: 26,
                   height: 26,
                   decoration: BoxDecoration(
-                    color: AppColors.navy800,
+                    color: AppColors.charcoal,
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),

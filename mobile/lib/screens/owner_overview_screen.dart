@@ -280,9 +280,9 @@ class _Box extends StatelessWidget {
     margin: const EdgeInsets.symmetric(horizontal: 16),
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      color: AppColors.surface,
-      border: Border.all(color: AppColors.line),
-      borderRadius: BorderRadius.circular(AppRadius.md),
+      color: AppColors.panel,
+      border: Border.all(color: AppColors.panelBorder),
+      borderRadius: BorderRadius.circular(AppRadius.xl),
     ),
     child: Material(type: MaterialType.transparency, child: child),
   );
@@ -315,9 +315,9 @@ class _TaskTile extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             task.action,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.coral700),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.charcoal),
           ),
-          const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.coral700),
+          const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.charcoal),
         ],
       ),
     ),

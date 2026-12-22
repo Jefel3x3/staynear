@@ -61,7 +61,7 @@ class VerificationBadge extends StatelessWidget {
     final (label, tone) = switch (status) {
       VerificationStatus.unverified => ('Not verified', BadgeTone.neutral),
       VerificationStatus.pending => ('Verification in review', BadgeTone.warning),
-      VerificationStatus.verified => ('Verified', BadgeTone.navy),
+      VerificationStatus.verified => ('Verified', BadgeTone.ink),
       VerificationStatus.rejected => ('Verification declined', BadgeTone.danger),
     };
     return StatusBadge(label, tone: tone, icon: status == VerificationStatus.verified ? LucideIcons.badgeCheck : null);
@@ -110,7 +110,7 @@ class Meter extends StatelessWidget {
               const Positioned.fill(child: ColoredBox(color: AppColors.line)),
               FractionallySizedBox(
                 widthFactor: share,
-                child: const ColoredBox(color: AppColors.navy700, child: SizedBox.expand()),
+                child: const ColoredBox(color: AppColors.charcoalSoft, child: SizedBox.expand()),
               ),
             ],
           ),
@@ -135,9 +135,9 @@ class StatTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.line),
-        borderRadius: BorderRadius.circular(AppRadius.sm),
+        color: AppColors.panel,
+        border: Border.all(color: AppColors.panelBorder),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
       child: MergeSemantics(
         child: Column(

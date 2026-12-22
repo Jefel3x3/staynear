@@ -87,7 +87,8 @@ class AppTabBar extends StatelessWidget {
             decoration: const BoxDecoration(
               color: AppColors.charcoal,
               borderRadius: BorderRadius.all(Radius.circular(height / 2)),
-              boxShadow: AppShadows.raised,
+              // The small shadow: a deep one would be cut off by the screen edge below.
+              boxShadow: AppShadows.card,
             ),
             child: Row(
               children: [

@@ -147,7 +147,7 @@ class _RoomSheetState extends State<RoomSheet> {
             Expanded(child: number(_occupied, perPerson ? 'Beds taken' : 'People staying now', 'occupied')),
           ],
         ),
-        const FieldLabel('IN THIS ROOM', padding: EdgeInsets.only(top: 24, bottom: 10)),
+        const FieldLabel('In this room', padding: EdgeInsets.only(top: 24, bottom: 10)),
         Wrap(
           spacing: 8,
           runSpacing: 8,

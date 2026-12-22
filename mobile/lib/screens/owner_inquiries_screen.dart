@@ -180,9 +180,9 @@ class _InquiryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.line),
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        color: AppColors.panel,
+        border: Border.all(color: AppColors.panelBorder),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,11 +206,11 @@ class _InquiryCard extends StatelessWidget {
                           const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(LucideIcons.badgeCheck, size: 14, color: AppColors.navy800),
+                              Icon(LucideIcons.badgeCheck, size: 14, color: AppColors.charcoal),
                               SizedBox(width: 4),
                               Text(
                                 'ID checked',
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.navy800),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.charcoal),
                               ),
                             ],
                           ),
@@ -273,7 +273,7 @@ class _InquiryCard extends StatelessWidget {
                           const SizedBox(width: 6),
                           Text(
                             phone,
-                            style: text.bodyMedium!.copyWith(color: AppColors.coral700, fontWeight: FontWeight.w500),
+                            style: text.bodyMedium!.copyWith(color: AppColors.charcoal, fontWeight: FontWeight.w500),
                           ),
                         ],
                       ),

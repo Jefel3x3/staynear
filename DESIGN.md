@@ -333,6 +333,15 @@ Panel Solid with a Line hairline, 18px corners and the raised shadow. Rows are 8
 ### Dashboards
 A side menu of 44px pill rows on wide screens (current page charcoal, white text, count bubbles inverted to white). On phones and tablets the same sections become a scrolling row of white pills under the header, the current one charcoal. Page titles use the Headline style. Content sits in frosted panels; statistic cards are 24px frosted panels with a Muted label, a 28px figure and a short note.
 
+### Grouped lists
+Rows of the same kind (menu links, conversations, notifications for one day, saved and recently viewed places) share one rounded group: a frosted panel with 24px corners (white with 20px corners for property rows), rows divided by a Line hairline indented 16px. A sentence-case Muted label may sit above the group. Settings pages give each section its own frosted panel with 12px between panels; the form inside sits directly on the panel.
+
+### Floating action
+The one creating action on an owner list ("Add a property") is an extended charcoal pill with white text and a plus icon, bottom-right, with a low shadow. One per screen, and none when the list is empty (the empty state carries the action instead).
+
+### Chat
+The renter's or owner's own messages are charcoal with white text; the other person's are white with ink text. Bubbles have 18px corners with a 6px corner at the tail side, and the time in 12px under the text. Day labels are Muted, 12px SemiBold, centred. System notes ("Ramon accepted your inquiry") are Stone pills with 18px corners and an info icon. The chat sits on the fog ground; the composer bar is Panel Solid.
+
 ### Sheets and dialogs
 Panel Solid background, 28px top corners on phones (all corners on desktop), a dark overlay (Charcoal Strong at 50%), and a 44px round white close button. The footer holds the arrow button at full width. Confirmation dialogs use the same panel with 28px corners and pill buttons.
 

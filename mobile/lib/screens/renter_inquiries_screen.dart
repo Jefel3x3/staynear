@@ -252,9 +252,9 @@ class _InquiryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.line),
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        color: AppColors.panel,
+        border: Border.all(color: AppColors.panelBorder),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -309,8 +309,11 @@ class _InquiryCard extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(AppRadius.sm)),
-            child: Text(_nextStep(inquiry, ownerFirstName), style: text.bodyMedium!.copyWith(color: AppColors.navy900)),
+            decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.sm)),
+            child: Text(
+              _nextStep(inquiry, ownerFirstName),
+              style: text.bodyMedium!.copyWith(color: AppColors.charcoalStrong),
+            ),
           ),
           if (buttons.isNotEmpty) ...[
             const SizedBox(height: 12),

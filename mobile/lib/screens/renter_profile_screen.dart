@@ -62,10 +62,10 @@ class RenterProfileScreen extends ConsumerWidget {
             Container(
               margin: const EdgeInsets.only(bottom: 16),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(AppRadius.sm)),
+              decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.sm)),
               child: Text(
                 'This is how owners see your profile. Edit it in Profile & settings.',
-                style: text.bodyMedium!.copyWith(color: AppColors.navy800),
+                style: text.bodyMedium!.copyWith(color: AppColors.charcoal),
               ),
             ),
           Row(
@@ -94,7 +94,7 @@ class RenterProfileScreen extends ConsumerWidget {
             runSpacing: 8,
             children: [
               if (profile?.certified ?? false)
-                const StatusBadge('ID checked by StayNear', tone: BadgeTone.navy, icon: LucideIcons.badgeCheck),
+                const StatusBadge('ID checked by StayNear', tone: BadgeTone.ink, icon: LucideIcons.badgeCheck),
               card.emailVerified
                   ? const StatusBadge('Email confirmed', tone: BadgeTone.success, icon: LucideIcons.mailCheck)
                   : const StatusBadge('Email not confirmed'),
@@ -160,7 +160,7 @@ class _Fact extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: 20, color: AppColors.navy700),
+            Icon(icon, size: 20, color: AppColors.charcoalSoft),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

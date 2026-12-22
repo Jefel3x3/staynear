@@ -24,7 +24,7 @@ import '../widgets/property_bits.dart';
 import 'listing_sheets.dart';
 
 const _maxLength = 2000;
-const _theirBubble = Color(0xFFECECF0);
+const _theirBubble = AppColors.surface;
 
 /// One conversation. Ported from src/pages/messages/MessagesPage.tsx,
 /// MessageThread.tsx, Composer.tsx and ConversationSide.tsx.
@@ -266,7 +266,6 @@ class _ChatViewState extends ConsumerState<_ChatView> {
     final inquiry = inquiryId == null ? null : ref.watch(chatInquiryProvider((inquiryId, _isOwner))).value;
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
       appBar: AppBar(
         titleSpacing: 0,
         shape: const Border(bottom: BorderSide(color: AppColors.line)),
@@ -289,15 +288,10 @@ class _ChatViewState extends ConsumerState<_ChatView> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
-                      '${row.otherRole} · ${row.propertyName}'.toUpperCase(),
+                      '${row.otherRole} · ${row.propertyName}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.5,
-                        color: AppColors.navy800,
-                      ),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.muted),
                     ),
                   ],
                 ),
@@ -355,7 +349,7 @@ class _ChatViewState extends ConsumerState<_ChatView> {
                     child: Center(
                       child: FilledButton.icon(
                         onPressed: _jumpToLatest,
-                        style: FilledButton.styleFrom(backgroundColor: AppColors.navy800, elevation: 3),
+                        style: FilledButton.styleFrom(backgroundColor: AppColors.charcoal, elevation: 3),
                         icon: const Icon(LucideIcons.arrowDown, size: 16),
                         label: const Text('New messages'),
                       ),
@@ -433,14 +427,9 @@ class _ChatViewState extends ConsumerState<_ChatView> {
             child: Semantics(
               header: true,
               child: Text(
-                formatDay(m.createdAt).toUpperCase(),
+                formatDay(m.createdAt),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 0.6,
-                  color: AppColors.muted,
-                ),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.muted),
               ),
             ),
           ),
@@ -451,7 +440,7 @@ class _ChatViewState extends ConsumerState<_ChatView> {
             child: Text(
               'Seen',
               textAlign: TextAlign.right,
-              style: TextStyle(fontSize: 11, color: AppColors.muted),
+              style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ),
         const SizedBox(height: 6),
@@ -494,16 +483,16 @@ class _SafetyNote extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 16),
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(AppRadius.sm)),
+    decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.sm)),
     child: const Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(LucideIcons.shieldAlert, size: 16, color: AppColors.navy900),
+        Icon(LucideIcons.shieldAlert, size: 16, color: AppColors.charcoalStrong),
         SizedBox(width: 8),
         Expanded(
           child: Text(
             'Don’t send a deposit or any payment before you’ve visited the place and met the owner.',
-            style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.navy900),
+            style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.charcoalStrong),
           ),
         ),
       ],
@@ -525,7 +514,7 @@ class _Bubble extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 6),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           constraints: const BoxConstraints(maxWidth: 320),
-          decoration: BoxDecoration(color: AppColors.page, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.md)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -556,12 +545,12 @@ class _Bubble extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.fromLTRB(photo == null ? 14 : 4, photo == null ? 8 : 4, photo == null ? 14 : 4, 6),
             decoration: BoxDecoration(
-              color: mine ? AppColors.navy800 : _theirBubble,
+              color: mine ? AppColors.charcoal : _theirBubble,
               borderRadius: BorderRadius.only(
-                topLeft: const Radius.circular(14),
-                topRight: const Radius.circular(14),
-                bottomLeft: Radius.circular(mine ? 14 : 4),
-                bottomRight: Radius.circular(mine ? 4 : 14),
+                topLeft: const Radius.circular(18),
+                topRight: const Radius.circular(18),
+                bottomLeft: Radius.circular(mine ? 18 : 6),
+                bottomRight: Radius.circular(mine ? 6 : 18),
               ),
             ),
             child: Column(
@@ -608,7 +597,7 @@ class _Bubble extends StatelessWidget {
                   child: Text(
                     formatTime(message.createdAt),
                     textAlign: TextAlign.right,
-                    style: TextStyle(fontSize: 11, color: mine ? Colors.white70 : AppColors.muted),
+                    style: TextStyle(fontSize: 12, color: mine ? Colors.white70 : AppColors.muted),
                   ),
                 ),
               ],
@@ -700,7 +689,7 @@ class _TypingDotsState extends State<_TypingDots> with SingleTickerProviderState
                         width: 6,
                         height: 6,
                         decoration: BoxDecoration(
-                          color: AppColors.navy700.withValues(alpha: 0.6),
+                          color: AppColors.charcoalSoft.withValues(alpha: 0.6),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -801,15 +790,15 @@ class _InquiryBarState extends ConsumerState<_InquiryBar> {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
       decoration: const BoxDecoration(
-        color: AppColors.lavender,
-        border: Border(top: BorderSide(color: AppColors.lavenderStrong)),
+        color: AppColors.stone,
+        border: Border(top: BorderSide(color: AppColors.fogDeep)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text.rich(
             TextSpan(
-              style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.navy900),
+              style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.charcoalStrong),
               children: [
                 TextSpan(
                   text: widget.row.otherFirstName,
@@ -941,7 +930,7 @@ class _ComposerState extends State<_Composer> {
     final left = _maxLength - _text.text.length;
     return DecoratedBox(
       decoration: const BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.panelSolid,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
       child: SafeArea(
@@ -1006,7 +995,7 @@ class _ComposerState extends State<_Composer> {
                     tooltip: 'Send',
                     onPressed: _canSend ? _submit : null,
                     style: IconButton.styleFrom(
-                      backgroundColor: AppColors.coral600,
+                      backgroundColor: AppColors.charcoal,
                       disabledBackgroundColor: AppColors.line,
                       minimumSize: const Size(44, 44),
                     ),
@@ -1149,7 +1138,7 @@ class _ChatDetails extends StatelessWidget {
                     style: TextButton.styleFrom(
                       padding: EdgeInsets.zero,
                       minimumSize: const Size(0, 36),
-                      foregroundColor: AppColors.coral700,
+                      foregroundColor: AppColors.charcoal,
                     ),
                     child: Text(isOwner ? 'View renter profile' : 'All my inquiries'),
                   ),
@@ -1160,17 +1149,17 @@ class _ChatDetails extends StatelessWidget {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(AppRadius.md)),
+            decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.md)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Row(
                   children: [
-                    Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.navy900),
+                    Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.charcoalStrong),
                     SizedBox(width: 6),
                     Text(
                       'Stay safe',
-                      style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.navy900),
+                      style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.charcoalStrong),
                     ),
                   ],
                 ),
@@ -1181,9 +1170,12 @@ class _ChatDetails extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('•  ', style: TextStyle(color: AppColors.navy900)),
+                        const Text('•  ', style: TextStyle(color: AppColors.charcoalStrong)),
                         Expanded(
-                          child: Text(tip, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.navy900)),
+                          child: Text(
+                            tip,
+                            style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.charcoalStrong),
+                          ),
                         ),
                       ],
                     ),

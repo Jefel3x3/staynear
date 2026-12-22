@@ -66,7 +66,7 @@ abstract final class AppTheme {
       onPrimaryContainer: AppColors.ink,
       secondary: AppColors.charcoal,
       onSecondary: Colors.white,
-      secondaryContainer: AppColors.lavender,
+      secondaryContainer: AppColors.stone,
       onSecondaryContainer: AppColors.ink,
       tertiary: AppColors.available,
       onTertiary: Colors.white,
@@ -88,7 +88,7 @@ abstract final class AppTheme {
       scrim: Color(0x801F2222),
       inverseSurface: AppColors.ink,
       onInverseSurface: Colors.white,
-      inversePrimary: AppColors.coral400,
+      inversePrimary: AppColors.fogDeep,
       surfaceTint: Colors.transparent,
     );
 
@@ -187,15 +187,27 @@ abstract final class AppTheme {
         selectionColor: AppColors.fogDeep,
         selectionHandleColor: AppColors.charcoal,
       ),
+      // Cards are the frosted panel: white at 72% with a white hairline, no blur.
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: AppColors.panel,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          side: const BorderSide(color: AppColors.line),
+          side: const BorderSide(color: AppColors.panelBorder),
         ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.charcoal,
+        foregroundColor: Colors.white,
+        elevation: 2,
+        focusElevation: 2,
+        hoverElevation: 3,
+        highlightElevation: 2,
+        shape: const StadiumBorder(),
+        extendedTextStyle: textTheme.labelLarge,
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surface,

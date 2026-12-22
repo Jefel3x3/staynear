@@ -223,9 +223,9 @@ class _PropertyRooms extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.line),
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        color: AppColors.panel,
+        border: Border.all(color: AppColors.panelBorder),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
       child: Material(
         type: MaterialType.transparency,

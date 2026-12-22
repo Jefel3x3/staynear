@@ -370,8 +370,8 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
                 DropdownMenuItem(
                   enabled: false,
                   child: Text(
-                    entry.value.toUpperCase(),
-                    style: const TextStyle(fontSize: 11, letterSpacing: 0.66, color: AppColors.muted),
+                    entry.value,
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.muted),
                   ),
                 ),
                 for (final l in places.landmarks.where((l) => l.kind == entry.key))
@@ -644,7 +644,7 @@ class _RadiusPicker extends StatelessWidget {
                     height: 40,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: km == value ? AppColors.navy800 : Colors.transparent,
+                      color: km == value ? AppColors.charcoal : Colors.transparent,
                       borderRadius: BorderRadius.circular(AppRadius.xs),
                     ),
                     child: Text(
@@ -665,7 +665,7 @@ class _RadiusPicker extends StatelessWidget {
   );
 }
 
-/// A pill that toggles: navy when on, outlined when off. Same as `ChipToggle` on the website.
+/// A pill that toggles: charcoal when on, outlined when off. Same as `ChipToggle` on the website.
 class ChipToggle extends StatelessWidget {
   const ChipToggle({
     super.key,
@@ -693,10 +693,10 @@ class ChipToggle extends StatelessWidget {
       checked: radio ? pressed : null,
       inMutuallyExclusiveGroup: radio,
       child: Material(
-        color: pressed ? AppColors.navy800 : AppColors.surface,
+        color: pressed ? AppColors.charcoal : AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),
-          side: BorderSide(color: pressed ? AppColors.navy800 : AppColors.lineStrong),
+          side: BorderSide(color: pressed ? AppColors.charcoal : AppColors.lineStrong),
         ),
         child: InkWell(
           onTap: () {

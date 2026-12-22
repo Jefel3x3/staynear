@@ -149,18 +149,18 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.lavender.withValues(alpha: 0.5),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            border: Border.all(color: AppColors.lavenderStrong),
+            color: AppColors.panel,
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            border: Border.all(color: AppColors.panelBorder),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
-                  const Icon(LucideIcons.flaskConical, size: 16, color: AppColors.navy900),
+                  const Icon(LucideIcons.flaskConical, size: 16, color: AppColors.charcoalStrong),
                   const SizedBox(width: 8),
-                  Text('Try a demo account', style: text.titleSmall!.copyWith(color: AppColors.navy900)),
+                  Text('Try a demo account', style: text.titleSmall!.copyWith(color: AppColors.charcoalStrong)),
                 ],
               ),
               const SizedBox(height: 4),
@@ -192,7 +192,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(a.label),
-                                  Text(a.who, style: text.bodySmall!.copyWith(fontSize: 11)),
+                                  Text(a.who, style: text.bodySmall),
                                 ],
                               ),
                       ),

@@ -439,7 +439,7 @@ class _FilterCircle extends StatelessWidget {
                       child: Text(
                         '$count',
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           height: 1,
                           fontWeight: FontWeight.w700,
                           color: AppColors.charcoal,

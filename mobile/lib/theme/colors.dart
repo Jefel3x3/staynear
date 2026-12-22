@@ -9,6 +9,7 @@ abstract final class AppColors {
   // The world
   static const fog = Color(0xFFECEAE6); // page ground
   static const fogDeep = Color(0xFFD9D5CE); // behind photos, deeper ground
+  static const stone = Color(0xFFE4E1DB); // quiet fills: avatars, notes, tonal buttons
   static const panel = Color(0xB8FFFFFF); // frosted panel, white at 72%
   static const panelBorder = Color(0xD9FFFFFF); // the panel's white hairline
   static const panelSolid = Color(0xFFF7F6F3); // sheets and dialogs
@@ -17,23 +18,6 @@ abstract final class AppColors {
   static const charcoalSoft = Color(0xFF474C4C);
   static const available = Color(0xFF2F8F5B); // availability dot
   static const alert = Color(0xFFEF5350); // alert dot only
-
-  // Older names, kept so every screen moves to the new world together. Navy and coral
-  // are retired: they now point at charcoal shades. Renamed in step 3 of the redesign.
-  static const navy950 = Color(0xFF151818);
-  static const navy900 = Color(0xFF1F2222);
-  static const navy800 = Color(0xFF2F3333);
-  static const navy700 = Color(0xFF3D4242);
-  static const navy600 = Color(0xFF555A5A);
-  static const lavender = Color(0xFFE4E1DB);
-  static const lavenderStrong = Color(0xFFD8D4CC);
-  static const coral400 = Color(0xFFF37B78);
-  static const coral500 = Color(0xFFEF5350); // alert dots
-  static const coral600 = Color(0xFF2F3333); // was the coral button fill
-  static const coral700 = Color(0xFF2F3333); // was the coral link colour
-  static const coral800 = Color(0xFF1F2222);
-  static const peach = Color(0xFFEFEBE5);
-  static const peachStrong = Color(0xFFE4DED5);
 
   // Neutrals
   static const ink = Color(0xFF1F2222);
@@ -56,8 +40,8 @@ abstract final class AppColors {
 /// Corner radii, as on the website: pills are full, photo cards 28, panels 24, tiles 18.
 abstract final class AppRadius {
   static const xs = 8.0;
-  static const sm = 12.0;
-  static const md = 16.0;
+  static const sm = 14.0; // fields and small boxes
+  static const md = 18.0; // tiles and boxed groups
   static const lg = 20.0;
   static const tile = 18.0;
   static const xl = 24.0; // panels and sheets

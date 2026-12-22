@@ -116,7 +116,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         }
                       },
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.navy800,
+                        backgroundColor: AppColors.charcoal,
                         minimumSize: const Size(0, 44),
                         shape: const StadiumBorder(),
                         padding: const EdgeInsets.symmetric(horizontal: 16),

@@ -24,7 +24,7 @@ class Avatar extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.lavender,
+          color: AppColors.stone,
           border: Border.all(color: Colors.white, width: 2),
           image: url == null ? null : DecorationImage(image: imageProvider(url), fit: BoxFit.cover),
         ),
@@ -36,7 +36,7 @@ class Avatar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: (size * 0.36).clamp(11, 40),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.navy800,
+                  color: AppColors.charcoal,
                   height: 1,
                 ),
               ),
@@ -53,7 +53,7 @@ ImageProvider imageProvider(String url) {
   return FileImage(File(url.startsWith('file://') ? Uri.parse(url).toFilePath() : url));
 }
 
-/// Uppercase grey label used above groups and in detail tables: "MY RENTING", "BUDGET".
+/// Sentence-case heading above a group of rows or fields: "My renting", "Budget".
 class FieldLabel extends StatelessWidget {
   const FieldLabel(this.text, {super.key, this.padding = EdgeInsets.zero});
 
@@ -66,22 +66,16 @@ class FieldLabel extends StatelessWidget {
     child: Semantics(
       header: true,
       child: Text(
-        text.toUpperCase(),
-        style: const TextStyle(
-          fontSize: 11,
-          height: 16 / 11,
-          fontWeight: FontWeight.w500,
-          letterSpacing: 0.66,
-          color: AppColors.muted,
-        ),
+        text,
+        style: const TextStyle(fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w600, color: AppColors.muted),
       ),
     ),
   );
 }
 
-/// A small coral bubble with an unread count (navy for filter counts).
+/// A small charcoal bubble with an unread or filter count.
 class CountBubble extends StatelessWidget {
-  const CountBubble(this.count, {super.key, this.color = AppColors.coral600});
+  const CountBubble(this.count, {super.key, this.color = AppColors.charcoal});
 
   final int count;
   final Color color;
@@ -97,7 +91,7 @@ class CountBubble extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         count > 99 ? '99+' : '$count',
-        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white, height: 1),
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white, height: 1),
       ),
     );
   }
@@ -123,8 +117,8 @@ class EmptyState extends StatelessWidget {
           Container(
             width: 56,
             height: 56,
-            decoration: const BoxDecoration(color: AppColors.lavender, shape: BoxShape.circle),
-            child: Icon(icon, size: 24, color: AppColors.navy800),
+            decoration: const BoxDecoration(color: AppColors.stone, shape: BoxShape.circle),
+            child: Icon(icon, size: 24, color: AppColors.charcoal),
           ),
           const SizedBox(height: 16),
           Text(title, style: text.titleMedium, textAlign: TextAlign.center),
@@ -350,6 +344,64 @@ class AlertDot extends StatelessWidget {
       color: AppColors.alert,
       shape: BoxShape.circle,
       border: Border.all(color: ring, width: 2),
+    ),
+  );
+}
+
+/// The frosted panel that holds a group of facts or a form section: white at 72% with
+/// a white hairline and 24 corners, no blur. Same as `frost rounded-[24px]` on the website.
+class FrostPanel extends StatelessWidget {
+  const FrostPanel({super.key, required this.child, this.padding = const EdgeInsets.all(20), this.margin});
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? margin;
+
+  @override
+  Widget build(BuildContext context) =>
+      Container(margin: margin, padding: padding, decoration: frostDecoration(), child: child);
+}
+
+/// Rows in one frosted panel, split by hairlines: menus, settings and short lists.
+/// The rows reach the panel's edges, so their ink splashes are clipped to its corners.
+class PanelGroup extends StatelessWidget {
+  const PanelGroup({
+    super.key,
+    required this.children,
+    this.title,
+    this.margin = const EdgeInsets.symmetric(horizontal: 16),
+  });
+
+  final List<Widget> children;
+  final String? title;
+  final EdgeInsetsGeometry margin;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: margin,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title != null) FieldLabel(title!, padding: const EdgeInsets.fromLTRB(4, 0, 4, 8)),
+        DecoratedBox(
+          decoration: frostDecoration(),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            child: Material(
+              type: MaterialType.transparency,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < children.length; i++) ...[
+                    if (i > 0) const Divider(height: 1, indent: 16, endIndent: 16),
+                    children[i],
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

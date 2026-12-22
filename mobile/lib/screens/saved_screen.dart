@@ -61,7 +61,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         onRetry: () => ref.invalidate(savedPropertiesProvider),
       );
     } else if (loading) {
-      body = Column(children: [for (var i = 0; i < 3; i++) const PropertyRowSkeleton()]);
+      body = PropertyRowGroup(children: [for (var i = 0; i < 3; i++) const PropertyRowSkeleton()]);
     } else if (ids.isEmpty) {
       body = EmptyState(
         icon: LucideIcons.heart,
@@ -117,9 +117,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 ],
               ),
             ),
-          if (listed.isNotEmpty) const Divider(height: 1),
           if (shown.isNotEmpty)
-            for (final p in shown) PropertyListRow(p)
+            PropertyRowGroup(children: [for (final p in shown) PropertyListRow(p)])
           else if (listed.isNotEmpty)
             EmptyState(
               icon: LucideIcons.search,

@@ -124,10 +124,12 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                 : FilledButton(onPressed: () => context.go(Routes.explore), child: const Text('Find a place')),
           )
         else
-          for (final (i, row) in shown.indexed) ...[
-            if (i > 0) const Divider(height: 1, indent: 76),
-            _ConversationTile(key: ValueKey(row.conversation.id), row: row),
-          ],
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: PanelGroup(
+              children: [for (final row in shown) _ConversationTile(key: ValueKey(row.conversation.id), row: row)],
+            ),
+          ),
       ];
     }
 
@@ -191,7 +193,7 @@ class _ConversationTile extends StatelessWidget {
                         Text(
                           when,
                           style: text.bodySmall!.copyWith(
-                            color: unread ? AppColors.coral700 : AppColors.muted,
+                            color: unread ? AppColors.charcoal : AppColors.muted,
                             fontWeight: unread ? FontWeight.w600 : FontWeight.w400,
                           ),
                         ),
@@ -199,15 +201,10 @@ class _ConversationTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${row.otherRole} · ${row.propertyName}'.toUpperCase(),
+                      '${row.otherRole} · ${row.propertyName}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.5,
-                        color: AppColors.navy800,
-                      ),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.inkSoft),
                     ),
                     const SizedBox(height: 3),
                     Row(

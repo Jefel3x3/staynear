@@ -63,7 +63,7 @@ class RecentScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(recentlyViewedProvider),
       );
     } else if (properties == null) {
-      body = Column(children: [for (var i = 0; i < 3; i++) const PropertyRowSkeleton()]);
+      body = PropertyRowGroup(children: [for (var i = 0; i < 3; i++) const PropertyRowSkeleton()]);
     } else if (properties.isEmpty) {
       body = EmptyState(
         icon: LucideIcons.history,
@@ -72,26 +72,29 @@ class RecentScreen extends ConsumerWidget {
         action: FilledButton(onPressed: () => context.go(Routes.explore), child: const Text('Find a place')),
       );
     } else {
-      body = Column(
-        children: [
-          for (final p in properties)
-            PropertyListRow(
-              p,
-              key: ValueKey(p.id),
-              footer: Align(
-                alignment: Alignment.centerRight,
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 8, bottom: 4),
-                  child: TextButton.icon(
-                    onPressed: () => _remove(context, ref, p),
-                    style: TextButton.styleFrom(foregroundColor: AppColors.inkSoft),
-                    icon: const Icon(LucideIcons.x, size: 16),
-                    label: const Text('Remove from history'),
+      body = Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: PropertyRowGroup(
+          children: [
+            for (final p in properties)
+              PropertyListRow(
+                p,
+                key: ValueKey(p.id),
+                footer: Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 8, bottom: 4),
+                    child: TextButton.icon(
+                      onPressed: () => _remove(context, ref, p),
+                      style: TextButton.styleFrom(foregroundColor: AppColors.inkSoft),
+                      icon: const Icon(LucideIcons.x, size: 16),
+                      label: const Text('Remove from history'),
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       );
     }
 
@@ -120,7 +123,6 @@ class RecentScreen extends ConsumerWidget {
                 style: text.bodyMedium!.copyWith(color: AppColors.muted),
               ),
             ),
-            if (properties != null && properties.isNotEmpty) const Divider(height: 1),
             body,
           ],
         ),

@@ -93,7 +93,7 @@ class AboutScreen extends ConsumerWidget {
               children: [
                 Text(
                   'Find a room without scrolling a hundred posts.',
-                  style: text.headlineMedium!.copyWith(color: AppColors.navy950, height: 1.2),
+                  style: text.headlineMedium!.copyWith(color: AppColors.charcoalStrong, height: 1.2),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -120,7 +120,7 @@ class AboutScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 FilledButton(
                   onPressed: () => _listPlace(context, ref),
-                  style: FilledButton.styleFrom(backgroundColor: AppColors.navy800),
+                  style: FilledButton.styleFrom(backgroundColor: AppColors.charcoal),
                   child: const Text('List your place'),
                 ),
               ],
@@ -210,8 +210,8 @@ class _Point extends StatelessWidget {
           Container(
             width: 40,
             height: 40,
-            decoration: const BoxDecoration(color: AppColors.lavender, shape: BoxShape.circle),
-            child: Icon(icon, size: 20, color: AppColors.navy800),
+            decoration: const BoxDecoration(color: AppColors.stone, shape: BoxShape.circle),
+            child: Icon(icon, size: 20, color: AppColors.charcoal),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -318,13 +318,13 @@ class _FaqScreenState extends State<FaqScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(AppRadius.md)),
+              decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.md)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(LucideIcons.messageCircleQuestion, size: 30, color: AppColors.navy800),
+                  const Icon(LucideIcons.messageCircleQuestion, size: 30, color: AppColors.charcoal),
                   const SizedBox(height: 10),
-                  Text('Didn’t find your answer?', style: text.titleMedium!.copyWith(color: AppColors.navy900)),
+                  Text('Didn’t find your answer?', style: text.titleMedium!.copyWith(color: AppColors.charcoalStrong)),
                   const SizedBox(height: 4),
                   Text(
                     'Send us a message and we’ll get back to you.',
@@ -333,7 +333,7 @@ class _FaqScreenState extends State<FaqScreen> {
                   const SizedBox(height: 14),
                   FilledButton(
                     onPressed: () => context.push(Routes.contact),
-                    style: FilledButton.styleFrom(backgroundColor: AppColors.navy800),
+                    style: FilledButton.styleFrom(backgroundColor: AppColors.charcoal),
                     child: const Text('Contact us'),
                   ),
                 ],
@@ -437,7 +437,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
               const Expanded(child: _InfoLine(LucideIcons.circleHelp, 'Many answers are already in Questions.')),
               TextButton(
                 onPressed: () => context.push(Routes.faq),
-                style: TextButton.styleFrom(foregroundColor: AppColors.coral700),
+                style: TextButton.styleFrom(foregroundColor: AppColors.charcoal),
                 child: const Text('Open'),
               ),
             ],
@@ -549,7 +549,7 @@ class _InfoLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Icon(icon, size: 16, color: AppColors.navy700),
+      Icon(icon, size: 16, color: AppColors.charcoalSoft),
       const SizedBox(width: 10),
       Expanded(
         child: Text(label, style: const TextStyle(fontSize: 14, color: AppColors.inkSoft)),

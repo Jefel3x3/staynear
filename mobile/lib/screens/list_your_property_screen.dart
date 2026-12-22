@@ -130,7 +130,7 @@ class _ListYourPropertyScreenState extends ConsumerState<ListYourPropertyScreen>
         children: [
           Container(
             padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
-            decoration: BoxDecoration(color: AppColors.peach, borderRadius: BorderRadius.circular(AppRadius.md)),
+            decoration: BoxDecoration(color: AppColors.stone, borderRadius: BorderRadius.circular(AppRadius.md)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -138,7 +138,7 @@ class _ListYourPropertyScreenState extends ConsumerState<ListYourPropertyScreen>
                   header: true,
                   child: Text(
                     'Have a room or apartment to rent out?',
-                    style: text.headlineSmall!.copyWith(color: AppColors.coral800),
+                    style: text.headlineSmall!.copyWith(color: AppColors.charcoalStrong),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -159,8 +159,8 @@ class _ListYourPropertyScreenState extends ConsumerState<ListYourPropertyScreen>
                   Container(
                     width: 40,
                     height: 40,
-                    decoration: const BoxDecoration(color: AppColors.lavender, shape: BoxShape.circle),
-                    child: Icon(icon, size: 18, color: AppColors.navy800),
+                    decoration: const BoxDecoration(color: AppColors.stone, shape: BoxShape.circle),
+                    child: Icon(icon, size: 18, color: AppColors.charcoal),
                   ),
                   const SizedBox(width: 14),
                   Expanded(

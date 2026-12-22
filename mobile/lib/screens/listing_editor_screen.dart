@@ -720,7 +720,7 @@ class _EditorState extends ConsumerState<_Editor> {
       const SizedBox(height: 20),
       Row(
         children: [
-          const Expanded(child: FieldLabel('PIN ON THE MAP')),
+          const Expanded(child: FieldLabel('Pin on the map')),
           if (city != null)
             TextButton(
               onPressed: () => setPin(GeoPoint(city.lat, city.lng)),
@@ -910,7 +910,7 @@ class _EditorState extends ConsumerState<_Editor> {
   ];
 
   List<Widget> _rules(Map<String, String> errors) => [
-    const FieldLabel('AMENITIES FOR THE WHOLE PLACE', padding: EdgeInsets.only(bottom: 10)),
+    const FieldLabel('Amenities for the whole place', padding: EdgeInsets.only(bottom: 10)),
     Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -1004,10 +1004,13 @@ class _EditorState extends ConsumerState<_Editor> {
                           left: 4,
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(color: AppColors.navy800, borderRadius: BorderRadius.circular(4)),
+                            decoration: BoxDecoration(
+                              color: AppColors.charcoal,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                             child: const Text(
                               'Cover',
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.white),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white),
                             ),
                           ),
                         ),
@@ -1104,10 +1107,10 @@ class _SectionCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Material(
-        color: AppColors.surface,
+        color: AppColors.panel,
         shape: RoundedRectangleBorder(
-          side: const BorderSide(color: AppColors.line),
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          side: const BorderSide(color: AppColors.panelBorder),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
@@ -1261,7 +1264,7 @@ class _BottomBar extends StatelessWidget {
     final busy = saving != null;
     return DecoratedBox(
       decoration: const BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.panelSolid,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
       child: SafeArea(
@@ -1288,7 +1291,7 @@ class _BottomBar extends StatelessWidget {
                       child: OutlinedButton(
                         onPressed: busy ? null : onSaveDraft,
                         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                        child: _label('Save draft', saving == 'draft', color: AppColors.navy800),
+                        child: _label('Save draft', saving == 'draft', color: AppColors.charcoal),
                       ),
                     ),
                     const SizedBox(width: 12),

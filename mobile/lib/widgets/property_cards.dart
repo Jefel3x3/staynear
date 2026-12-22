@@ -153,7 +153,7 @@ class _ListRowBody extends StatelessWidget {
                   const SizedBox(height: 2),
                   LocationLine(property),
                   const SizedBox(height: 6),
-                  PriceText(property, size: PriceSize.sm, navy: true),
+                  PriceText(property, size: PriceSize.sm, strong: true),
                 ],
               ),
             ),
@@ -292,7 +292,7 @@ class PropertyMiniCard extends StatelessWidget {
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(AppRadius.sm),
       boxShadow: AppShadows.raised,
-      border: Border.all(color: selected ? AppColors.coral600 : Colors.transparent, width: 1.5),
+      border: Border.all(color: selected ? AppColors.charcoal : Colors.transparent, width: 1.5),
     ),
     clipBehavior: Clip.antiAlias,
     child: Material(
@@ -511,6 +511,25 @@ class PropertyPhotoCardSkeleton extends StatelessWidget {
     aspectRatio: 4 / 5,
     child: DecoratedBox(
       decoration: BoxDecoration(color: AppColors.fogDeep, borderRadius: BorderRadius.circular(AppRadius.xxl)),
+    ),
+  );
+}
+
+/// Rounded white group that holds list rows outside Explore, such as Saved and Recently viewed.
+class PropertyRowGroup extends StatelessWidget {
+  const PropertyRowGroup({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: ColoredBox(
+        color: AppColors.surface,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      ),
     ),
   );
 }

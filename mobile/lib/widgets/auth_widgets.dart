@@ -58,7 +58,7 @@ class AuthScaffold extends StatelessWidget {
     required this.title,
     this.description,
     this.icon,
-    this.iconColor = AppColors.navy700,
+    this.iconColor = AppColors.charcoalSoft,
     this.showLogo = false,
     required this.children,
     this.footer,
@@ -343,9 +343,9 @@ class _DemoInboxState extends ConsumerState<DemoInbox> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.lavender.withValues(alpha: 0.5),
+        color: AppColors.stone.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        border: Border.all(color: AppColors.lavenderStrong),
+        border: Border.all(color: AppColors.fogDeep),
       ),
       child: FutureBuilder<String?>(
         future: _link,
@@ -357,14 +357,14 @@ class _DemoInboxState extends ConsumerState<DemoInbox> {
             children: [
               const Padding(
                 padding: EdgeInsets.only(top: 2),
-                child: Icon(LucideIcons.inbox, size: 16, color: AppColors.navy800),
+                child: Icon(LucideIcons.inbox, size: 16, color: AppColors.charcoal),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Demo inbox', style: text.titleSmall!.copyWith(color: AppColors.navy900)),
+                    Text('Demo inbox', style: text.titleSmall!.copyWith(color: AppColors.charcoalStrong)),
                     const SizedBox(height: 2),
                     Text(
                       loading
