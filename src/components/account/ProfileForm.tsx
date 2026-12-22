@@ -116,7 +116,7 @@ export function ProfileForm({ user }: { user: User }) {
         ) : (
           <>
             <Badge tone="warning">Not verified</Badge>
-            <Link to={`${ROUTES.verifyEmail}?next=${encodeURIComponent(ROUTES.account)}`} className="text-sm font-medium text-coral-700 hover:underline">
+            <Link to={`${ROUTES.verifyEmail}?next=${encodeURIComponent(ROUTES.account)}`} className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               Verify now
             </Link>
           </>

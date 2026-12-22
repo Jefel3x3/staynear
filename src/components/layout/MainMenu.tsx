@@ -22,8 +22,8 @@ function MenuLink({ item, onNavigate, count = 0 }: { item: NavItem; onNavigate: 
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
-          'flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm text-ink transition-colors hover:bg-page',
-          isActive && 'bg-lavender font-medium text-navy-800 hover:bg-lavender',
+          'flex min-h-11 items-center gap-3 rounded-full px-4 text-[0.9375rem] font-medium text-ink transition-colors duration-150 hover:bg-stone',
+          isActive && 'bg-charcoal text-white hover:bg-charcoal [&_svg]:text-white/80',
         )
       }
     >
@@ -91,7 +91,7 @@ export function MainMenu() {
                     onClick={() => switchWorkspace(w)}
                     className={cn(
                       'flex-1 rounded-xs px-2 py-1.5 text-sm font-medium transition-colors',
-                      workspace === w ? 'bg-navy-800 text-white' : 'text-ink hover:bg-page',
+                      workspace === w ? 'bg-charcoal text-white' : 'text-ink hover:bg-page',
                     )}
                   >
                     {WORKSPACE_LABELS[w]}
@@ -151,7 +151,7 @@ export function MainMenu() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm text-ink transition-colors duration-150 hover:bg-page"
+              className="flex min-h-11 w-full items-center gap-3 rounded-full px-4 text-[0.9375rem] font-medium text-ink transition-colors duration-150 hover:bg-stone"
             >
               <LogOut className="size-[18px] text-muted" aria-hidden />
               Sign out

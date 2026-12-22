@@ -58,7 +58,7 @@ function SettingsForm({ settings }: { settings: PlatformSettings }) {
     <form onSubmit={(e) => void handleSubmit(submit)(e)} noValidate className="flex max-w-2xl flex-col gap-6">
       {submitError && <FormAlert>{submitError}</FormAlert>}
 
-      <section aria-labelledby={`${id}-a`} className="rounded-md border border-line bg-surface p-4 md:p-5">
+      <section aria-labelledby={`${id}-a`} className="frost rounded-[24px] p-4 md:p-5">
         <h2 id={`${id}-a`} className="mb-3 font-semibold">
           Announcement
         </h2>
@@ -83,7 +83,7 @@ function SettingsForm({ settings }: { settings: PlatformSettings }) {
         </FormField>
       </section>
 
-      <section aria-labelledby={`${id}-l`} className="flex flex-col gap-5 rounded-md border border-line bg-surface p-4 md:p-5">
+      <section aria-labelledby={`${id}-l`} className="flex flex-col gap-5 frost rounded-[24px] p-4 md:p-5">
         <h2 id={`${id}-l`} className="font-semibold">
           Listings
         </h2>

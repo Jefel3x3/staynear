@@ -21,12 +21,12 @@ export function FilterPills<T extends string>({ label, options, value, onChange 
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm whitespace-nowrap transition-colors',
-              active ? 'border-navy-800 bg-navy-800 text-white' : 'border-line-strong bg-surface text-ink hover:bg-page',
+              'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150',
+              active ? 'border-charcoal bg-charcoal text-white' : 'border-white/85 bg-white/80 text-ink hover:bg-white',
             )}
           >
             {option.label}
-            <span className={cn('text-xs', active ? 'text-white/80' : 'text-muted')}>{option.count}</span>
+            <span className={cn('text-[0.8125rem] tabular-nums', active ? 'text-white/80' : 'text-muted')}>{option.count}</span>
           </button>
         )
       })}

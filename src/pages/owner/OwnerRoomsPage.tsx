@@ -139,7 +139,7 @@ export default function OwnerRoomsPage() {
           ) : (
             <div className="flex flex-col gap-5">
               {shown.map(({ property, rooms }) => (
-                <section key={property.id} aria-labelledby={`${id}-${property.id}`} className="rounded-md border border-line bg-surface">
+                <section key={property.id} aria-labelledby={`${id}-${property.id}`} className="frost rounded-[24px]">
                   <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-3">
                     <h2 id={`${id}-${property.id}`} className="min-w-0 font-semibold">
                       <Link to={ROUTES.owner.editProperty(property.id)} className="hover:underline">

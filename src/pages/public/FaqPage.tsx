@@ -16,7 +16,7 @@ export default function FaqPage() {
           <a
             key={group.id}
             href={`#${group.id}`}
-            className="inline-flex h-8 items-center rounded-full border border-line-strong px-3 text-sm hover:border-navy-700 hover:text-navy-800"
+            className="inline-flex h-8 items-center rounded-full border border-line-strong px-3 text-sm hover:border-charcoal-soft hover:text-charcoal"
           >
             {group.title}
           </a>
@@ -28,7 +28,7 @@ export default function FaqPage() {
           <h2 id={`${group.id}-title`} className="mb-3 text-lg font-semibold">
             {group.title}
           </h2>
-          <Accordion.Root type="multiple" className="divide-y divide-line rounded-sm border border-line bg-surface">
+          <Accordion.Root type="multiple" className="divide-y divide-line frost rounded-[18px]">
             {group.items.map((item) => (
               <Accordion.Item key={item.id} value={item.id} id={item.id} className="scroll-mt-24">
                 <Accordion.Header>
@@ -48,13 +48,13 @@ export default function FaqPage() {
         </section>
       ))}
 
-      <div className="mt-12 flex flex-col items-start gap-4 rounded-md bg-lavender p-6 sm:flex-row sm:items-center">
-        <MessageCircleQuestion className="size-8 shrink-0 text-navy-800" strokeWidth={1.5} aria-hidden />
+      <div className="mt-12 flex flex-col items-start gap-4 rounded-[28px] bg-stone p-6 sm:flex-row sm:items-center md:p-8">
+        <MessageCircleQuestion className="size-8 shrink-0 text-charcoal" strokeWidth={1.5} aria-hidden />
         <div className="flex-1">
-          <h2 className="font-semibold text-navy-900">Didn’t find your answer?</h2>
+          <h2 className="font-semibold text-charcoal-strong">Didn’t find your answer?</h2>
           <p className="text-sm text-ink-soft">Send us a message and we’ll get back to you.</p>
         </div>
-        <Button asChild variant="navy">
+        <Button asChild variant="primary">
           <Link to={ROUTES.contact}>Contact us</Link>
         </Button>
       </div>

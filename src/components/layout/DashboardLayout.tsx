@@ -25,7 +25,7 @@ export function DashboardLayout({ workspace }: { workspace: WorkspaceRole }) {
     <div className="mx-auto w-full max-w-[1280px] flex-1 lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-10 lg:px-6 lg:py-8">
       <aside className="hidden lg:block">
         <nav aria-label={`${WORKSPACE_LABELS[workspace]} sections`} className="sticky top-24 flex flex-col gap-0.5">
-          <p className="field-label px-3 pb-2">{WORKSPACE_LABELS[workspace]}</p>
+          <p className="px-4 pb-2 text-sm font-semibold text-muted">{WORKSPACE_LABELS[workspace]}</p>
           {items.map((item) => {
             const Icon = item.icon
             const count = item.badge ? counts[item.badge] : 0
@@ -36,14 +36,14 @@ export function DashboardLayout({ workspace }: { workspace: WorkspaceRole }) {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-sm px-3 py-2 text-sm text-ink transition-colors hover:bg-page',
-                    isActive && 'bg-lavender font-medium text-navy-800 hover:bg-lavender',
+                    'group flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-white/60',
+                    isActive && 'bg-charcoal text-white hover:bg-charcoal [&_svg]:text-white/80',
                   )
                 }
               >
                 <Icon className="size-[18px] text-muted" aria-hidden />
                 <span className="flex-1">{item.label}</span>
-                <CountBubble count={count} />
+                <CountBubble count={count} className="group-aria-[current=page]:bg-white group-aria-[current=page]:text-charcoal" />
               </NavLink>
             )
           })}
@@ -53,7 +53,7 @@ export function DashboardLayout({ workspace }: { workspace: WorkspaceRole }) {
       <div className="min-w-0">
         <nav
           aria-label={`${WORKSPACE_LABELS[workspace]} sections`}
-          className="scrollbar-none sticky top-14 z-30 flex gap-1 overflow-x-auto border-b border-line bg-surface px-4 md:top-16 md:px-6 lg:hidden"
+          className="scrollbar-none sticky top-14 z-30 flex gap-2 overflow-x-auto bg-fog/90 px-4 py-2.5 backdrop-blur-md md:top-16 md:px-6 lg:hidden"
         >
           {items.map((item) => (
             <NavLink
@@ -62,13 +62,13 @@ export function DashboardLayout({ workspace }: { workspace: WorkspaceRole }) {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'relative flex shrink-0 items-center gap-1.5 px-2.5 py-3 text-sm whitespace-nowrap text-muted',
-                  isActive && 'font-medium text-navy-800 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:bg-navy-800',
+                  'group flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold whitespace-nowrap text-ink transition-colors duration-150',
+                  isActive && 'bg-charcoal text-white',
                 )
               }
             >
               {item.label}
-              <CountBubble count={item.badge ? counts[item.badge] : 0} />
+              <CountBubble count={item.badge ? counts[item.badge] : 0} className="group-aria-[current=page]:bg-white group-aria-[current=page]:text-charcoal" />
             </NavLink>
           ))}
         </nav>
@@ -104,7 +104,7 @@ export function PageHeader({
   return (
     <div className={cn('mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3', className)}>
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink md:text-[1.75rem]">{title}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-balance text-ink md:text-[2rem]">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-x-5 gap-y-2">{actions}</div>}

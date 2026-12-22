@@ -44,11 +44,11 @@ function OwnerTools({ user }: { user: User }) {
   if (!user.ownerEnabled) {
     return (
       <div className="flex flex-col items-start gap-3 rounded-sm border border-line p-4 sm:flex-row sm:items-center">
-        <Building className="size-8 shrink-0 text-navy-700" strokeWidth={1.5} aria-hidden />
+        <Building className="size-8 shrink-0 text-charcoal-soft" strokeWidth={1.5} aria-hidden />
         <p className="flex-1 text-sm text-ink-soft">
           Have a room or apartment to rent out? Owner tools add listings, rooms and inquiries to this same account.
         </p>
-        <Button variant="navy" loading={busy} onClick={() => void enable()}>
+        <Button variant="primary" loading={busy} onClick={() => void enable()}>
           Turn on owner tools
         </Button>
       </div>
@@ -66,7 +66,7 @@ function OwnerTools({ user }: { user: User }) {
         </Badge>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button asChild variant="navy" size="sm">
+        <Button asChild variant="primary" size="sm">
           <Link to={ROUTES.owner.overview}>Owner dashboard</Link>
         </Button>
         {user.ownerVerificationStatus !== 'verified' && (

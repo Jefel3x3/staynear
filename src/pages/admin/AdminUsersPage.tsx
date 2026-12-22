@@ -37,8 +37,8 @@ function matchesRole(user: User, role: RoleFilter) {
 function RoleBadges({ user }: { user: User }) {
   return (
     <span className="flex flex-wrap gap-1">
-      {user.isAdmin && <Badge tone="navy">Admin</Badge>}
-      {user.ownerEnabled && <Badge tone="coral">Owner</Badge>}
+      {user.isAdmin && <Badge tone="ink">Admin</Badge>}
+      {user.ownerEnabled && <Badge>Owner</Badge>}
       {!user.isAdmin && <Badge>Renter</Badge>}
     </span>
   )
@@ -193,7 +193,7 @@ export default function AdminUsersPage() {
           {shown.length === 0 ? (
             <EmptyState icon={Users} title="No one matches" description="Try another name or clear the filters." />
           ) : (
-            <ul className="divide-y divide-line rounded-md border border-line bg-surface">
+            <ul className="divide-y divide-line frost rounded-[24px]">
               {shown.map((user) => (
                 <li key={user.id}>
                   <button type="button" onClick={() => setOpenId(user.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-page">

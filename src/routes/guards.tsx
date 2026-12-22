@@ -42,7 +42,7 @@ export function RequireWorkspace({ workspace, children }: { workspace: Workspace
         description="Listing a property adds owner tools to the same account you rent with."
         action={
           <>
-            <Button asChild variant="navy">
+            <Button asChild variant="primary">
               <Link to={`${ROUTES.account}#owner`}>Turn on owner tools</Link>
             </Button>
             <Button asChild variant="outline">

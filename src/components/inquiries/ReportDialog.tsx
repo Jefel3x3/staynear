@@ -81,10 +81,10 @@ export function ReportDialog({ open, onOpenChange, targetType, targetId, targetN
                   key={reason.value}
                   className={cn(
                     'flex cursor-pointer gap-3 rounded-sm border px-3 py-2.5 transition-colors',
-                    selected === reason.value ? 'border-navy-800 bg-lavender/60' : 'border-line hover:bg-page',
+                    selected === reason.value ? 'border-charcoal bg-stone/60' : 'border-line hover:bg-page',
                   )}
                 >
-                  <input type="radio" value={reason.value} {...register('reason')} className="mt-1 accent-navy-800" />
+                  <input type="radio" value={reason.value} {...register('reason')} className="mt-1 accent-charcoal" />
                   <span>
                     <span className="block text-sm font-medium text-ink">{reason.label}</span>
                     <span className="block text-xs text-muted">{reason.hint}</span>

@@ -74,7 +74,7 @@ export function AppLayout() {
       <SessionSync />
       <a
         href="#main"
-        className="sr-only z-50 rounded-full bg-charcoal px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="fixed top-2 left-2 z-50 -translate-y-24 rounded-full bg-charcoal px-4 py-2 text-white transition-transform duration-150 focus:translate-y-0"
       >
         Skip to content
       </a>

@@ -60,7 +60,7 @@ function Transcript({ report, people, onClose }: { report: Report | null; people
                       {m.text}
                     </li>
                   ) : (
-                    <li key={m.id} className={cn('rounded-sm px-3 py-2 text-sm', m.senderId === report.reporterId ? 'bg-lavender' : 'bg-page')}>
+                    <li key={m.id} className={cn('rounded-sm px-3 py-2 text-sm', m.senderId === report.reporterId ? 'bg-stone' : 'bg-page')}>
                       <p className="mb-0.5 text-xs text-muted">
                         <span className="font-medium text-ink">{names(m.senderId)}</span>
                         {m.senderId === report.reporterId && ' · reported this chat'} · {formatDay(m.createdAt)} {formatTime(m.createdAt)}
@@ -147,7 +147,7 @@ export default function AdminReportsPage() {
                 const property: Property | undefined = report.targetType === 'property' ? data.properties.get(report.targetId) : undefined
                 const person: User | undefined = report.targetType === 'user' ? data.users.get(report.targetId) : undefined
                 return (
-                  <li key={report.id} className="rounded-md border border-line bg-surface p-4">
+                  <li key={report.id} className="frost rounded-[24px] p-4">
                     <div className="flex flex-wrap items-start gap-3">
                       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-page text-ink-soft">
                         <Icon className="size-4" aria-hidden />

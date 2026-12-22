@@ -3,7 +3,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { EmptyState, ErrorState } from '@/components/common/states'
 import { PageHeader } from '@/components/layout/DashboardLayout'
-import { PropertyCardSkeleton, PropertyGridCard } from '@/components/property/PropertyCards'
+import { PropertyCardSkeleton, PropertyPhotoCard } from '@/components/property/PropertyCards'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/input'
 import { Switch } from '@/components/ui/misc'
@@ -31,7 +31,7 @@ function UnavailableRow({ property }: { property: Property }) {
   const { pending, onToggle } = useFavoriteToggle(property.id)
   const photo = primaryPhoto(property)
   return (
-    <li className="flex items-center gap-3 rounded-md border border-line bg-surface p-3">
+    <li className="flex items-center gap-3 frost rounded-[24px] p-3">
       {photo ? (
         <Img loading="lazy" decoding="async" src={photo.thumbUrl ?? photo.url} alt="" className="size-14 shrink-0 rounded-sm object-cover opacity-60 grayscale" />
       ) : (
@@ -84,7 +84,7 @@ export default function SavedPage() {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Loading saved places">
           {[0, 1, 2].map((n) => (
             <li key={n}>
-              <PropertyCardSkeleton variant="grid" />
+              <PropertyCardSkeleton variant="photo" />
             </li>
           ))}
         </ul>
@@ -124,7 +124,7 @@ export default function SavedPage() {
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {shown.map((property, index) => (
                 <li key={property.id}>
-                  <PropertyGridCard property={property} eager={index < 3} />
+                  <PropertyPhotoCard property={property} eager={index < 3} />
                 </li>
               ))}
             </ul>

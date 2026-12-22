@@ -16,8 +16,8 @@ function Trigger({ label, active }: { label: string; active: boolean }) {
       <button
         type="button"
         className={cn(
-          'inline-flex h-9 max-w-44 items-center gap-1.5 rounded-xs border bg-surface px-2.5 text-[0.8125rem] hover:bg-page',
-          active ? 'border-navy-800 text-navy-800' : 'border-line-strong text-ink',
+          'inline-flex h-10 max-w-48 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors duration-150',
+          active ? 'border-charcoal bg-charcoal text-white [&_svg]:text-white/80' : 'border-white/85 bg-white/80 text-ink hover:bg-white',
         )}
       >
         <span className="truncate">{label}</span>
@@ -96,7 +96,7 @@ export function QuickFilters({ filters, onChange, onOpenAll }: QuickFiltersProps
                 role="radio"
                 aria-checked={checked}
                 onClick={() => set({ minPrice: preset.min, maxPrice: preset.max })}
-                className={cn('rounded-xs px-2 py-1.5 text-left text-sm hover:bg-page', checked && 'font-medium text-navy-800')}
+                className={cn('rounded-xs px-2 py-1.5 text-left text-sm hover:bg-page', checked && 'font-medium text-charcoal')}
               >
                 {preset.label}
               </button>
@@ -113,7 +113,7 @@ export function QuickFilters({ filters, onChange, onOpenAll }: QuickFiltersProps
       <button
         type="button"
         onClick={onOpenAll}
-        className="inline-flex h-9 items-center gap-1.5 rounded-xs px-2 text-[0.8125rem] font-medium text-coral-700 hover:underline"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink underline decoration-transparent underline-offset-4 hover:decoration-ink/40"
       >
         <SlidersHorizontal className="size-3.5" aria-hidden />
         More filters{others > 0 ? ` (${others})` : ''}

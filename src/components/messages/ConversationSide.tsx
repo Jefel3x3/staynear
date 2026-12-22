@@ -25,31 +25,31 @@ export function ConversationSide({
   const room = property?.rooms.find((r) => r.id === inquiry?.roomId)
 
   return (
-    <aside aria-label="About this conversation" className="flex flex-col gap-4 overflow-y-auto p-4">
-      <p className="field-label">Talking about</p>
+    <aside aria-label="About this conversation" className="flex flex-col divide-y divide-line overflow-y-auto px-4">
+      <h2 className="pt-4 text-sm font-semibold text-muted">Talking about</h2>
       {property ? (
-        <article className="overflow-hidden rounded-sm border border-line bg-surface shadow-card">
-          {photo && <Img loading="lazy" decoding="async" src={photo.thumbUrl ?? photo.url} alt="" className="aspect-[3/2] w-full object-cover" />}
-          <div className="p-3">
+        <article className="border-t-0! pt-3 pb-4">
+          {photo && <Img loading="lazy" decoding="async" src={photo.thumbUrl ?? photo.url} alt="" className="aspect-[3/2] w-full rounded-[18px] object-cover" />}
+          <div className="pt-3">
             <PropertyMeta property={property} />
-            <h3 className="mt-1 font-medium">{property.name}</h3>
+            <h3 className="mt-1 font-semibold">{property.name}</h3>
             <LocationLine property={property} className="mt-0.5" />
-            <div className="mt-2 flex items-end justify-between gap-2 border-t border-line pt-2">
+            <div className="mt-2 flex items-end justify-between gap-2">
               <Price property={property} size="sm" />
-              <Link to={ROUTES.property(property.id)} className="text-xs font-medium text-coral-700 hover:underline">
+              <Link to={ROUTES.property(property.id)} className="text-[0.8125rem] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                 View listing
               </Link>
             </div>
           </div>
         </article>
       ) : (
-        <p className="text-sm text-muted">This listing is no longer on StayNear.</p>
+        <p className="border-t-0! pt-2 pb-4 text-sm text-muted">This listing is no longer on StayNear.</p>
       )}
 
       {inquiry && (
-        <section aria-label="Inquiry" className="rounded-sm border border-line bg-surface p-3 text-sm">
+        <section aria-label="Inquiry" className="py-4 text-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-medium">Inquiry</span>
+            <span className="font-semibold">Inquiry</span>
             <InquiryStatusBadge status={inquiry.status} perspective={isOwner ? 'owner' : 'renter'} />
           </div>
           {room && <p className="mt-1 text-muted">{room.name}</p>}
@@ -65,15 +65,15 @@ export function ConversationSide({
           </ul>
           <Link
             to={isOwner ? ROUTES.renterProfile(conversation.renterId) : ROUTES.renter.inquiries}
-            className="mt-2 inline-block text-xs font-medium text-coral-700 hover:underline"
+            className="mt-2 inline-block text-[0.8125rem] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             {isOwner ? 'View renter profile' : 'All my inquiries'}
           </Link>
         </section>
       )}
 
-      <section aria-label="Safety tips" className="rounded-sm bg-lavender p-3 text-xs text-navy-900">
-        <p className="flex items-center gap-1.5 font-semibold">
+      <section aria-label="Safety tips" className="py-4 text-[0.8125rem] text-ink-soft">
+        <p className="flex items-center gap-1.5 font-semibold text-ink">
           <ShieldCheck className="size-4" aria-hidden />
           Stay safe
         </p>

@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { EmptyState, ErrorState } from '@/components/common/states'
 import { PageHeader } from '@/components/layout/DashboardLayout'
-import { PropertyCardSkeleton, PropertyGridCard } from '@/components/property/PropertyCards'
+import { PropertyCardSkeleton, PropertyPhotoCard } from '@/components/property/PropertyCards'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/constants/routes'
 import { useAsync } from '@/hooks/useAsync'
@@ -63,7 +63,7 @@ export default function RecentlyViewedPage() {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Loading recently viewed places">
           {[0, 1, 2].map((n) => (
             <li key={n}>
-              <PropertyCardSkeleton variant="grid" />
+              <PropertyCardSkeleton variant="photo" />
             </li>
           ))}
         </ul>
@@ -82,7 +82,7 @@ export default function RecentlyViewedPage() {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {properties.map((property, index) => (
             <li key={property.id}>
-              <PropertyGridCard
+              <PropertyPhotoCard
                 property={property}
                 eager={index < 3}
                 footer={

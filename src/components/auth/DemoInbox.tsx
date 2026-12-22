@@ -16,14 +16,14 @@ export function DemoInbox({ email, kind, refreshKey = 0 }: { email: string; kind
   const link = state.data
 
   return (
-    <div className="flex gap-3 rounded-sm border border-dashed border-lavender-strong bg-lavender/50 p-3.5 text-sm">
-      <Inbox className="mt-0.5 size-4 shrink-0 text-navy-800" aria-hidden />
+    <div className="flex gap-3 rounded-[18px] bg-stone p-4 text-sm">
+      <Inbox className="mt-0.5 size-4 shrink-0 text-charcoal" aria-hidden />
       <div>
-        <p className="font-medium text-navy-900">Demo inbox</p>
+        <p className="font-medium text-charcoal-strong">Demo inbox</p>
         {link ? (
           <p className="mt-0.5 text-ink-soft">
             The demo doesn’t send email. Here is the link it would contain:{' '}
-            <Link to={link} className="font-medium text-coral-700 underline underline-offset-2">
+            <Link to={link} className="font-medium text-charcoal underline underline-offset-2">
               {kind === 'reset' ? 'Choose a new password' : 'Verify my email'}
             </Link>
           </p>

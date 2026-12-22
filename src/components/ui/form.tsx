@@ -54,7 +54,7 @@ export function FormAlert({ children, tone = 'danger' }: { children: ReactNode; 
         'rounded-sm px-3 py-2.5 text-sm',
         tone === 'danger' && 'bg-danger-soft text-danger',
         tone === 'success' && 'bg-success-soft text-success',
-        tone === 'info' && 'bg-lavender text-navy-800',
+        tone === 'info' && 'bg-stone text-charcoal',
       )}
     >
       {children}

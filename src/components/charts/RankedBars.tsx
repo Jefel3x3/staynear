@@ -41,7 +41,7 @@ export function RankedBars({ title, description, data, format = String, valueLab
   }
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn('rounded-md border border-line bg-surface p-4 md:p-5', className)}>
+    <section aria-labelledby={`${id}-title`} className={cn('frost rounded-[24px] p-4 md:p-5', className)}>
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id={`${id}-title`} className="font-semibold">
@@ -54,7 +54,7 @@ export function RankedBars({ title, description, data, format = String, valueLab
             type="button"
             onClick={() => setAsTable((v) => !v)}
             aria-pressed={asTable}
-            className="shrink-0 rounded-xs text-sm font-medium text-coral-700 hover:underline"
+            className="shrink-0 rounded-xs text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             {asTable ? 'Show chart' : 'Show table'}
           </button>
@@ -107,7 +107,7 @@ export function RankedBars({ title, description, data, format = String, valueLab
                   <span
                     tabIndex={0}
                     aria-label={tooltip(row).join(', ')}
-                    className="group absolute inset-y-0 left-0 block rounded-r-[4px] bg-navy-700 outline-offset-2 hover:bg-navy-800 focus-visible:bg-navy-800"
+                    className="group absolute inset-y-0 left-0 block rounded-r-[4px] bg-charcoal-soft outline-offset-2 hover:bg-charcoal focus-visible:bg-charcoal"
                     style={{ width: `${width}%`, minWidth: row.value > 0 ? 4 : 0 }}
                   >
                     <span

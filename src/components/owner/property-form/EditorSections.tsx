@@ -277,7 +277,7 @@ export function PhotosField() {
                       <div className="relative shrink-0">
                         <Img loading="lazy" decoding="async" src={photo.thumbUrl ?? photo.url} alt="" className="size-24 rounded-sm object-cover" />
                         {index === 0 && (
-                          <span className="absolute top-1 left-1 rounded-xs bg-navy-800 px-1.5 py-0.5 text-[0.6875rem] font-medium text-white">
+                          <span className="absolute top-1.5 left-1.5 rounded-full bg-charcoal px-2 py-0.5 text-xs font-semibold text-white">
                             Cover
                           </span>
                         )}

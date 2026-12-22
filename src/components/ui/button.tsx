@@ -10,7 +10,7 @@ import { cn } from '@/utils/cn'
  *  primary — charcoal fill, white text: the one main action
  *  soft    — frosted white with ink text: a secondary action next to a primary one
  *  outline — thin warm border: tools such as Filters, Sort and table actions
- *  navy    — kept for older screens; the same charcoal fill as primary
+ *  tonal   — stone fill with ink text: quiet actions in lists and toolbars
  *  link    — ink text with an underline
  */
 const buttonVariants = cva(
@@ -21,8 +21,7 @@ const buttonVariants = cva(
         primary: 'bg-charcoal text-white hover:bg-charcoal-strong',
         soft: 'frost text-ink shadow-card hover:bg-white',
         outline: 'border border-line-strong bg-white/60 text-ink hover:border-muted/50 hover:bg-white',
-        navy: 'bg-charcoal text-white hover:bg-charcoal-strong',
-        lavender: 'bg-lavender text-ink hover:bg-lavender-strong',
+        tonal: 'bg-stone text-ink hover:bg-fog-deep',
         ghost: 'text-ink hover:bg-ink/5',
         link: 'h-auto px-0 text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink',
         danger: 'bg-danger text-white hover:bg-danger/90',

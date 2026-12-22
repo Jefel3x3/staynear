@@ -72,7 +72,7 @@ function InquiryRow({
   const name = property?.name ?? 'A listing that was removed'
 
   return (
-    <li className="rounded-md border border-line bg-surface p-4 md:p-5">
+    <li className="frost rounded-[24px] p-4 md:p-5">
       <div className="flex gap-4">
         {photo ? (
           <Img loading="lazy" decoding="async" src={photo.thumbUrl ?? photo.url} alt="" className="size-20 shrink-0 rounded-sm object-cover" />
@@ -111,7 +111,7 @@ function InquiryRow({
         </li>
       </ul>
 
-      <p className="mt-3 rounded-sm bg-lavender px-3.5 py-2.5 text-sm text-navy-900">{nextStep(inquiry, ownerFirstName)}</p>
+      <p className="mt-3 border-l-2 border-charcoal/25 pl-3 text-[0.9375rem] text-ink-soft">{nextStep(inquiry, ownerFirstName)}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {inquiry.conversationId && (

@@ -42,24 +42,24 @@ export function ConversationList({
       <div className="border-b border-line px-4 pt-3">
         <Link
           to={WORKSPACE_HOME[workspace]}
-          className="-ml-1.5 mb-1.5 inline-flex h-8 items-center gap-1.5 rounded-xs px-1.5 text-sm text-muted transition-colors hover:bg-page hover:text-ink focus-visible:outline-2 focus-visible:outline-navy-700"
+          className="-ml-1.5 mb-1.5 inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm text-muted transition-colors hover:bg-page hover:text-ink focus-visible:outline-2 focus-visible:outline-charcoal-soft"
         >
           <ArrowLeft className="size-4" aria-hidden />
           Back to dashboard
         </Link>
-        <h1 className="text-xl font-semibold tracking-tight">Messages</h1>
+        <h1 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]">Messages</h1>
         <label htmlFor={`${id}-search`} className="sr-only">
           Search conversations
         </label>
         <div className="relative mt-3">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden />
           <input
             id={`${id}-search`}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name or place"
-            className="h-10 w-full rounded-sm border border-line-strong bg-surface pr-3 pl-9 text-sm placeholder:text-muted focus:border-navy-700 focus:outline-none"
+            className="h-11 w-full rounded-full border border-line-strong bg-surface pr-4 pl-10 text-[0.9375rem] placeholder:text-muted focus:border-charcoal focus:ring-3 focus:ring-charcoal/15 focus:outline-none"
           />
         </div>
         <div className="mt-3">
@@ -90,7 +90,7 @@ export function ConversationList({
           </ul>
         ) : shown.length === 0 ? (
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <span className="mb-3 grid size-12 place-items-center rounded-full bg-lavender text-navy-800">
+            <span className="mb-3 grid size-12 place-items-center rounded-full bg-stone text-charcoal">
               <MessageSquare className="size-5" aria-hidden />
             </span>
             <p className="font-medium">{q || filter === 'unread' ? 'No conversations match' : 'No messages yet'}</p>
@@ -100,7 +100,7 @@ export function ConversationList({
                 : 'Message an owner from any listing, or send an inquiry. Your chats appear here.'}
             </p>
             {!q && filter === 'all' && (
-              <Link to={ROUTES.explore} className="mt-4 text-sm font-medium text-coral-700 hover:underline">
+              <Link to={ROUTES.explore} className="mt-4 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                 Find a place
               </Link>
             )}
@@ -117,7 +117,7 @@ export function ConversationList({
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'flex gap-3 px-4 py-3.5 transition-colors hover:bg-page',
-                      active && 'bg-lavender/60 hover:bg-lavender/60',
+                      active && 'bg-stone/60 hover:bg-stone/60',
                     )}
                   >
                     <Avatar name={row.otherName} size={44} />
@@ -125,13 +125,13 @@ export function ConversationList({
                       <span className="flex items-baseline justify-between gap-2">
                         <span className={cn('truncate text-sm', unread ? 'font-semibold' : 'font-medium')}>{row.otherName}</span>
                         {row.conversation.lastMessage && (
-                          <span className={cn('shrink-0 text-xs', unread ? 'font-medium text-coral-700' : 'text-muted')}>
+                          <span className={cn('shrink-0 text-xs', unread ? 'font-medium text-charcoal' : 'text-muted')}>
                             {formatRelative(row.conversation.lastMessageAt)}
                           </span>
                         )}
                       </span>
-                      <span className="block truncate text-[0.6875rem] font-medium tracking-wide text-navy-800 uppercase">
-                        {row.otherRole} · {row.property?.name ?? 'Listing'}
+                      <span className="block truncate text-[0.8125rem] font-medium text-ink-soft">
+                        <span className="capitalize">{row.otherRole}</span> · {row.property?.name ?? 'Listing'}
                       </span>
                       <span className="mt-0.5 flex items-center gap-2">
                         <span className={cn('min-w-0 flex-1 truncate text-[0.8125rem]', unread ? 'text-ink' : 'text-muted', row.conversation.lastMessage?.type === 'system' && 'italic')}>

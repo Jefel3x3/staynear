@@ -66,7 +66,7 @@ function PropertyRow({ property, onDelete }: { property: Property; onDelete: (pr
   }
 
   return (
-    <li className="flex flex-col gap-4 rounded-md border border-line bg-surface p-3 sm:flex-row sm:items-center sm:p-4">
+    <li className="flex flex-col gap-4 frost rounded-[24px] p-3 sm:flex-row sm:items-center sm:p-4">
       <div className="flex min-w-0 flex-1 gap-4">
         {cover ? (
           <Img loading="lazy" decoding="async" src={cover.thumbUrl ?? cover.url} alt="" className="size-20 shrink-0 rounded-sm object-cover sm:size-24" />

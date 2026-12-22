@@ -39,7 +39,7 @@ export function PasswordForm() {
         label="Current password"
         error={errors.currentPassword?.message}
         aside={
-          <Link to={ROUTES.forgotPassword} className="text-xs font-medium text-coral-700 hover:underline">
+          <Link to={ROUTES.forgotPassword} className="-my-2 py-2 text-[0.8125rem] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             Forgot it?
           </Link>
         }
@@ -70,7 +70,7 @@ export function PasswordForm() {
         />
       </FormField>
       {submitError && <FormAlert>{submitError}</FormAlert>}
-      <Button type="submit" variant="navy" loading={isSubmitting} className="self-start">
+      <Button type="submit" variant="primary" loading={isSubmitting} className="self-start">
         Change password
       </Button>
     </form>

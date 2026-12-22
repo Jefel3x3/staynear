@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T06:43:45+00:00",
+  "generatedAt": "2026-12-22T07:17:37+00:00",
   "title": "Design System: StayNear",
   "extensions": {
     "colorMeta": {
@@ -128,6 +128,11 @@
         "role": "status",
         "displayName": "Warning",
         "purpose": "Warnings"
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "purpose": "Quiet fills: avatars, notes, tonal buttons"
       }
     },
     "typographyMeta": {
@@ -158,6 +163,30 @@
       "meta": {
         "displayName": "Meta",
         "purpose": "Facts line under a title; smallest informational text."
+      },
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "The one big promise on home and About (40px phones to 64px wide)."
+      },
+      "item-title": {
+        "displayName": "Item Title",
+        "purpose": "Names of steps, points and rows in lists."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Supporting copy, chat bubbles, menu rows, large button text."
+      },
+      "hero-md": {
+        "displayName": "Hero Md",
+        "purpose": "Hero on tablets and the About page heading on wide screens."
+      },
+      "hero-sm": {
+        "displayName": "Hero Sm",
+        "purpose": "Hero on phones."
+      },
+      "display-sm": {
+        "displayName": "Display Sm",
+        "purpose": "Listing names, page titles and sign-in titles on phones; statistic figures."
       }
     },
     "shadows": [
@@ -311,6 +340,14 @@
       "description": "Floating charcoal capsule; active tab in a white circle; red unread dot.",
       "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></a><a class=\"ds-tab\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg></a><a class=\"ds-tab ds-unread\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg></a></nav>",
       "css": ".ds-tabs { display: flex; justify-content: space-around; align-items: center; width: 340px; height: 64px; border-radius: 9999px; background: #2F3333; box-shadow: 0 4px 12px rgb(40 36 30 / 0.08), 0 18px 40px rgb(40 36 30 / 0.12); } .ds-tab { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 9999px; color: #fff; } .ds-tab:hover { background: rgb(255 255 255 / 0.08); } .ds-tab[aria-current='page'] { background: #fff; color: #2F3333; } .ds-unread::after { content: ''; position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 9999px; background: #EF5350; } .ds-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-thumb",
+      "description": "Frosted pill track; the selected option is a white thumb.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button class=\"ds-seg-opt\" role=\"tab\" aria-selected=\"true\">Property info</button><button class=\"ds-seg-opt\" role=\"tab\" aria-selected=\"false\">Description</button></div>",
+      "css": ".ds-seg { display: inline-flex; width: 320px; padding: 4px; border-radius: 9999px; background: rgb(255 255 255 / 0.72); border: 1px solid rgb(255 255 255 / 0.85); } .ds-seg-opt { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; flex: 1; min-height: 40px; border: none; border-radius: 9999px; background: transparent; color: #5F5B56; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 200ms, background-color 200ms; } .ds-seg-opt:hover { color: #1F2222; } .ds-seg-opt[aria-selected='true'] { background: #fff; color: #1F2222; box-shadow: 0 1px 2px rgb(40 36 30 / 0.05), 0 8px 24px rgb(40 36 30 / 0.07); } .ds-seg-opt:focus-visible { outline: 2px solid #2F3333; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -366,6 +403,7 @@
       "Don't add backdrop blur to panels, cards or long lists; use the translucent fill.",
       "Don't put a panel inside a panel; use dividers.",
       "Don't use text smaller than 12px, or grey lighter than Muted for text.",
+      "Don't use uppercase, letter-spaced labels above titles; say the context in a sentence-case line instead.",
       "Don't add sideways card carousels to the results; sideways swipes already mean inquire and save.",
       "Don't suggest that payments go through StayNear; costs are always shown as paid to the owner."
     ]

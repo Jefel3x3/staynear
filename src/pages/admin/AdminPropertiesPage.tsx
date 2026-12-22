@@ -53,7 +53,7 @@ function Row({
 }) {
   const cover = property.photos[0]
   return (
-    <li className="flex flex-col gap-3 rounded-md border border-line bg-surface p-3 sm:flex-row sm:items-center sm:p-4">
+    <li className="flex flex-col gap-3 frost rounded-[24px] p-3 sm:flex-row sm:items-center sm:p-4">
       <div className="flex min-w-0 flex-1 gap-3">
         {cover ? (
           <Img loading="lazy" decoding="async" src={cover.thumbUrl ?? cover.url} alt="" className="size-16 shrink-0 rounded-xs object-cover sm:size-20" />

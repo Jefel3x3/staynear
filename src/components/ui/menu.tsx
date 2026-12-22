@@ -16,7 +16,7 @@ export function DropdownMenuContent({ className, sideOffset = 6, align = 'end', 
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          'z-50 min-w-44 overflow-hidden rounded-sm border border-line bg-surface p-1 shadow-raised duration-150 ease-smooth data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1',
+          'z-50 min-w-44 overflow-hidden rounded-[18px] border border-line bg-panel-solid p-1.5 shadow-raised duration-150 ease-smooth data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1',
           className,
         )}
         {...props}
@@ -37,7 +37,7 @@ export function DropdownMenuRadioItem({ className, children, ...props }: Compone
     <Menu.RadioItem className={cn(itemClass, 'pr-8', className)} {...props}>
       {children}
       <Menu.ItemIndicator className="absolute right-2">
-        <Check className="text-navy-800!" />
+        <Check className="text-charcoal!" />
       </Menu.ItemIndicator>
     </Menu.RadioItem>
   )
@@ -64,7 +64,7 @@ export function PopoverContent({ className, sideOffset = 6, align = 'start', ...
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          'z-50 rounded-sm border border-line bg-surface shadow-raised outline-none duration-150 ease-smooth data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1',
+          'z-50 rounded-[18px] border border-line bg-panel-solid shadow-raised outline-none duration-150 ease-smooth data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1',
           className,
         )}
         {...props}
@@ -73,7 +73,7 @@ export function PopoverContent({ className, sideOffset = 6, align = 'start', ...
   )
 }
 
-/* ---------- Tabs (segmented, like "Property Info | Description") ---------- */
+/* ---------- Tabs: a segmented control, frosted track with a white thumb ---------- */
 
 export const Tabs = TabsPrimitive.Root
 export const TabsContent = TabsPrimitive.Content
@@ -81,7 +81,7 @@ export const TabsContent = TabsPrimitive.Content
 export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
   return (
     <TabsPrimitive.List
-      className={cn('inline-flex w-full rounded-sm border border-line bg-surface p-0.5 shadow-card', className)}
+      className={cn('frost inline-flex w-full rounded-full p-1', className)}
       {...props}
     />
   )
@@ -91,7 +91,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        'flex-1 rounded-xs px-3 py-2 text-sm font-medium text-ink transition-colors duration-200 ease-smooth hover:bg-page data-[state=active]:bg-navy-800 data-[state=active]:text-white',
+        'min-h-10 flex-1 rounded-full px-3 py-2 text-sm font-semibold text-muted transition-[color,background-color,box-shadow] duration-200 ease-smooth hover:text-ink data-[state=active]:bg-white data-[state=active]:text-ink data-[state=active]:shadow-card',
         className,
       )}
       {...props}

@@ -38,7 +38,7 @@ export default function ForgotPasswordPage() {
   }
 
   const backToSignIn = (
-    <Link to={ROUTES.login} className="font-medium text-coral-700 hover:underline">
+    <Link to={ROUTES.login} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
       Back to sign in
     </Link>
   )
@@ -47,7 +47,7 @@ export default function ForgotPasswordPage() {
     return (
       <AuthShell title="Check your email" footer={backToSignIn}>
         <div role="status" className="flex flex-col gap-4">
-          <MailCheck className="size-10 text-navy-700" strokeWidth={1.5} aria-hidden />
+          <MailCheck className="size-10 text-charcoal-soft" strokeWidth={1.5} aria-hidden />
           <p className="text-sm text-ink-soft">
             If an account uses <strong className="font-medium text-ink">{sentTo}</strong>, we sent it a link to choose a
             new password. The link works for 30 minutes.

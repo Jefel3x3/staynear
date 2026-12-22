@@ -72,7 +72,7 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
   const drag = useRef<{ x: number; y: number; center: GeoPoint; moved: boolean } | null>(null)
 
   if (!view || width === 0) {
-    return <div ref={containerRef} className={cn('relative bg-[#eef0ea]', className)}>{children}</div>
+    return <div ref={containerRef} className={cn('relative bg-[#e6e3dc]', className)}>{children}</div>
   }
 
   const spanLat = view.spanLng * (height / width) * cosLat(view.center.lat)
@@ -170,7 +170,7 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
   return (
     <div
       ref={containerRef}
-      className={cn('relative touch-none overflow-hidden bg-[#eef0ea] select-none', onPick ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing', className)}
+      className={cn('relative touch-none overflow-hidden bg-[#e6e3dc] select-none', onPick ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing', className)}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -180,11 +180,11 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
     >
       <svg width={width} height={height} className="absolute inset-0" aria-hidden>
         {parks.map((p, i) => (
-          <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={6} fill="#d6e8cf" />
+          <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={6} fill="#d3dccb" />
         ))}
         <path
           d={`M-20 ${riverY} C ${width * 0.3} ${riverY - 40}, ${width * 0.6} ${riverY + 50}, ${width + 20} ${riverY + 10}`}
-          stroke="#c7dcef"
+          stroke="#c9d6de"
           strokeWidth={Math.max(10, Math.min(28, pxPerDegLng * 0.004))}
           fill="none"
         />
@@ -192,7 +192,7 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
           <path
             key={i}
             d={line.d}
-            stroke={line.kind === 'major' ? '#ffe9a8' : '#ffffff'}
+            stroke={line.kind === 'major' ? '#fbf8f2' : '#f4f1eb'}
             strokeWidth={line.kind === 'major' ? 5 : 2.5}
             fill="none"
           />
@@ -202,8 +202,8 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
             cx={toX(focus.position.lng)}
             cy={toY(focus.position.lat)}
             r={(focus.radiusKm / (111.32 * cosLat(focus.position.lat))) * pxPerDegLng}
-            fill="rgb(27 26 117 / 0.07)"
-            stroke="rgb(27 26 117 / 0.45)"
+            fill="rgb(47 51 51 / 0.06)"
+            stroke="rgb(47 51 51 / 0.45)"
             strokeDasharray="6 5"
             strokeWidth={1.5}
           />
@@ -215,8 +215,8 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
           className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
           style={{ left: toX(focus.position.lng), top: toY(focus.position.lat) }}
         >
-          <span className="block size-4 rounded-full border-[3px] border-white bg-navy-700 shadow-raised" />
-          <span className="absolute top-5 left-1/2 -translate-x-1/2 rounded-xs bg-white/95 px-1.5 py-0.5 text-[0.6875rem] font-medium whitespace-nowrap text-navy-800 shadow-card">
+          <span className="block size-4 rounded-full border-[3px] border-white bg-charcoal-soft shadow-raised" />
+          <span className="absolute top-5 left-1/2 -translate-x-1/2 rounded-full bg-white/95 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-charcoal shadow-card">
             {focus.label}
           </span>
         </div>
@@ -233,11 +233,11 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
             aria-label={marker.ariaLabel}
             aria-pressed={selected}
             className={cn(
-              'absolute z-20 -translate-x-1/2 -translate-y-full rounded-xs px-2 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-card transition-transform',
+              'absolute z-20 -translate-x-1/2 -translate-y-full rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap shadow-card transition-[scale,background-color] duration-150 ease-smooth',
               'after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-x-[5px] after:border-t-[6px] after:border-x-transparent after:content-[""]',
               selected || highlighted
-                ? 'z-30 scale-110 bg-coral-600 after:border-t-coral-600'
-                : 'bg-navy-800 after:border-t-navy-800 hover:bg-navy-700',
+                ? 'z-30 scale-110 bg-charcoal text-white after:border-t-charcoal'
+                : 'bg-white text-ink after:border-t-white hover:bg-stone hover:after:border-t-stone',
             )}
             style={{ left: toX(marker.position.lng), top: toY(marker.position.lat) - 6 }}
           >
@@ -252,24 +252,24 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
           type="button"
           onClick={() => setView(fitView(group.members.map((m) => m.position), width, height))}
           aria-label={`${group.members.length} places here. Zoom in to see them.`}
-          className="absolute z-20 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white bg-navy-800 text-sm font-semibold text-white shadow-card hover:bg-navy-700"
+          className="absolute z-20 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white bg-charcoal text-sm font-semibold text-white shadow-card hover:bg-charcoal-soft"
           style={{ left: group.x, top: group.y }}
         >
           {group.members.length}
         </button>
       ))}
 
-      <div className="absolute right-3 bottom-3 z-30 flex flex-col overflow-hidden rounded-sm border border-line bg-surface shadow-card">
-        <button type="button" onClick={() => zoom(0.6)} className="grid size-9 place-items-center hover:bg-page" aria-label="Zoom in">
+      <div className="frost-blur absolute right-3 bottom-3 z-30 flex flex-col overflow-hidden rounded-full shadow-card">
+        <button type="button" onClick={() => zoom(0.6)} className="grid size-11 place-items-center hover:bg-white/70" aria-label="Zoom in">
           <Plus className="size-4" />
         </button>
-        <button type="button" onClick={() => zoom(1 / 0.6)} className="grid size-9 place-items-center border-t border-line hover:bg-page" aria-label="Zoom out">
+        <button type="button" onClick={() => zoom(1 / 0.6)} className="grid size-11 place-items-center border-t border-white/70 hover:bg-white/70" aria-label="Zoom out">
           <Minus className="size-4" />
         </button>
         <button
           type="button"
           onClick={() => setView(fitView(fitPoints, width, height))}
-          className="grid size-9 place-items-center border-t border-line hover:bg-page"
+          className="grid size-11 place-items-center border-t border-white/70 hover:bg-white/70"
           aria-label="Show all results"
         >
           <Expand className="size-4" />

@@ -53,7 +53,7 @@ export function DemoBanner() {
   const current = VIEW_AS.some((o) => o.value === userId) ? userId : 'other'
 
   return (
-    <div className="border-b border-lavender-strong bg-lavender text-navy-800">
+    <div className="border-b border-fog-deep bg-stone text-charcoal">
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-1.5 text-xs md:px-6">
         <FlaskConical className="size-3.5 shrink-0" aria-hidden />
         <p className="min-w-0 flex-1">
@@ -67,7 +67,7 @@ export function DemoBanner() {
             <button
               type="button"
               aria-label={`View the demo as: ${VIEW_AS.find((o) => o.value === current)?.label ?? 'your test account'}`}
-              className="inline-flex h-7 items-center gap-1 rounded-xs border border-lavender-strong bg-surface px-2 text-xs font-medium text-navy-800 disabled:opacity-60"
+              className="inline-flex h-7 items-center gap-1 rounded-xs border border-fog-deep bg-surface px-2 text-xs font-medium text-charcoal disabled:opacity-60"
             >
               <span className="hidden sm:inline">View as:</span>
               {VIEW_AS.find((o) => o.value === current)?.label ?? 'Your test account'}

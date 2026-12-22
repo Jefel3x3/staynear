@@ -71,7 +71,7 @@ export function RenterProfileForm({ user }: { user: User }) {
     <form onSubmit={handleSubmit(submit)} noValidate className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {user.renterProfile?.certified ? (
-          <Badge tone="navy">
+          <Badge tone="ink">
             <BadgeCheck aria-hidden />
             ID checked by StayNear
           </Badge>
@@ -81,7 +81,7 @@ export function RenterProfileForm({ user }: { user: User }) {
         {hasProfile && (
           <Link
             to={ROUTES.renterProfile(user.id)}
-            className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-coral-700 hover:underline"
+            className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             See it as an owner would
             <ExternalLink className="size-3.5" aria-hidden />

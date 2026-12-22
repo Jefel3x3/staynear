@@ -71,7 +71,7 @@ export default function AdminOverviewPage() {
             Waiting for you
           </h2>
           {waiting.length ? (
-            <ul className="divide-y divide-line rounded-md border border-line bg-surface">
+            <ul className="divide-y divide-line frost rounded-[24px]">
               {waiting.map((q) => {
                 const Icon = q.icon
                 return (
@@ -81,7 +81,7 @@ export default function AdminOverviewPage() {
                         <Icon className="size-4" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1 text-sm">{q.label}</span>
-                      <span className="flex shrink-0 items-center text-sm font-medium text-coral-700">
+                      <span className="flex shrink-0 items-center text-sm font-medium text-charcoal">
                         Open
                         <ChevronRight className="size-4" aria-hidden />
                       </span>
@@ -91,7 +91,7 @@ export default function AdminOverviewPage() {
               })}
             </ul>
           ) : (
-            <div className="flex items-center gap-3 rounded-md border border-line bg-surface px-4 py-5 text-sm">
+            <div className="flex items-center gap-3 frost rounded-[24px] px-4 py-5 text-sm">
               <CircleCheck className="size-5 text-success" aria-hidden />
               Every queue is clear.
             </div>
@@ -103,11 +103,11 @@ export default function AdminOverviewPage() {
             <h2 id="platform" className="text-lg font-semibold">
               On the platform
             </h2>
-            <Link to={ROUTES.admin.analytics} className="text-sm font-medium text-coral-700 hover:underline">
+            <Link to={ROUTES.admin.analytics} className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               See analytics
             </Link>
           </div>
-          <ul className="divide-y divide-line rounded-md border border-line bg-surface text-sm">
+          <ul className="divide-y divide-line frost rounded-[24px] text-sm">
             {[
               { icon: Building, label: 'Live listings', value: `${live} of ${properties.filter((p) => p.status !== 'draft').length}`, to: ROUTES.admin.properties },
               { icon: Users, label: 'People with an account', value: users.length, to: ROUTES.admin.users },

@@ -39,7 +39,7 @@ function QueueItem({ property, owner, actions }: { property: Property; owner: Us
   const photos = property.photos.slice(0, 3)
   const complete = isReadyToSubmit(property)
   return (
-    <li className="rounded-md border border-line bg-surface p-4 md:p-5">
+    <li className="frost rounded-[24px] p-4 md:p-5">
       <div className="flex flex-col gap-4 md:flex-row">
         <div className="grid shrink-0 grid-cols-3 gap-1.5 md:w-64">
           {photos.map((photo, i) => (

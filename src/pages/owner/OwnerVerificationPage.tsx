@@ -99,9 +99,9 @@ export default function OwnerVerificationPage() {
           const ownerRequest = latestFor(user.id)
           return (
             <div className="flex flex-col gap-6">
-              <section aria-labelledby="owner-check" className="rounded-md border border-line bg-surface p-5 md:p-6">
+              <section aria-labelledby="owner-check" className="frost rounded-[24px] p-5 md:p-6">
                 <div className="flex flex-wrap items-start gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-lavender text-navy-800">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-stone text-charcoal">
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0 flex-1 basis-60">
@@ -128,7 +128,7 @@ export default function OwnerVerificationPage() {
                 {properties.length === 0 ? (
                   <div className="rounded-md border border-dashed border-line bg-page px-6 py-8 text-center text-sm text-muted">
                     Add a property first.{' '}
-                    <Link to={ROUTES.owner.newProperty} className="font-medium text-coral-700 hover:underline">
+                    <Link to={ROUTES.owner.newProperty} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                       Add a property
                     </Link>
                   </div>
@@ -137,7 +137,7 @@ export default function OwnerVerificationPage() {
                     {properties.map((property) => {
                       const request = latestFor(property.id)
                       return (
-                        <li key={property.id} className="rounded-md border border-line bg-surface p-4">
+                        <li key={property.id} className="frost rounded-[24px] p-4">
                           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                             <Building className="size-4 shrink-0 text-muted" aria-hidden />
                             <h3 className="min-w-0 flex-1 basis-40 truncate font-medium">{property.name}</h3>

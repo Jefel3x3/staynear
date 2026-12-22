@@ -92,7 +92,7 @@ export function NearbyPicker({ value, onChange }: NearbyPickerProps) {
                 onClick={() => onChange({ ...value, radiusKm: km })}
                 className={cn(
                   'flex-1 rounded-xs py-1.5 text-sm transition-colors',
-                  radiusKm === km ? 'bg-navy-800 font-medium text-white' : 'hover:bg-page',
+                  radiusKm === km ? 'bg-charcoal font-medium text-white' : 'hover:bg-page',
                 )}
               >
                 {km} km

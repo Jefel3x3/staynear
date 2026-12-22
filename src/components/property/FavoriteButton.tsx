@@ -38,7 +38,7 @@ export function FavoriteButton({ propertyId, propertyName, variant = 'heart', cl
         onClick={handleClick}
         aria-pressed={saved}
         disabled={pending}
-        className={cn('inline-flex items-center gap-1.5 text-sm text-ink hover:text-coral-700', className)}
+        className={cn('inline-flex items-center gap-1.5 text-sm text-ink hover:text-charcoal', className)}
       >
         <Star key={String(saved)} className={cn('size-4', saved && 'fill-current', pop)} aria-hidden />
         {saved ? 'Saved' : 'Add to favorites'}

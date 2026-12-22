@@ -315,7 +315,7 @@ function PhoneResults({ search, results, filterCount, onOpenFilters }: ResultsPr
           }
         />
         <div className="mt-6 flex items-center justify-between gap-3">
-          <h2 className="text-[1.375rem] leading-tight font-semibold tracking-[-0.01em] text-ink">Places for rent</h2>
+          <h2 className="text-[1.625rem] leading-tight font-semibold tracking-[-0.02em] text-ink">Places for rent</h2>
           <button
             type="button"
             onClick={() => search.setView('map')}
@@ -370,13 +370,11 @@ function PhoneMap({ search, results, filterCount, onOpenFilters }: ResultsProps)
   function selectFromMap(id: string | null) {
     setSelectedId(id)
     if (!id) return
-    stripRef.current
-      ?.querySelector(`[data-id="${id}"]`)
-      ?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    stripRef.current?.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#eef0ea]" role="dialog" aria-modal="true" aria-label="Map of places">
+    <div className="fixed inset-0 z-50 bg-[#e6e3dc]" role="dialog" aria-modal="true" aria-label="Map of places">
       <MapView
         markers={markers}
         selectedId={selectedId}
@@ -421,21 +419,25 @@ function PhoneMap({ search, results, filterCount, onOpenFilters }: ResultsProps)
             )}
           </div>
         ) : (
-          <ul
-            ref={stripRef}
-            className="scrollbar-none flex h-full snap-x snap-mandatory gap-3 overflow-x-auto px-4 py-3"
-            aria-label={resultsLabel(state.data?.total)}
-          >
-            {(items ?? []).map((property) => (
-              <li key={property.id} data-id={property.id} className="w-[85%] max-w-sm shrink-0 snap-center">
-                <PropertyMiniCard
-                  property={property}
-                  className={cn('h-full', property.id === selectedId && 'ring-2 ring-charcoal')}
-                />
-              </li>
-            ))}
-            {!items && <li className="w-[85%] shrink-0"><PropertyCardSkeleton variant="list" /></li>}
-          </ul>
+          <>
+            <h2 className="sr-only">Places on the map</h2>
+            <ul
+              ref={stripRef}
+              className="scrollbar-none flex h-full snap-x snap-mandatory gap-3 overflow-x-auto px-4 py-3"
+              aria-label={resultsLabel(state.data?.total)}
+            >
+              {(items ?? []).map((property) => (
+                <li key={property.id} data-id={property.id} className="w-[85%] max-w-sm shrink-0 snap-center">
+                  <PropertyMiniCard property={property} className={cn('h-full', property.id === selectedId && 'ring-2 ring-charcoal')} />
+                </li>
+              ))}
+              {!items && (
+                <li className="w-[85%] shrink-0">
+                  <PropertyCardSkeleton variant="list" />
+                </li>
+              )}
+            </ul>
+          </>
         )}
       </div>
     </div>

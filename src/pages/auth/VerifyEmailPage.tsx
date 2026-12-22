@@ -120,13 +120,13 @@ function CheckInbox({ next }: { next: string | null }) {
     <AuthShell
       title="Check your inbox"
       footer={
-        <Link to={continueTo} className="font-medium text-coral-700 hover:underline">
+        <Link to={continueTo} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           Skip for now
         </Link>
       }
     >
       <div className="flex flex-col gap-4">
-        <MailCheck className="size-10 text-navy-700" strokeWidth={1.5} aria-hidden />
+        <MailCheck className="size-10 text-charcoal-soft" strokeWidth={1.5} aria-hidden />
         <p className="text-sm text-ink-soft">
           We sent a link to <strong className="font-medium text-ink">{user.email}</strong>. Open it to confirm your email.
           Owners reply sooner to renters with a confirmed email.

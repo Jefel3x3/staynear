@@ -54,7 +54,7 @@ export function Stars({ rating, className }: { rating: number; className?: strin
   return (
     <span className={cn('inline-flex items-center gap-0.5', className)} role="img" aria-label={`${rating} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={cn('size-3.5', n <= rating ? 'fill-coral-600 text-coral-600' : 'text-line-strong')} aria-hidden />
+        <Star key={n} className={cn('size-3.5', n <= rating ? 'fill-charcoal text-charcoal' : 'text-line-strong')} aria-hidden />
       ))}
     </span>
   )

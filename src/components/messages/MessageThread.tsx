@@ -53,7 +53,7 @@ function Bubble({ message, mine, onOpenPhoto }: { message: Message; mine: boolea
       <div
         className={cn(
           'max-w-[82%] rounded-md px-3.5 py-2 text-[0.9375rem] leading-snug md:max-w-[70%]',
-          mine ? 'rounded-br-xs bg-navy-800 text-white' : 'rounded-bl-xs bg-[#ececf0] text-ink',
+          mine ? 'rounded-br-xs bg-charcoal text-white' : 'rounded-bl-xs bg-white text-ink',
         )}
       >
         <span className="sr-only">{mine ? 'You' : 'They'} said: </span>
@@ -63,7 +63,7 @@ function Bubble({ message, mine, onOpenPhoto }: { message: Message; mine: boolea
           </button>
         )}
         {message.text && <p className="break-words whitespace-pre-line">{message.text}</p>}
-        <p className={cn('mt-0.5 text-right text-[0.6875rem]', mine ? 'text-white/70' : 'text-muted')}>
+        <p className={cn('mt-0.5 text-right text-xs', mine ? 'text-white/75' : 'text-muted')}>
           <time dateTime={message.createdAt}>{formatTime(message.createdAt)}</time>
         </p>
       </div>
@@ -74,9 +74,9 @@ function Bubble({ message, mine, onOpenPhoto }: { message: Message; mine: boolea
 function TypingDots({ name }: { name: string }) {
   return (
     <div className="flex items-center gap-2 py-1 text-xs text-muted" role="status">
-      <span className="flex gap-1 rounded-md rounded-bl-xs bg-[#ececf0] px-3 py-2.5" aria-hidden>
+      <span className="flex gap-1 rounded-md rounded-bl-xs bg-white px-3 py-2.5" aria-hidden>
         {[0, 1, 2].map((i) => (
-          <span key={i} className="size-1.5 animate-bounce rounded-full bg-navy-700/60 motion-reduce:animate-none" style={{ animationDelay: `${i * 150}ms` }} />
+          <span key={i} className="size-1.5 animate-pulse rounded-full bg-charcoal-soft motion-reduce:animate-none" style={{ animationDelay: `${i * 200}ms` }} />
         ))}
       </span>
       {name} is typing…
@@ -138,8 +138,8 @@ export function MessageThread(props: MessageThreadProps) {
         <Avatar name={otherName} size={40} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate font-semibold">{otherName}</h2>
-          <p className="truncate text-[0.6875rem] font-medium tracking-wide text-navy-800 uppercase">
-            {otherRole} · {propertyName}
+          <p className="truncate text-[0.8125rem] font-medium text-muted">
+            <span className="capitalize">{otherRole}</span> · {propertyName}
           </p>
         </div>
         <DropdownMenu>
@@ -175,7 +175,7 @@ export function MessageThread(props: MessageThreadProps) {
       <div className="relative min-h-0 flex-1">
         <div ref={scrollRef} onScroll={onScroll} className="absolute inset-0 overflow-y-auto px-3 py-4 md:px-6">
           {!isOwner && (
-            <p className="mx-auto mb-4 flex max-w-md items-start gap-2 rounded-sm bg-lavender px-3 py-2 text-xs text-navy-900">
+            <p className="mx-auto mb-4 flex max-w-md items-start gap-2 rounded-[18px] bg-stone px-3.5 py-2.5 text-[0.8125rem] text-ink-soft">
               <ShieldAlert className="mt-px size-4 shrink-0" aria-hidden />
               Don’t send a deposit or any payment before you’ve visited the place and met the owner.
             </p>
@@ -209,10 +209,10 @@ export function MessageThread(props: MessageThreadProps) {
                   return (
                     <Fragment key={message.id}>
                       {newDay && (
-                        <p className="my-3 text-center text-[0.6875rem] font-medium tracking-wide text-muted uppercase">{day}</p>
+                        <p className="my-3 text-center text-xs font-semibold text-muted">{day}</p>
                       )}
                       <Bubble message={message} mine={message.senderId === userId} onOpenPhoto={setPhoto} />
-                      {message.id === lastMineSeen?.id && message.readAt && <p className="text-right text-[0.6875rem] text-muted">Seen</p>}
+                      {message.id === lastMineSeen?.id && message.readAt && <p className="text-right text-xs text-muted">Seen</p>}
                     </Fragment>
                   )
                 })}
@@ -223,7 +223,7 @@ export function MessageThread(props: MessageThreadProps) {
         </div>
         {showJump && (
           <Button
-            variant="navy"
+            variant="primary"
             size="sm"
             className="absolute bottom-3 left-1/2 -translate-x-1/2 shadow-raised"
             onClick={() => {

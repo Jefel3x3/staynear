@@ -36,7 +36,7 @@ export default function ResetPasswordPage() {
   const password = useWatch({ control, name: 'password' })
 
   const requestNew = (
-    <Link to={ROUTES.forgotPassword} className="font-medium text-coral-700 hover:underline">
+    <Link to={ROUTES.forgotPassword} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
       Ask for a new link
     </Link>
   )

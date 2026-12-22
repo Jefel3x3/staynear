@@ -12,31 +12,13 @@
   /* The world */
   --color-fog: #eceae6; /* page ground */
   --color-fog-deep: #d9d5ce; /* deeper ground behind photos and the hero */
+  --color-stone: #e4e1db; /* quiet fills: selected rows, avatars, tonal buttons */
   --color-panel-solid: #f7f6f3; /* frosted panel without transparency */
   --color-charcoal: #2f3333; /* ink, primary actions, selected chips, the tab bar */
   --color-charcoal-strong: #1f2222;
   --color-charcoal-soft: #474c4c;
   --color-available: #2f8f5b; /* availability dot */
   --color-alert: #ef5350; /* alert dot only */
-
-  /*
-    Legacy names from the previous navy-and-coral look, pointed at the new world so every
-    screen shares it. Step 3 of the redesign replaces them with the names above.
-  */
-  --color-navy-950: #151818;
-  --color-navy-900: #1f2222;
-  --color-navy-800: #2f3333;
-  --color-navy-700: #3d4242;
-  --color-navy-600: #555a5a;
-  --color-lavender: #e4e1db;
-  --color-lavender-strong: #d8d4cc;
-  --color-coral-400: #f37b78;
-  --color-coral-500: #ef5350; /* alert dots */
-  --color-coral-600: #2f3333; /* was the coral button fill */
-  --color-coral-700: #2f3333; /* was the coral link colour */
-  --color-coral-800: #1f2222;
-  --color-peach: #efebe5;
-  --color-peach-strong: #e4ded5;
 
   /* Neutrals */
   --color-ink: #1f2222;
@@ -56,8 +38,8 @@
   --color-warning-soft: #f6ead6;
 
   --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
+  --radius-sm: 14px; /* fields and small boxes */
+  --radius-md: 18px; /* tiles and boxed groups */
   --radius-lg: 20px;
   --radius-xl: 24px; /* panels and sheets */
   --radius-2xl: 28px; /* photo cards */

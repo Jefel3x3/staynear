@@ -70,7 +70,7 @@ export default function RegisterPage() {
       footer={
         <>
           Already have an account?{' '}
-          <Link to={withNext(ROUTES.login, next)} className="font-medium text-coral-700 hover:underline">
+          <Link to={withNext(ROUTES.login, next)} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             Sign in
           </Link>
         </>

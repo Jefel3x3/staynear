@@ -10,7 +10,7 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof Checkbox
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        'peer grid size-[18px] shrink-0 place-items-center rounded-xs border border-line-strong bg-surface transition-colors data-[state=checked]:border-navy-800 data-[state=checked]:bg-navy-800 data-[state=checked]:text-white',
+        'peer grid size-[18px] shrink-0 place-items-center rounded-xs border border-line-strong bg-surface transition-colors data-[state=checked]:border-charcoal data-[state=checked]:bg-charcoal data-[state=checked]:text-white',
         className,
       )}
       {...props}
@@ -28,7 +28,7 @@ export function Switch({ className, ...props }: ComponentProps<typeof SwitchPrim
   return (
     <SwitchPrimitive.Root
       className={cn(
-        'inline-flex h-6 w-10 shrink-0 items-center rounded-full bg-line-strong p-0.5 transition-colors data-[state=checked]:bg-navy-800',
+        'inline-flex h-6 w-10 shrink-0 items-center rounded-full bg-line-strong p-0.5 transition-colors data-[state=checked]:bg-charcoal',
         className,
       )}
       {...props}
@@ -43,8 +43,8 @@ export function Switch({ className, ...props }: ComponentProps<typeof SwitchPrim
 /** Each tone colours only the small dot, or the icon when the badge has one. */
 const badgeTones = {
   neutral: 'before:bg-muted/60',
-  navy: 'before:bg-navy-700 [&_svg]:text-navy-700',
-  coral: 'before:bg-coral-500 [&_svg]:text-coral-600',
+  ink: 'before:bg-charcoal-soft [&_svg]:text-charcoal-soft',
+  alert: 'before:bg-alert [&_svg]:text-alert',
   success: 'before:bg-success [&_svg]:text-success',
   warning: 'before:bg-warning [&_svg]:text-warning',
   danger: 'before:bg-danger [&_svg]:text-danger',
@@ -90,7 +90,7 @@ export function Avatar({
       ) : (
         <span
           aria-hidden
-          className="grid size-full place-items-center rounded-full bg-lavender font-semibold text-navy-800 ring-2 ring-white"
+          className="grid size-full place-items-center rounded-full bg-stone font-semibold text-charcoal ring-2 ring-white"
           style={{ fontSize: Math.max(11, size * 0.36) }}
         >
           {initials(name)}
@@ -114,7 +114,7 @@ export function CountBubble({ count, className }: { count: number; className?: s
   return (
     <span
       className={cn(
-        'inline-grid h-[18px] min-w-[18px] place-items-center rounded-full bg-coral-600 px-1 text-[0.6875rem] leading-none font-semibold text-white',
+        'inline-grid h-5 min-w-5 place-items-center rounded-full bg-charcoal px-1.5 text-xs leading-none font-semibold text-white tabular-nums',
         className,
       )}
     >

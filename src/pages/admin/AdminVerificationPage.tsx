@@ -113,7 +113,7 @@ export default function AdminVerificationPage({ kind }: { kind: VerificationKind
           ) : (
             <ul className="flex flex-col gap-3">
               {shown.map((request) => (
-                <li key={request.id} className="rounded-md border border-line bg-surface p-4">
+                <li key={request.id} className="frost rounded-[24px] p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="font-medium">{subjectName(request)}</p>

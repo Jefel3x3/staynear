@@ -92,14 +92,14 @@ export default function ContactPage() {
         </p>
         <ul className="mt-8 flex flex-col gap-4 text-sm">
           <li className="flex gap-3">
-            <Clock className="mt-0.5 size-4 shrink-0 text-navy-700" aria-hidden />
+            <Clock className="mt-0.5 size-4 shrink-0 text-charcoal-soft" aria-hidden />
             <span className="text-ink-soft">We reply within one working day.</span>
           </li>
           <li className="flex gap-3">
-            <CircleHelp className="mt-0.5 size-4 shrink-0 text-navy-700" aria-hidden />
+            <CircleHelp className="mt-0.5 size-4 shrink-0 text-charcoal-soft" aria-hidden />
             <span className="text-ink-soft">
               Many answers are already in{' '}
-              <Link to={ROUTES.faq} className="font-medium text-coral-700 hover:underline">
+              <Link to={ROUTES.faq} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                 Questions and answers
               </Link>
               .
@@ -108,7 +108,7 @@ export default function ContactPage() {
         </ul>
       </div>
 
-      <div className="rounded-md border border-line bg-surface p-5 shadow-card md:p-7">
+      <div className="frost rounded-[24px] p-5 shadow-card md:p-7">
         {sent ? (
           <div role="status" className="flex flex-col items-start gap-3 py-6">
             <CircleCheck className="size-10 text-success" aria-hidden />

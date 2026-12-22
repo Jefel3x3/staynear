@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { ErrorState, LoadingState } from '@/components/common/states'
 import { PageHeader } from '@/components/layout/DashboardLayout'
 import { InquiryStatusBadge, StatTile } from '@/components/owner/OwnerBits'
-import { PropertyGridCard } from '@/components/property/PropertyCards'
+import { PropertyPhotoCard } from '@/components/property/PropertyCards'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/constants/routes'
 import { useAsync } from '@/hooks/useAsync'
@@ -37,7 +37,7 @@ function SectionHead({ id, title, to, linkText }: { id: string; title: string; t
       <h2 id={id} className="text-lg font-semibold">
         {title}
       </h2>
-      <Link to={to} className="text-sm font-medium text-coral-700 hover:underline">
+      <Link to={to} className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
         {linkText}
       </Link>
     </div>
@@ -114,17 +114,17 @@ export default function RenterOverviewPage() {
             Next steps
           </h2>
           {steps.length ? (
-            <ul className="divide-y divide-line rounded-md border border-line bg-surface">
+            <ul className="divide-y divide-line frost rounded-[24px]">
               {steps.map((step) => {
                 const Icon = step.icon
                 return (
                   <li key={step.key}>
                     <Link to={step.to} className="flex items-center gap-3 px-4 py-3 hover:bg-page">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lavender text-navy-800">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-stone text-charcoal">
                         <Icon className="size-4" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1 text-sm">{step.text}</span>
-                      <span className="flex shrink-0 items-center text-sm font-medium text-coral-700">
+                      <span className="flex shrink-0 items-center text-sm font-medium text-charcoal">
                         {step.action}
                         <ChevronRight className="size-4" aria-hidden />
                       </span>
@@ -134,7 +134,7 @@ export default function RenterOverviewPage() {
               })}
             </ul>
           ) : (
-            <div className="flex items-center gap-3 rounded-md border border-line bg-surface px-4 py-5 text-sm">
+            <div className="flex items-center gap-3 frost rounded-[24px] px-4 py-5 text-sm">
               <CircleCheck className="size-5 shrink-0 text-success" aria-hidden />
               You’re ready. Your profile is complete and nothing is waiting on you.
             </div>
@@ -144,7 +144,7 @@ export default function RenterOverviewPage() {
         <section aria-labelledby="latest-inquiries">
           <SectionHead id="latest-inquiries" title="Latest inquiries" to={ROUTES.renter.inquiries} linkText="See all" />
           {inquiries.length ? (
-            <ul className="divide-y divide-line rounded-md border border-line bg-surface">
+            <ul className="divide-y divide-line frost rounded-[24px]">
               {inquiries.slice(0, 3).map((inquiry) => (
                 <li key={inquiry.id} className="flex items-center gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
@@ -171,7 +171,7 @@ export default function RenterOverviewPage() {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {savedWithRoom.map((property) => (
               <li key={property.id}>
-                <PropertyGridCard property={property} />
+                <PropertyPhotoCard property={property} />
               </li>
             ))}
           </ul>
@@ -184,7 +184,7 @@ export default function RenterOverviewPage() {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {recent.map((property) => (
               <li key={property.id}>
-                <PropertyGridCard property={property} />
+                <PropertyPhotoCard property={property} />
               </li>
             ))}
           </ul>

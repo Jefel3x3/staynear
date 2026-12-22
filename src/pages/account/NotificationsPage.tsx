@@ -79,7 +79,7 @@ export default function NotificationsPage() {
               {groups.map((group) => (
                 <section key={group.day} aria-label={group.day}>
                   <h2 className="field-label mb-2">{group.day}</h2>
-                  <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">
+                  <ul className="divide-y divide-line overflow-hidden frost rounded-[24px]">
                     {group.items.map((n) => (
                       <li key={n.id}>
                         <NotificationRow notification={n} onOpen={openNotification} />

@@ -43,7 +43,7 @@ export function RoomStatusBadge({ status, className }: { status: RoomStatus; cla
 const VERIFICATION: Record<VerificationStatus, { label: string; tone: BadgeTone }> = {
   unverified: { label: 'Not verified', tone: 'neutral' },
   pending: { label: 'Verification in review', tone: 'warning' },
-  verified: { label: 'Verified', tone: 'navy' },
+  verified: { label: 'Verified', tone: 'ink' },
   rejected: { label: 'Verification declined', tone: 'danger' },
 }
 
@@ -84,7 +84,7 @@ export function StatTile({
   className?: string
 }) {
   return (
-    <div className={cn('rounded-sm border border-line bg-surface p-4', className)}>
+    <div className={cn('frost rounded-[18px] p-4', className)}>
       <p className="flex items-center gap-1.5 text-sm text-muted">
         {Icon && <Icon className="size-4" aria-hidden />}
         {label}
@@ -95,7 +95,7 @@ export function StatTile({
   )
 }
 
-/** Share of a whole on a same-hue track (navy on lavender). */
+/** Share of a whole on a same-hue track (charcoal on stone). */
 export function Meter({ value, max, label, className }: { value: number; max: number; label: string; className?: string }) {
   const percent = max > 0 ? Math.round((value / max) * 100) : 0
   return (
@@ -107,9 +107,9 @@ export function Meter({ value, max, label, className }: { value: number; max: nu
         aria-valuemax={max}
         aria-valuenow={value}
         aria-valuetext={`${value} of ${max} (${percent}%)`}
-        className="h-2 overflow-hidden rounded-full bg-lavender-strong"
+        className="h-2 overflow-hidden rounded-full bg-fog-deep"
       >
-        <div className="h-full rounded-full bg-navy-700" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-charcoal-soft" style={{ width: `${percent}%` }} />
       </div>
     </div>
   )

@@ -4,6 +4,7 @@ description: A calm, photo-led rental marketplace for the Philippines, shared by
 colors:
   fog: "#ECEAE6"
   fog-deep: "#D9D5CE"
+  stone: "#E4E1DB"
   panel-solid: "#F7F6F3"
   surface: "#FFFFFF"
   charcoal: "#2F3333"
@@ -20,11 +21,35 @@ colors:
   danger: "#B3261E"
   warning: "#8F5400"
 typography:
+  hero:
+    fontFamily: "Urbanist, ui-sans-serif, sans-serif"
+    fontSize: "4rem"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  hero-md:
+    fontFamily: "Urbanist, ui-sans-serif, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
+  hero-sm:
+    fontFamily: "Urbanist, ui-sans-serif, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   display:
     fontFamily: "Urbanist, ui-sans-serif, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 700
     lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  display-sm:
+    fontFamily: "Urbanist, ui-sans-serif, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Urbanist, ui-sans-serif, sans-serif"
@@ -44,12 +69,22 @@ typography:
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.01em"
+  item-title:
+    fontFamily: "Urbanist, ui-sans-serif, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.35
   body:
     fontFamily: "Urbanist, ui-sans-serif, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "lnum"
+  body-small:
+    fontFamily: "Urbanist, ui-sans-serif, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "Urbanist, ui-sans-serif, sans-serif"
     fontSize: "0.875rem"
@@ -62,9 +97,9 @@ typography:
     lineHeight: 1.25
 rounded:
   xs: "8px"
-  sm: "12px"
+  sm: "14px"
   field: "14px"
-  md: "16px"
+  md: "18px"
   tile: "18px"
   lg: "20px"
   xl: "24px"
@@ -125,6 +160,24 @@ components:
     backgroundColor: "{colors.panel-solid}"
     textColor: "{colors.ink}"
     rounded: "{rounded.tile}"
+  nav-item-active:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.full}"
+    height: "44px"
+  segmented-thumb:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
+  menu:
+    backgroundColor: "{colors.panel-solid}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+  owner-banner:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.2xl}"
   tab-bar:
     backgroundColor: "{colors.charcoal}"
     textColor: "{colors.surface}"
@@ -162,6 +215,7 @@ A warm, almost colourless palette that lets listing photos supply the colour, wi
 ### Neutral
 - **Fog** (#ECEAE6): the page ground on every screen, web and app. On the web the top of the page deepens slightly toward #C9C4BC.
 - **Fog Deep** (#D9D5CE): behind photos while they load, and the swipe-to-save background.
+- **Stone** (#E4E1DB): quiet fills such as avatars, notes and tonal buttons, and the hover on menu rows.
 - **Panel Solid** (#F7F6F3): sheets, dialogs and the opaque fallback for frosted panels.
 - **Surface** (#FFFFFF): fields, unselected chips, the active tab circle and the arrow circle in the main button.
 - **Ink** (#1F2222) for text, **Ink Soft** (#3E4242) for supporting text on white, **Muted** (#5F5B56) for secondary text (5.5:1 on fog, 6.4:1 on white).
@@ -182,11 +236,14 @@ A warm, almost colourless palette that lets listing photos supply the colour, wi
 **Font:** Urbanist (variable on the web, Regular/Medium/SemiBold/Bold files in the app; OFL licence), falling back to the system sans. A geometric face with soft round shapes that match the pills and rounded cards. Lining figures are on everywhere so prices line up.
 
 ### Hierarchy
-- **Display** (700, 28px on phones and 36px on wide screens, line-height 1.1, -0.02em): the listing name at the top of the details page. Balanced across lines.
-- **Headline** (600, 32px web / 24px app, -0.02em): screen titles such as "Places for rent".
+- **Hero** (700, 40px on phones (Hero Sm), 56px (Hero Md) and 64px on wide screens, line-height 1.02, -0.03em): the one big promise on the home and About pages, in white over a photo or in ink on fog.
+- **Display** (28px on phones as Display Sm, 36px on wide screens, 700, line-height 1.1, -0.02em): the listing name at the top of the details page. Balanced across lines.
+- **Headline** (600, 28px on phones and 32px from md up on the web, 24px in the app, -0.02em): screen and dashboard page titles such as "Places for rent" and "Hi, Ramon". Home section headings use 26–32px.
 - **Card Title** (600, 26px, line-height 1.1): the listing name on a photo card, in white over the scrim.
 - **Title** (600, 20px, -0.01em): section headings inside panels ("About this place", "Rooms and prices") and dialog titles.
+- **Item Title** (600, 17px): names of steps, points and rows inside lists.
 - **Body** (400, 16px, line-height 1.5, measure up to 68ch): descriptions and form text. Long descriptions clamp to five lines with "Read more".
+- **Body Small** (400, 15px): supporting copy under headings, chat bubbles, menu rows and button text on large buttons.
 - **Label** (600, 14px): field labels, button text, fact names.
 - **Meta** (500, 13px, Muted): the short facts line under a title ("Boarding house · 3 rooms open · 24 m²"). This is the smallest text in the system; photo credits and map attribution are 12px.
 
@@ -220,8 +277,9 @@ Everything is soft. Corner radii grow with the size of the surface:
 - **Photo cards and sheets:** 28px.
 - **Panels and dialogs on desktop:** 24px.
 - **Fact tiles and embedded maps:** 18px.
-- **Fields:** 14px.
-- **Small badges and thumbnails:** 8–14px.
+- **Fields and small boxes (notes, thumbnails):** 14px.
+- **Menus, popovers and boxed groups:** 18px.
+- **Tiny badges:** 8px.
 - **Buttons, chips, pills, the search field and the tab bar:** fully rounded.
 - **Icon buttons:** circles (40–52px).
 
@@ -263,8 +321,26 @@ White fields with 14px corners, 44px tall, 14px side padding, 15px text. Focus t
 - **Icon buttons on photos:** frosted circles with blur (back, share, save).
 - **Header:** the logo (charcoal pin with a green dot), the bell with its alert dot, and sign-in or the account menu.
 
+### Links
+Ink text, SemiBold, with a 30% ink underline 4px below that darkens on hover. Links are underlined at rest, never coloured, so they read as links without a brand colour. Titles that open a record (a listing name in a table) may underline on hover only.
+
+### Segmented control
+A frosted pill track (white 72%) holding full-pill options at least 40px tall. The selected option is a white thumb with ink text and the card shadow; the others are Muted and turn Ink on hover.
+
+### Menus and popovers
+Panel Solid with a Line hairline, 18px corners and the raised shadow. Rows are 8px-rounded with a Stone hover. The main menu sheet uses 44px pill rows; the current page is charcoal with white text.
+
+### Dashboards
+A side menu of 44px pill rows on wide screens (current page charcoal, white text, count bubbles inverted to white). On phones and tablets the same sections become a scrolling row of white pills under the header, the current one charcoal. Page titles use the Headline style. Content sits in frosted panels; statistic cards are 24px frosted panels with a Muted label, a 28px figure and a short note.
+
 ### Sheets and dialogs
-Panel Solid background, 28px top corners on phones (all corners on desktop), a dark overlay at 50%, and a 44px round white close button. The footer holds the arrow button at full width.
+Panel Solid background, 28px top corners on phones (all corners on desktop), a dark overlay (Charcoal Strong at 50%), and a 44px round white close button. The footer holds the arrow button at full width. Confirmation dialogs use the same panel with 28px corners and pill buttons.
+
+### Footer and owner banner
+The footer sits on the fog ground above a Fog Deep hairline, with underlined-on-hover links. Where owners are invited (home page), a charcoal panel with 28px corners carries white text, a white pill button with a charcoal arrow circle, and an underlined white link.
+
+### Sign-in pages
+A Panel Solid card with 28px corners. On wide screens its left half is a real room photo under a dark scrim, with the logo in a frosted pill, the promise in white, and the photo credit.
 
 ## Do's and Don'ts
 
@@ -283,5 +359,6 @@ Panel Solid background, 28px top corners on phones (all corners on desktop), a d
 - **Don't** add backdrop blur to panels, cards or long lists; use the translucent fill.
 - **Don't** put a panel inside a panel; use dividers.
 - **Don't** use text smaller than 12px, or grey lighter than Muted for text.
+- **Don't** use uppercase, letter-spaced labels above titles; say the context in a sentence-case line instead.
 - **Don't** add sideways card carousels to the results; sideways swipes already mean inquire and save.
 - **Don't** suggest that payments go through StayNear; costs are always shown as paid to the owner.

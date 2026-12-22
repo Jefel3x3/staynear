@@ -36,7 +36,7 @@ export function FormCard({
   children: ReactNode
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 rounded-md border border-line bg-surface p-5 md:p-6">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 frost rounded-[24px] p-5 md:p-6">
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
           <h2 id={`${id}-title`} className="text-lg font-semibold tracking-tight">

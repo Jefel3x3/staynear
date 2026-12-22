@@ -40,8 +40,8 @@ function InquiryBar({ inquiry, renterName, roomName, onDecided }: { inquiry: Inq
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-lavender-strong bg-lavender px-4 py-2.5">
-      <p className="min-w-0 flex-1 basis-56 text-sm text-navy-900">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-fog-deep bg-stone px-4 py-2.5">
+      <p className="min-w-0 flex-1 basis-56 text-sm text-charcoal-strong">
         <span className="font-semibold">{first}</span> sent an inquiry{roomName ? ` for ${roomName}` : ''}. Accept it to see their phone number and arrange a visit.
       </p>
       <div className="flex gap-2">
@@ -123,7 +123,7 @@ function ConversationPane({ row, userId }: { row: ConversationRow; userId: strin
           ) : null
         }
       />
-      <div className="hidden w-72 shrink-0 border-l border-line bg-page xl:flex">
+      <div className="hidden w-72 shrink-0 border-l border-line bg-fog/60 xl:flex">
         <ConversationSide conversation={conversation} property={row.property} inquiry={inquiry} userId={userId} />
       </div>
 
@@ -168,19 +168,19 @@ export default function MessagesPage() {
   const row = conversationId ? rows.find((r) => r.conversation.id === conversationId) : undefined
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-[1280px] flex-1 bg-surface md:border-x md:border-line">
+    <div className="mx-auto flex min-h-0 w-full max-w-[1280px] flex-1 md:gap-4 md:px-6 md:pt-2 md:pb-6">
       <ConversationList
         rows={rows}
         loading={loading}
         activeId={conversationId}
-        className={cn('w-full border-line md:w-80 md:shrink-0 md:border-r lg:w-[340px]', conversationId && 'max-md:hidden')}
+        className={cn('w-full md:w-80 md:shrink-0 md:overflow-hidden md:rounded-[24px] md:border md:border-white/85 md:bg-panel-solid md:shadow-card lg:w-[340px]', conversationId && 'max-md:hidden')}
       />
-      <section aria-label="Conversation" className={cn('min-w-0 flex-1 md:flex', conversationId ? 'flex' : 'hidden')}>
+      <section aria-label="Conversation" className={cn('min-w-0 flex-1 md:flex md:overflow-hidden md:rounded-[24px] md:border md:border-white/85 md:bg-panel-solid md:shadow-card', conversationId ? 'flex' : 'hidden')}>
         {error ? (
           <ErrorState error={error} onRetry={reload} className="flex-1" />
         ) : !conversationId ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <span className="mb-3 grid size-14 place-items-center rounded-full bg-lavender text-navy-800">
+            <span className="mb-3 grid size-14 place-items-center rounded-full bg-stone text-charcoal">
               <MessageSquare className="size-6" aria-hidden />
             </span>
             <p className="font-medium">Choose a conversation</p>

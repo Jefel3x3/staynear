@@ -86,7 +86,7 @@ export function Composer({ onSend, otherName }: { onSend: (input: SendMessageInp
           onChange={(e) => setText(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder={`Message ${otherName}`}
-          className="field-sizing-content max-h-36 min-h-10 flex-1 resize-none rounded-sm border border-line-strong bg-surface px-3 py-2 text-[0.9375rem] leading-snug placeholder:text-muted focus:border-navy-700 focus:outline-none"
+          className="field-sizing-content max-h-36 min-h-10 flex-1 resize-none rounded-sm border border-line-strong bg-surface px-3 py-2 text-[0.9375rem] leading-snug placeholder:text-muted focus:border-charcoal-soft focus:outline-none"
         />
         <Button type="submit" disabled={!canSend} loading={sending} className="shrink-0">
           <Send aria-hidden />

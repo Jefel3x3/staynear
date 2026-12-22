@@ -77,7 +77,7 @@ export default function AdminReviewsPage() {
           ) : (
             <ul className="flex flex-col gap-3">
               {shown.map((review) => (
-                <li key={review.id} className="rounded-md border border-line bg-surface p-4">
+                <li key={review.id} className="frost rounded-[24px] p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <Link to={ROUTES.property(review.propertyId)} className="font-medium hover:underline">

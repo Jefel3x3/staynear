@@ -47,13 +47,13 @@ function DemoAccounts({ onError }: { onError: (message: string) => void }) {
   }
 
   return (
-    <section aria-labelledby="demo-accounts" className="mt-6 rounded-sm border border-dashed border-lavender-strong bg-lavender/50 p-4">
-      <h2 id="demo-accounts" className="flex items-center gap-2 text-sm font-semibold text-navy-900">
+    <section aria-labelledby="demo-accounts" className="mt-6 border-t border-line pt-5">
+      <h2 id="demo-accounts" className="flex items-center gap-2 text-sm font-semibold text-charcoal-strong">
         <FlaskConical className="size-4" aria-hidden />
         Try a demo account
       </h2>
-      <p className="mt-1 text-xs text-ink-soft">
-        Or sign in with any sample email and the password <code className="rounded-xs bg-surface px-1 font-mono whitespace-nowrap">{DEMO_PASSWORD}</code>.
+      <p className="mt-1 text-sm text-muted">
+        Or sign in with any sample email and the password <code className="rounded-xs bg-stone px-1.5 py-0.5 font-mono text-[0.8125rem] whitespace-nowrap text-ink">{DEMO_PASSWORD}</code>.
       </p>
       <div className="mt-3 grid grid-cols-3 gap-2">
         {DEMO_ACCOUNTS.map((account) => (
@@ -62,13 +62,13 @@ function DemoAccounts({ onError }: { onError: (message: string) => void }) {
             type="button"
             variant="outline"
             size="sm"
-            className="h-auto flex-col gap-0 bg-surface py-2"
+            className="h-auto min-h-13 flex-col gap-0 py-2"
             loading={busy === account.id}
             disabled={busy !== null}
             onClick={() => void use(account.id)}
           >
             <span>{account.label}</span>
-            <span className="text-[0.6875rem] font-normal text-muted">{account.who}</span>
+            <span className="text-xs font-normal text-muted">{account.who}</span>
           </Button>
         ))}
       </div>
@@ -112,7 +112,7 @@ export default function LoginPage() {
       footer={
         <>
           New to StayNear?{' '}
-          <Link to={withNext(ROUTES.register, next)} className="font-medium text-coral-700 hover:underline">
+          <Link to={withNext(ROUTES.register, next)} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             Create an account
           </Link>
         </>
@@ -135,7 +135,7 @@ export default function LoginPage() {
           label="Password"
           error={errors.password?.message}
           aside={
-            <Link to={ROUTES.forgotPassword} className="text-xs font-medium text-coral-700 hover:underline">
+            <Link to={ROUTES.forgotPassword} className="-my-2 py-2 text-[0.8125rem] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               Forgot password?
             </Link>
           }

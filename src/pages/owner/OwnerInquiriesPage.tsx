@@ -75,14 +75,14 @@ function InquiryCard({
   const room = property?.rooms.find((r) => r.id === inquiry.roomId)
 
   return (
-    <li className="rounded-md border border-line bg-surface p-4 md:p-5">
+    <li className="frost rounded-[24px] p-4 md:p-5">
       <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
         <Avatar name={name} src={renter?.avatarUrl} size={44} />
         <div className="min-w-0 flex-1 basis-56">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h2 className="font-semibold">{name}</h2>
             {profile?.certified && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-navy-800">
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-charcoal">
                 <BadgeCheck className="size-3.5" aria-hidden />
                 ID checked
               </span>
@@ -118,7 +118,7 @@ function InquiryCard({
         )}
         {inquiry.status === 'accepted' && renter?.phoneNumber && (
           <Fact icon={Phone}>
-            <a href={`tel:${renter.phoneNumber.replace(/\s/g, '')}`} className="font-medium text-coral-700 hover:underline">
+            <a href={`tel:${renter.phoneNumber.replace(/\s/g, '')}`} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               {renter.phoneNumber}
             </a>
           </Fact>

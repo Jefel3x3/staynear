@@ -10,11 +10,11 @@ export function AnnouncementBar() {
   const text = state.data?.announcement ?? ''
   if (!text || hidden === text) return null
   return (
-    <div role="region" aria-label="Announcement" className="border-b border-lavender-strong bg-lavender">
-      <div className="mx-auto flex max-w-[1280px] items-start gap-2.5 px-4 py-2 text-sm text-navy-800 md:px-6">
+    <div role="region" aria-label="Announcement" className="border-b border-fog-deep bg-stone">
+      <div className="mx-auto flex max-w-[1280px] items-start gap-2.5 px-4 py-2 text-sm text-charcoal md:px-6">
         <Megaphone className="mt-0.5 size-4 shrink-0" aria-hidden />
         <p className="min-w-0 flex-1">{text}</p>
-        <button type="button" onClick={() => setHidden(text)} className="-my-1 grid size-7 shrink-0 place-items-center rounded-xs hover:bg-lavender-strong" aria-label="Hide announcement">
+        <button type="button" onClick={() => setHidden(text)} className="-my-2 grid size-9 shrink-0 place-items-center rounded-full hover:bg-fog-deep" aria-label="Hide announcement">
           <X className="size-4" aria-hidden />
         </button>
       </div>

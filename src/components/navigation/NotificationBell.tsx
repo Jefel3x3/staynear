@@ -32,7 +32,7 @@ export function NotificationRow({ notification: n, onOpen }: { notification: App
       {n.actor ? (
         <Avatar name={n.actor.name} src={n.actor.avatarUrl} size={40} />
       ) : (
-        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-navy-800">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-charcoal">
           <LogoMark className="size-6" />
         </span>
       )}
@@ -50,7 +50,7 @@ export function NotificationRow({ notification: n, onOpen }: { notification: App
         <span className="mt-1.5 flex min-w-0 items-center gap-1.5 text-xs text-muted">
           {!n.read && (
             <>
-              <span className="size-1.5 shrink-0 rounded-full bg-navy-700" aria-hidden />
+              <span className="size-1.5 shrink-0 rounded-full bg-charcoal-soft" aria-hidden />
               <span className="sr-only">Unread.</span>
             </>
           )}
@@ -115,7 +115,7 @@ export function NotificationBell({ className }: { className?: string }) {
         <Link
           to={ROUTES.notifications}
           onClick={() => setOpen(false)}
-          className="block border-t border-line px-4 py-3 text-center text-sm font-medium text-coral-700 hover:bg-page"
+          className="block border-t border-line px-4 py-3 text-center text-sm font-medium text-charcoal hover:bg-page"
         >
           See all notifications
         </Link>

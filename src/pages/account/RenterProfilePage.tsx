@@ -15,7 +15,7 @@ import { formatDate, formatPeso, pluralize } from '@/utils/format'
 function Fact({ icon: Icon, label, children }: { icon: typeof Wallet; label: string; children: ReactNode }) {
   return (
     <div className="flex gap-3">
-      <Icon className="mt-0.5 size-5 shrink-0 text-navy-700" strokeWidth={1.6} aria-hidden />
+      <Icon className="mt-0.5 size-5 shrink-0 text-charcoal-soft" strokeWidth={1.6} aria-hidden />
       <div>
         <dt className="text-xs text-muted">{label}</dt>
         <dd className="text-sm font-medium text-ink">{children}</dd>
@@ -62,7 +62,7 @@ export default function RenterProfilePage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 md:px-6 md:py-12">
       {isSelf && (
-        <p className="mb-6 rounded-sm bg-lavender px-4 py-3 text-sm text-navy-800">
+        <p className="mb-6 rounded-[18px] bg-stone px-4 py-3 text-sm text-ink">
           This is how owners see your profile.{' '}
           <Link to={`${ROUTES.account}#renter-profile`} className="font-medium underline underline-offset-2">
             Edit it
@@ -70,7 +70,7 @@ export default function RenterProfilePage() {
         </p>
       )}
 
-      <div className="rounded-md border border-line bg-surface p-5 shadow-card md:p-8">
+      <div className="frost rounded-[24px] p-5 shadow-card md:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Avatar name={card.fullName} src={card.avatarUrl} size={72} />
           <div className="min-w-0 flex-1">
@@ -80,7 +80,7 @@ export default function RenterProfilePage() {
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {profile?.certified && (
-                <Badge tone="navy">
+                <Badge tone="ink">
                   <BadgeCheck aria-hidden />
                   ID checked by StayNear
                 </Badge>
@@ -130,7 +130,7 @@ export default function RenterProfilePage() {
             {isSelf ? (
               <>
                 You haven’t filled in a renter profile yet.{' '}
-                <Link to={`${ROUTES.account}#renter-profile`} className="font-medium text-coral-700 hover:underline">
+                <Link to={`${ROUTES.account}#renter-profile`} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                   Add one
                 </Link>
               </>
@@ -143,7 +143,7 @@ export default function RenterProfilePage() {
 
       {!isSelf && viewer?.ownerEnabled && (
         <div className="mt-6 flex flex-wrap gap-2">
-          <Button asChild variant="navy">
+          <Button asChild variant="primary">
             <Link to={ROUTES.owner.inquiries}>Back to inquiries</Link>
           </Button>
           <Button asChild variant="outline">
