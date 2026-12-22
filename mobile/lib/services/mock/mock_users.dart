@@ -64,11 +64,37 @@ class MockUserService implements UserService {
   Future<RenterCard?> getRenterCard(String renterId, String viewerId) => throw UnimplementedError('Phase 5');
 
   @override
-  Future<User> update(String id, {String? fullName, String? phoneNumber, String? city, String? avatarUrl}) =>
-      throw UnimplementedError('Phase 4');
+  Future<User> update(String id, {String? fullName, String? phoneNumber, String? city, String? avatarUrl}) async {
+    await _db.simulate();
+    final user = _db.userById(id) ?? _db.notFound('Account');
+    // Empty text clears a field, as the website's forms send null for blanks.
+    return _db.saveUser(
+      user.copyWith(
+        fullName: fullName?.trim(),
+        phoneNumber: phoneNumber == null ? user.phoneNumber : (phoneNumber.isEmpty ? null : phoneNumber),
+        city: city == null ? user.city : (city.trim().isEmpty ? null : city.trim()),
+        avatarUrl: avatarUrl ?? user.avatarUrl,
+      ),
+    );
+  }
 
   @override
-  Future<User> updateRenterProfile(String id, RenterProfile profile) => throw UnimplementedError('Phase 4');
+  Future<User> updateRenterProfile(String id, RenterProfile profile) async {
+    await _db.simulate();
+    final user = _db.userById(id) ?? _db.notFound('Account');
+    // Certification is decided by StayNear, never by the person editing their profile.
+    final kept = RenterProfile(
+      budgetMonthly: profile.budgetMonthly,
+      occupation: profile.occupation,
+      occupationDetail: profile.occupationDetail.trim(),
+      schoolOrWorkplace: profile.schoolOrWorkplace.trim(),
+      preferredMoveIn: profile.preferredMoveIn,
+      occupants: profile.occupants,
+      presentation: profile.presentation.trim(),
+      certified: user.renterProfile?.certified ?? false,
+    );
+    return _db.saveUser(user.copyWith(renterProfile: kept));
+  }
 
   @override
   Future<User> enableOwner(String id) async {

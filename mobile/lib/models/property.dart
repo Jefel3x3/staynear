@@ -331,7 +331,7 @@ class Property {
     ];
   }
 
-  Property copyWith({int? viewCount}) => Property(
+  Property copyWith({int? viewCount, int? reportCount}) => Property(
     id: id,
     ownerId: ownerId,
     name: name,
@@ -350,7 +350,7 @@ class Property {
     status: status,
     verificationStatus: verificationStatus,
     rejectionReason: rejectionReason,
-    reportCount: reportCount,
+    reportCount: reportCount ?? this.reportCount,
     viewCount: viewCount ?? this.viewCount,
     createdAt: createdAt,
     updatedAt: updatedAt,

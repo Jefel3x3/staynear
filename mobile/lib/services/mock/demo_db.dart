@@ -127,6 +127,11 @@ class DemoDb {
 
   Property? propertyById(String id) => _firstOrNull(properties, (p) => p.id == id);
 
+  final _ids = Random();
+
+  /// A new record id such as `i-3f9a1c0b`.
+  String newId(String prefix) => '$prefix-${_ids.nextInt(1 << 32).toRadixString(16).padLeft(8, '0')}';
+
   /// Swaps in a changed copy of a user, stamped with the time of the change.
   User saveUser(User user) {
     final saved = user.copyWith(updatedAt: DateTime.now().toUtc());

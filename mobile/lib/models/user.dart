@@ -50,6 +50,9 @@ class RenterProfile {
   };
 }
 
+/// Marks a copyWith argument that wasn't given.
+const _keep = Object();
+
 class User {
   const User({
     required this.id,
@@ -87,18 +90,29 @@ class User {
 
   String get firstName => fullName.trim().split(RegExp(r'\s+')).first;
 
-  User copyWith({bool? ownerEnabled, bool? emailVerified, DateTime? updatedAt}) => User(
+  /// Pass null for [phoneNumber], [city], [avatarUrl] or [renterProfile] to clear it;
+  /// leave it out to keep it.
+  User copyWith({
+    String? fullName,
+    Object? phoneNumber = _keep,
+    Object? city = _keep,
+    Object? avatarUrl = _keep,
+    Object? renterProfile = _keep,
+    bool? ownerEnabled,
+    bool? emailVerified,
+    DateTime? updatedAt,
+  }) => User(
     id: id,
-    fullName: fullName,
+    fullName: fullName ?? this.fullName,
     email: email,
-    phoneNumber: phoneNumber,
-    avatarUrl: avatarUrl,
-    city: city,
+    phoneNumber: phoneNumber == _keep ? this.phoneNumber : phoneNumber as String?,
+    avatarUrl: avatarUrl == _keep ? this.avatarUrl : avatarUrl as String?,
+    city: city == _keep ? this.city : city as String?,
     accountStatus: accountStatus,
     ownerEnabled: ownerEnabled ?? this.ownerEnabled,
     ownerVerificationStatus: ownerVerificationStatus,
     isAdmin: isAdmin,
-    renterProfile: renterProfile,
+    renterProfile: renterProfile == _keep ? this.renterProfile : renterProfile as RenterProfile?,
     emailVerified: emailVerified ?? this.emailVerified,
     createdAt: createdAt,
     updatedAt: updatedAt ?? this.updatedAt,

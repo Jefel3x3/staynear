@@ -177,9 +177,12 @@ String _cardLabel(Property p) =>
 
 /// The phone list row. Swipe right to inquire, left to save.
 class PropertyListRow extends ConsumerWidget {
-  const PropertyListRow(this.property, {super.key});
+  const PropertyListRow(this.property, {super.key, this.footer});
 
   final Property property;
+
+  /// Extra actions under the row, e.g. "Remove from history".
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -211,24 +214,28 @@ class PropertyListRow extends ConsumerWidget {
       },
       child: Material(
         color: AppColors.surface,
-        child: InkWell(
-          onTap: () => context.push(Routes.property(property.id)),
-          child: Semantics(
-            label: _cardLabel(property),
-            customSemanticsActions: {
-              CustomSemanticsAction(label: saved ? 'Remove from saved' : 'Save'): () =>
-                  toggleFavorite(context, ref, property),
-              const CustomSemanticsAction(label: 'Inquire'): () =>
-                  context.push('${Routes.property(property.id)}?inquire=1'),
-            },
-            child: ExcludeSemantics(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(
-                  border: Border(bottom: BorderSide(color: AppColors.line)),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: AppColors.line)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              InkWell(
+                onTap: () => context.push(Routes.property(property.id)),
+                child: Semantics(
+                  label: _cardLabel(property),
+                  customSemanticsActions: {
+                    CustomSemanticsAction(label: saved ? 'Remove from saved' : 'Save'): () =>
+                        toggleFavorite(context, ref, property),
+                    const CustomSemanticsAction(label: 'Inquire'): () =>
+                        context.push('${Routes.property(property.id)}?inquire=1'),
+                  },
+                  child: ExcludeSemantics(child: _ListRowBody(property)),
                 ),
-                child: _ListRowBody(property),
               ),
-            ),
+              ?footer,
+            ],
           ),
         ),
       ),

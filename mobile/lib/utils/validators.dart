@@ -49,3 +49,64 @@ String? Function(String?) validateConfirmPassword(String Function() password, {r
       if (v != password()) return 'The passwords don’t match.';
       return null;
     };
+
+/* ---------- Profile ---------- */
+
+final _phone = RegExp(r'^(\+63|0)9\d{9}$');
+
+/// Philippine mobile numbers: 09XX XXX XXXX or +63 9XX XXX XXXX. Empty is allowed.
+String? validatePhone(String? value) {
+  final v = (value ?? '').trim();
+  if (v.isEmpty || _phone.hasMatch(v.replaceAll(RegExp(r'[\s-]'), ''))) return null;
+  return 'Use a mobile number like 0917 555 0142.';
+}
+
+/// "0917-555 0142" → "+63 917 555 0142"; empty → null.
+String? normalizePhone(String value) {
+  final digits = value.replaceAll(RegExp(r'[\s-]'), '');
+  if (digits.isEmpty) return null;
+  final local = digits.startsWith('+63') ? digits.substring(3) : digits.replaceFirst(RegExp('^0'), '');
+  return '+63 ${local.substring(0, 3)} ${local.substring(3, 6)} ${local.substring(6)}';
+}
+
+/// A free-text field that may be left empty but has a length limit.
+String? Function(String?) maxLength(int max) =>
+    (value) => (value ?? '').trim().length > max ? 'Keep it under $max characters.' : null;
+
+String? validateBudget(String? value) {
+  final v = int.tryParse((value ?? '').trim());
+  if (v == null) return 'Enter your monthly budget in pesos.';
+  if (v < 500) return 'Budgets start at ₱500.';
+  if (v > 200000) return 'That’s above what StayNear lists.';
+  return null;
+}
+
+/// People staying. [overMessage] differs between the inquiry form and the profile.
+String? Function(String?) validateOccupants({String overMessage = 'Up to 10 people.'}) => (value) {
+  final v = int.tryParse((value ?? '').trim());
+  if (v == null) return 'Enter how many people will stay.';
+  if (v < 1) return 'At least 1 person.';
+  if (v > 10) return overMessage;
+  return null;
+};
+
+/// For the current password when changing it.
+String? validateCurrentPassword(String? value) => (value ?? '').isEmpty ? 'Enter your current password.' : null;
+
+/* ---------- Inquiries and reports ---------- */
+
+const inquiryMessageMax = 1000;
+
+String? validateInquiryMessage(String? value) {
+  final v = (value ?? '').trim();
+  if (v.length < 20) return 'Write at least 20 characters so the owner knows a bit about you.';
+  if (v.length > inquiryMessageMax) return 'Keep it under $inquiryMessageMax characters.';
+  return null;
+}
+
+String? validateReportDetails(String? value) {
+  final v = (value ?? '').trim();
+  if (v.length < 10) return 'Add a few details (at least 10 characters).';
+  if (v.length > 1000) return 'Keep it under 1,000 characters.';
+  return null;
+}

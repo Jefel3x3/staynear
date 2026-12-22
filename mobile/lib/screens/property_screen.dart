@@ -15,6 +15,7 @@ import '../models/property.dart';
 import '../models/user.dart';
 import '../router/routes.dart';
 import '../services/services.dart';
+import '../state/renter.dart';
 import '../state/search.dart';
 import '../state/session.dart';
 import '../theme/colors.dart';
@@ -23,6 +24,7 @@ import '../widgets/common.dart';
 import '../widgets/demo_map.dart';
 import '../widgets/property_bits.dart';
 import '../widgets/property_cards.dart';
+import 'listing_sheets.dart';
 import 'photo_viewer.dart';
 
 class PropertyScreen extends ConsumerStatefulWidget {
@@ -64,9 +66,33 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
       ..showSnackBar(SnackBar(content: Text('$what comes in phase $phase of the app.')));
   }
 
-  void _inquire(Property property, {Room? room}) {
-    if (!_signedIn) return promptSignIn(context, title: 'Sign in to send an inquiry');
-    _soon('The inquiry form', 4);
+  Future<void> _inquire(Property property, {Room? room}) async {
+    final user = ref.read(sessionProvider).user;
+    if (user == null) return promptSignIn(context, title: 'Sign in to send an inquiry');
+    final inquiry = await showInquirySheet(context, property: property, user: user, room: room);
+    if (inquiry == null || !mounted) return;
+    ref
+      ..invalidate(openInquiryProvider(property.id))
+      ..invalidate(renterInquiriesProvider);
+    final chat = inquiry.conversationId;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('Inquiry sent. We’ll let you know when the owner replies.'),
+          // Closes on its own; the page's "Inquiry sent / Open chat" button stays.
+          persist: false,
+          action: chat == null
+              ? null
+              : SnackBarAction(label: 'Open chat', onPressed: () => context.push(Routes.conversation(chat))),
+        ),
+      );
+  }
+
+  /// With an inquiry already open, the main button goes to its chat instead.
+  void _openInquiryChat(Inquiry inquiry) {
+    final chat = inquiry.conversationId;
+    context.push(chat != null ? Routes.conversation(chat) : Routes.renterInquiries);
   }
 
   void _message() {
@@ -74,9 +100,16 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
     _soon('Chat', 6);
   }
 
-  void _report() {
-    if (!_signedIn) return promptSignIn(context, title: 'Sign in to report a listing');
-    _soon('Reporting a listing', 4);
+  Future<void> _report(Property property) async {
+    final user = ref.read(sessionProvider).user;
+    if (user == null) return promptSignIn(context, title: 'Sign in to report a listing');
+    final sent = await showReportSheet(context, property: property, reporterId: user.id);
+    if (!sent || !mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Report sent. Our team will look into it. Thank you for keeping StayNear safe.')),
+      );
   }
 
   Future<void> _share(Property property) async {
@@ -162,7 +195,14 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
     final property = data.property;
     return Scaffold(
       appBar: appBar,
-      bottomNavigationBar: isOwner ? null : _ActionBar(property: property, onInquire: () => _inquire(property)),
+      bottomNavigationBar: isOwner
+          ? null
+          : _ActionBar(
+              property: property,
+              openInquiry: viewerId == null ? null : ref.watch(openInquiryProvider(property.id)).value,
+              onInquire: () => _inquire(property),
+              onOpenChat: _openInquiryChat,
+            ),
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -227,7 +267,7 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
                             ),
                             const SizedBox(height: 4),
                             TextButton.icon(
-                              onPressed: _report,
+                              onPressed: () => _report(data.property),
                               style: TextButton.styleFrom(foregroundColor: AppColors.muted),
                               icon: const Icon(LucideIcons.flag, size: 14),
                               label: const Text('Report this listing', style: TextStyle(fontSize: 12)),
@@ -378,35 +418,39 @@ class _Tabs extends StatelessWidget {
     decoration: const BoxDecoration(
       border: Border(bottom: BorderSide(color: AppColors.line)),
     ),
-    child: Row(
-      children: [
-        for (final (i, label) in const ['Property info', 'Description'].indexed)
-          Semantics(
-            selected: i == value,
-            button: true,
-            child: InkWell(
-              onTap: () => onChanged(i),
-              child: Container(
-                height: 44,
-                margin: const EdgeInsets.only(right: 20),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(color: i == value ? AppColors.navy800 : Colors.transparent, width: 2),
+    // Scrolls sideways if a large text size makes the tabs wider than the screen.
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final (i, label) in const ['Property info', 'Description'].indexed)
+            Semantics(
+              selected: i == value,
+              button: true,
+              child: InkWell(
+                onTap: () => onChanged(i),
+                child: Container(
+                  height: 44,
+                  margin: const EdgeInsets.only(right: 20),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(color: i == value ? AppColors.navy800 : Colors.transparent, width: 2),
+                    ),
                   ),
-                ),
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: i == value ? FontWeight.w600 : FontWeight.w500,
-                    color: i == value ? AppColors.ink : AppColors.muted,
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: i == value ? FontWeight.w600 : FontWeight.w500,
+                      color: i == value ? AppColors.ink : AppColors.muted,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
   );
 }
@@ -970,10 +1014,19 @@ class _Reviews extends StatelessWidget {
 /* ---------- Bottom bar ---------- */
 
 class _ActionBar extends StatelessWidget {
-  const _ActionBar({required this.property, required this.onInquire});
+  const _ActionBar({
+    required this.property,
+    required this.openInquiry,
+    required this.onInquire,
+    required this.onOpenChat,
+  });
 
   final Property property;
+
+  /// The person's pending or accepted inquiry for this place, if they sent one.
+  final Inquiry? openInquiry;
   final VoidCallback onInquire;
+  final ValueChanged<Inquiry> onOpenChat;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -992,12 +1045,35 @@ class _ActionBar extends StatelessWidget {
               child: Align(alignment: Alignment.centerLeft, heightFactor: 1, child: PriceText(property)),
             ),
             const SizedBox(width: 12),
-            FilledButton.icon(
-              onPressed: onInquire,
-              style: FilledButton.styleFrom(minimumSize: const Size(144, 48)),
-              icon: const Icon(LucideIcons.send, size: 17),
-              label: const Text('Send inquiry'),
-            ),
+            if (openInquiry case final inquiry?)
+              // Capped so a large text size wraps the label instead of pushing out the price.
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 220),
+                child: FilledButton.icon(
+                  onPressed: () => onOpenChat(inquiry),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(144, 48),
+                    backgroundColor: AppColors.peach,
+                    foregroundColor: AppColors.coral800,
+                  ),
+                  icon: const Icon(LucideIcons.messageCircle, size: 17),
+                  label: const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Inquiry sent', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500)),
+                      Text('Open chat'),
+                    ],
+                  ),
+                ),
+              )
+            else
+              FilledButton.icon(
+                onPressed: onInquire,
+                style: FilledButton.styleFrom(minimumSize: const Size(144, 48)),
+                icon: const Icon(LucideIcons.send, size: 17),
+                label: const Text('Send inquiry'),
+              ),
           ],
         ),
       ),

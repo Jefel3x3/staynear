@@ -113,6 +113,23 @@ class Inquiry {
     required this.createdAt,
   });
 
+  Inquiry copyWith({InquiryStatus? status}) => Inquiry(
+    id: id,
+    propertyId: propertyId,
+    roomId: roomId,
+    renterId: renterId,
+    ownerId: ownerId,
+    message: message,
+    moveInDate: moveInDate,
+    occupants: occupants,
+    status: status ?? this.status,
+    conversationId: conversationId,
+    createdAt: createdAt,
+  );
+
+  /// Pending or accepted: the renter is still waiting or arranging a visit.
+  bool get isOpen => status == InquiryStatus.pending || status == InquiryStatus.accepted;
+
   final String id;
   final String propertyId;
   final String? roomId;

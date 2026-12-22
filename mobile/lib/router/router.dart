@@ -5,13 +5,17 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 import '../models/enums.dart';
+import '../screens/account_screen.dart';
 import '../screens/explore_screen.dart';
 import '../screens/map_screen.dart';
 import '../screens/menu_screen.dart';
 import '../screens/password_reset_screens.dart';
 import '../screens/placeholder_screen.dart';
 import '../screens/property_screen.dart';
+import '../screens/recent_screen.dart';
 import '../screens/register_screen.dart';
+import '../screens/renter_inquiries_screen.dart';
+import '../screens/saved_screen.dart';
 import '../screens/sign_in_screen.dart';
 import '../screens/verify_email_screen.dart';
 import '../state/session.dart';
@@ -38,6 +42,9 @@ GoRoute _soon(String path, String title, IconData icon, int phase, String descri
   path: path,
   builder: (context, state) => PlaceholderScreen(title: title, icon: icon, phase: phase, description: description),
 );
+
+/// A full-screen page for signed-in people; [screen] shows the sign-in prompt to guests.
+GoRoute _signedIn(String path, Widget Function() screen) => GoRoute(path: path, builder: (context, state) => screen());
 
 StatefulShellBranch _branch(String path, Widget Function() screen) => StatefulShellBranch(
   routes: [
@@ -86,13 +93,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               heading: 'Sign in to see your saved places',
               icon: LucideIcons.heart,
               reason: 'Keep the places you like in one list, on any device.',
-              child: PlaceholderScreen(
-                title: 'Saved',
-                icon: LucideIcons.heart,
-                phase: 4,
-                description: 'The places you save with the heart will be listed here.',
-                isTabRoot: true,
-              ),
+              child: SavedScreen(),
             ),
           ),
           _branch(
@@ -176,15 +177,36 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       _soon('/chat/:id', 'Chat', LucideIcons.messageSquare, 6, 'Your conversation with the owner or renter.'),
       _soon(Routes.notifications, 'Notifications', LucideIcons.bell, 6, 'Replies, inquiry updates and listing news.'),
-      _soon(
+      _signedIn(
         Routes.account,
-        'Profile & settings',
-        LucideIcons.settings,
-        4,
-        'Your details, renter profile and password.',
+        () => const SignInGate(
+          title: 'Profile & settings',
+          heading: 'Sign in to see your profile',
+          icon: LucideIcons.userRound,
+          reason: 'Your details, renter profile and password live here.',
+          child: AccountScreen(),
+        ),
       ),
-      _soon(Routes.recent, 'Recently viewed', LucideIcons.history, 4, 'The listings you opened lately.'),
-      _soon(Routes.renterInquiries, 'Inquiries', LucideIcons.send, 4, 'The inquiries you sent and their answers.'),
+      _signedIn(
+        Routes.recent,
+        () => const SignInGate(
+          title: 'Recently viewed',
+          heading: 'Sign in to see your history',
+          icon: LucideIcons.history,
+          reason: 'Places you open while signed in show up here.',
+          child: RecentScreen(),
+        ),
+      ),
+      _signedIn(
+        Routes.renterInquiries,
+        () => const SignInGate(
+          title: 'My inquiries',
+          heading: 'Sign in to see your inquiries',
+          icon: LucideIcons.send,
+          reason: 'See where each place you asked about stands.',
+          child: RenterInquiriesScreen(),
+        ),
+      ),
       _soon(Routes.ownerProperties, 'My properties', LucideIcons.building, 5, 'Every listing you own and its status.'),
       _soon(Routes.ownerNewProperty, 'Add property', LucideIcons.plus, 5, 'List a place in a few steps.'),
       _soon(Routes.ownerRooms, 'Rooms', LucideIcons.bedDouble, 5, 'Prices, beds and availability per room.'),

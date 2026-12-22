@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/places.dart';
 import 'contracts.dart';
 import 'mock/demo_db.dart';
+import 'mock/mock_activity.dart';
 import 'mock/mock_auth.dart';
 import 'mock/mock_lists.dart';
 import 'mock/mock_properties.dart';
@@ -23,6 +24,8 @@ class Services {
     required this.favorites,
     required this.recentlyViewed,
     required this.reviews,
+    required this.inquiries,
+    required this.reports,
     required this.settings,
     required this.places,
   });
@@ -34,6 +37,8 @@ class Services {
     favorites: MockFavoriteService(db),
     recentlyViewed: MockRecentlyViewedService(db),
     reviews: MockReviewService(db),
+    inquiries: MockInquiryService(db),
+    reports: MockReportService(db),
     settings: MockSettingsService(db),
     places: db.places,
   );
@@ -44,13 +49,14 @@ class Services {
   final FavoriteService favorites;
   final RecentlyViewedService recentlyViewed;
   final ReviewService reviews;
+  final InquiryService inquiries;
+  final ReportService reports;
   final SettingsService settings;
 
   /// Cities and landmarks for suggestions. Bundled with the app, not fetched.
   final Places places;
 
-  // Inquiries, messaging and notifications are added in the phases that build their
-  // screens.
+  // Messaging and notifications are added in phase 6, with their screens.
 }
 
 /// Set in `main.dart` once the demo data has loaded.

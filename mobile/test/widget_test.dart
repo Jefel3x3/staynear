@@ -8,6 +8,9 @@ import 'package:staynear/app.dart';
 import 'package:staynear/models/enums.dart';
 import 'package:staynear/models/property.dart';
 import 'package:staynear/models/search.dart';
+import 'package:staynear/models/user.dart';
+import 'package:staynear/router/router.dart';
+import 'package:staynear/router/routes.dart';
 import 'package:staynear/services/contracts.dart';
 import 'package:staynear/services/mock/demo_db.dart';
 import 'package:staynear/services/services.dart';
@@ -520,6 +523,248 @@ void main() {
       expect(find.textContaining('places found'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
+    });
+  });
+
+  group('renter activity', () {
+    /// A listed place Andrea has no open inquiry for.
+    Property freshListing(DemoDb db) => db.properties.firstWhere(
+      (p) =>
+          db.isListed(p) &&
+          p.ownerId != 'u-andrea' &&
+          !db.inquiries.any((i) => i.propertyId == p.id && i.renterId == 'u-andrea' && i.isOpen),
+    );
+
+    test('an inquiry opens a chat and tells the owner; one open inquiry per place', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      final p = freshListing(db);
+      final notices = db.notifications.length;
+
+      final inquiry = await services.inquiries.create(
+        propertyId: p.id,
+        roomId: null,
+        renterId: 'u-andrea',
+        message: '  Hello! Is the room still open for January?  ',
+        moveInDate: null,
+        occupants: 2,
+      );
+      expect(inquiry.status, InquiryStatus.pending);
+      expect(inquiry.message, 'Hello! Is the room still open for January?');
+      final chat = db.messages.where((m) => m.conversationId == inquiry.conversationId).last;
+      expect(chat.text, 'Inquiry sent — Occupants: 2\n\nHello! Is the room still open for January?');
+      expect(db.notifications.length, notices + 1);
+      expect(db.notifications.any((n) => n.userId == p.ownerId && n.type == NotificationType.inquiry), isTrue);
+      expect((await services.inquiries.listForRenter('u-andrea')).first.id, inquiry.id);
+
+      await expectLater(
+        services.inquiries.create(
+          propertyId: p.id,
+          roomId: null,
+          renterId: 'u-andrea',
+          message: 'Asking again about the same place.',
+          moveInDate: null,
+          occupants: 1,
+        ),
+        throwsA(isA<ServiceException>()),
+      );
+      await expectLater(
+        services.inquiries.create(
+          propertyId: p.id,
+          roomId: null,
+          renterId: p.ownerId,
+          message: 'Asking about my own place.',
+          moveInDate: null,
+          occupants: 1,
+        ),
+        throwsA(isA<ServiceException>()),
+      );
+
+      final withdrawn = await services.inquiries.withdraw(inquiry.id, 'u-andrea');
+      expect(withdrawn.status, InquiryStatus.withdrawn);
+      expect(withdrawn.isOpen, isFalse);
+      final last = db.messages.where((m) => m.conversationId == inquiry.conversationId).last;
+      expect(last.type, MessageType.system);
+      // Withdrawn, so a new inquiry is allowed again.
+      await services.inquiries.create(
+        propertyId: p.id,
+        roomId: null,
+        renterId: 'u-andrea',
+        message: 'Back again, still interested in a room.',
+        moveInDate: null,
+        occupants: 1,
+      );
+    });
+
+    test('a report is stored and counted on the listing', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      final p = freshListing(db);
+      await services.reports.create(
+        targetType: ReportTarget.property,
+        targetId: p.id,
+        reporterId: 'u-andrea',
+        reason: ReportReason.wrongPrice,
+        details: 'The owner asked for ₱2,000 more on the phone.',
+      );
+      expect(db.reports.first.targetId, p.id);
+      expect(db.propertyById(p.id)!.reportCount, p.reportCount + 1);
+    });
+
+    test('profile edits trim, clear blanks and keep the ID check', () async {
+      final db = loadDb();
+      final users = Services.demo(db).users;
+      final saved = await users.update('u-andrea', fullName: 'Andrea V. Santos', phoneNumber: '', city: '  ');
+      expect(saved.fullName, 'Andrea V. Santos');
+      expect(saved.phoneNumber, isNull);
+      expect(saved.city, isNull);
+
+      final certified = db.userById('u-andrea')!.renterProfile?.certified ?? false;
+      final updated = await users.updateRenterProfile(
+        'u-andrea',
+        RenterProfile(
+          budgetMonthly: 6500,
+          occupation: Occupation.employed,
+          occupationDetail: '  Nurse, night shift ',
+          schoolOrWorkplace: '',
+          preferredMoveIn: null,
+          occupants: 1,
+          presentation: 'Quiet, works nights.',
+          certified: !certified,
+        ),
+      );
+      expect(updated.renterProfile!.occupationDetail, 'Nurse, night shift');
+      expect(updated.renterProfile!.budgetMonthly, 6500);
+      expect(updated.renterProfile!.certified, certified, reason: 'Only StayNear sets the ID check');
+    });
+
+    test('profile and inquiry rules match the website', () {
+      expect(validatePhone(''), isNull);
+      expect(validatePhone('0917 555 0142'), isNull);
+      expect(validatePhone('+63 917-555-0142'), isNull);
+      expect(validatePhone('12345'), isNotNull);
+      expect(normalizePhone('0917-555 0142'), '+63 917 555 0142');
+      expect(normalizePhone(''), isNull);
+      expect(validateBudget('400'), 'Budgets start at ₱500.');
+      expect(validateBudget('5000'), isNull);
+      expect(validateOccupants()('11'), 'Up to 10 people.');
+      expect(validateOccupants()('0'), 'At least 1 person.');
+      expect(validateInquiryMessage('Too short'), isNotNull);
+      expect(validateInquiryMessage('Hi, is this still available for June?'), isNull);
+      expect(validateReportDetails('short'), isNotNull);
+      expect(maxLength(5)('123456'), 'Keep it under 5 characters.');
+    });
+  });
+
+  group('renter screens', () {
+    late DemoDb db;
+
+    Future<ProviderContainer> signedInAsAndrea(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      db = loadDb();
+      await tester.pumpWidget(
+        ProviderScope(overrides: [servicesProvider.overrideWithValue(Services.demo(db))], child: const StayNearApp()),
+      );
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(tester.element(find.byType(StayNearApp)));
+      // Not awaited directly: the mock's delay only passes as the test clock is pumped.
+      final signIn = container.read(sessionProvider.notifier).signInAsDemo('u-andrea');
+      await tester.pump();
+      await tester.pumpAndSettle();
+      await signIn;
+      expect(container.read(sessionProvider).user?.id, 'u-andrea');
+      return container;
+    }
+
+    Future<void> open(WidgetTester tester, ProviderContainer container, String path) async {
+      container.read(routerProvider).push(path);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> letSnackBarsGo(WidgetTester tester) async {
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('an inquiry is sent from a listing, then withdrawn from My inquiries', (tester) async {
+      final container = await signedInAsAndrea(tester);
+      final p = db.properties.firstWhere(
+        (p) =>
+            db.isListed(p) &&
+            p.rooms.any((r) => r.isAvailable) &&
+            !db.inquiries.any((i) => i.propertyId == p.id && i.renterId == 'u-andrea' && i.isOpen),
+      );
+      await open(tester, container, Routes.property(p.id));
+      await tapAndSettle(tester, find.text('Send inquiry'));
+      expect(find.text('Send an inquiry'), findsOneWidget);
+      expect(find.textContaining('Hi! I’m Andrea and I’m interested in ${p.name}.'), findsOneWidget);
+
+      await tapAndSettle(tester, find.text('Send inquiry').last);
+      expect(find.text('Inquiry sent. We’ll let you know when the owner replies.'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Inquiry sent'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Open chat'), findsOneWidget);
+      expect(db.inquiries.first.propertyId, p.id);
+      await letSnackBarsGo(tester);
+
+      await open(tester, container, Routes.renterInquiries);
+      expect(find.text('My inquiries'), findsOneWidget);
+      expect(find.text(p.name), findsOneWidget);
+      expect(find.text('Waiting for the owner'), findsWidgets);
+
+      await tapAndSettle(tester, find.widgetWithText(TextButton, 'Withdraw').first);
+      expect(find.text('Withdraw this inquiry?'), findsOneWidget);
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Withdraw'));
+      expect(find.text('Inquiry withdrawn. The owner is told in the chat.'), findsOneWidget);
+      expect(db.inquiries.firstWhere((i) => i.propertyId == p.id).status, InquiryStatus.withdrawn);
+      expect(find.text(p.name), findsNothing, reason: 'It moved to Closed');
+
+      // The filter chips sit at the top of the list.
+      await tester.scrollUntilVisible(find.textContaining('Closed'), -300, scrollable: verticalList.first);
+      await tapAndSettle(tester, find.textContaining('Closed'));
+      expect(find.text(p.name), findsOneWidget);
+      expect(find.text('You withdrew this inquiry.'), findsWidgets);
+      await letSnackBarsGo(tester);
+    });
+
+    testWidgets('the Saved tab lists the hearted places', (tester) async {
+      await signedInAsAndrea(tester);
+      final ids = db.favorites['u-andrea']!;
+      final listed = [for (final id in ids) db.propertyById(id)!].where((p) => p.status == ListingStatus.active);
+      expect(listed, isNotEmpty);
+      await tapAndSettle(tester, find.byTooltip('Saved'));
+      expect(find.textContaining('you’ve saved'), findsOneWidget);
+      expect(find.text(listed.first.name), findsOneWidget);
+    });
+
+    testWidgets('profile changes are checked, saved and reach the session', (tester) async {
+      final container = await signedInAsAndrea(tester);
+      await open(tester, container, Routes.account);
+      expect(find.text('Profile & settings'), findsOneWidget);
+      final save = find.widgetWithText(FilledButton, 'Save profile');
+      expect(tester.widget<FilledButton>(save).onPressed, isNull, reason: 'Nothing changed yet');
+
+      final phone = find.widgetWithText(TextFormField, 'Mobile number (optional)');
+      await tester.enterText(phone, '12345');
+      await tester.pump();
+      await tapAndSettle(tester, save);
+      expect(find.text('Use a mobile number like 0917 555 0142.'), findsOneWidget);
+
+      await tester.enterText(phone, '0917-555 0142');
+      await tapAndSettle(tester, save);
+      expect(find.text('Profile saved'), findsOneWidget);
+      expect(db.userById('u-andrea')!.phoneNumber, '+63 917 555 0142');
+      expect(container.read(sessionProvider).user!.phoneNumber, '+63 917 555 0142');
+      expect(find.text('+63 917 555 0142'), findsOneWidget);
+      await letSnackBarsGo(tester);
     });
   });
 }
