@@ -1,5 +1,5 @@
 import { Search, SlidersHorizontal, UsersRound } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { CountBubble } from '@/components/ui/misc'
 import { ROUTES } from '@/constants/routes'
@@ -22,7 +22,8 @@ function useSearchTarget() {
   }
 }
 
-export function HeaderSearch({ className }: { className?: string }) {
+/** `trailing` sits inside the field on the right, such as the phone's filter button. */
+export function HeaderSearch({ className, trailing }: { className?: string; trailing?: ReactNode }) {
   const navigate = useNavigate()
   const target = useSearchTarget()
   const currentQuery = target.onSearchPage ? (target.params.get('q') ?? '') : ''
@@ -38,15 +39,19 @@ export function HeaderSearch({ className }: { className?: string }) {
 
   return (
     <form role="search" onSubmit={submit} className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
+      <Search className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-ink" strokeWidth={1.75} aria-hidden />
       <input
         type="search"
         value={value}
         onChange={(e) => setDraft({ source: currentQuery, value: e.target.value })}
         placeholder="City, barangay or school"
         aria-label="Search by city, barangay, school or landmark"
-        className="h-10 w-full rounded-sm border border-line-strong bg-surface pr-3 pl-9 text-sm text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-muted/50 focus-visible:border-navy-700 focus-visible:ring-2 focus-visible:ring-navy-700/15 focus-visible:outline-none"
+        className={cn(
+          'frost h-12 w-full rounded-full pl-11 text-[0.9375rem] text-ink shadow-card transition-[background-color,box-shadow] duration-150 placeholder:text-muted hover:bg-white/85 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-charcoal/20 focus-visible:outline-none',
+          trailing ? 'pr-14' : 'pr-4',
+        )}
       />
+      {trailing && <div className="absolute top-1/2 right-1.5 -translate-y-1/2">{trailing}</div>}
     </form>
   )
 }
@@ -65,18 +70,18 @@ export function FiltersButton({ className }: { className?: string }) {
         setFiltersOpen(true)
       }}
       className={cn(
-        'inline-flex h-10 items-center gap-2 rounded-sm border border-line-strong bg-surface px-3.5 text-sm font-medium hover:bg-page',
+        'frost inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-card hover:bg-white',
         className,
       )}
     >
       <SlidersHorizontal className="size-4" aria-hidden />
       Filters
-      <CountBubble count={count} className="bg-navy-800" />
+      <CountBubble count={count} className="bg-charcoal" />
     </button>
   )
 }
 
-/** The references' "Co-Location" toggle, mapped to StayNear's shared accommodation. */
+/** Shows only shared accommodation (the earlier references' "Co-Location" toggle). */
 export function SharedToggle({ className }: { className?: string }) {
   const navigate = useNavigate()
   const target = useSearchTarget()
@@ -97,12 +102,12 @@ export function SharedToggle({ className }: { className?: string }) {
       onClick={toggle}
       title="Show only shared places"
       className={cn(
-        'inline-flex h-10 items-center gap-1.5 rounded-sm px-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-page',
-        pressed && 'bg-lavender text-navy-800 hover:bg-lavender-strong',
+        'inline-flex h-12 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-white/60',
+        pressed && 'bg-charcoal text-white hover:bg-charcoal-strong',
         className,
       )}
     >
-      <UsersRound className="size-4 text-muted" aria-hidden />
+      <UsersRound className={cn('size-4', !pressed && 'text-muted')} aria-hidden />
       Shared
     </button>
   )

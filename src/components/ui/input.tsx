@@ -2,14 +2,14 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/utils/cn'
 
 const fieldBase =
-  'w-full rounded-sm border border-line-strong bg-surface text-sm text-ink placeholder:text-muted transition-colors focus-visible:border-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700/15 disabled:cursor-not-allowed disabled:bg-page disabled:text-muted aria-invalid:border-danger aria-invalid:ring-danger/15'
+  'w-full rounded-[14px] border border-line-strong bg-surface text-[0.9375rem] text-ink placeholder:text-muted transition-colors focus-visible:border-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal/15 disabled:cursor-not-allowed disabled:bg-page disabled:text-muted aria-invalid:border-danger aria-invalid:ring-danger/15'
 
 export function Input({ className, type = 'text', ...props }: ComponentProps<'input'>) {
-  return <input type={type} className={cn(fieldBase, 'h-10 px-3', className)} {...props} />
+  return <input type={type} className={cn(fieldBase, 'h-11 px-3.5', className)} {...props} />
 }
 
 export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
-  return <textarea className={cn(fieldBase, 'min-h-24 resize-y px-3 py-2.5 leading-relaxed', className)} {...props} />
+  return <textarea className={cn(fieldBase, 'min-h-24 resize-y px-3.5 py-3 leading-relaxed', className)} {...props} />
 }
 
 /** Native select: accessible, and opens the phone's own picker on mobile. */
@@ -19,7 +19,7 @@ export function NativeSelect({ className, children, ...props }: ComponentProps<'
       <select
         className={cn(
           fieldBase,
-          'h-10 appearance-none py-0 pr-9 pl-3',
+          'h-11 appearance-none py-0 pr-9 pl-3.5',
           className,
         )}
         {...props}

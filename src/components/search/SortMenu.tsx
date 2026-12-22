@@ -30,7 +30,7 @@ export function SortMenu({ value, onChange, canSortByDistance, variant = 'compac
           <button
             type="button"
             className={cn(
-              'inline-flex h-10 items-center justify-center gap-2 rounded-sm border border-line-strong bg-surface px-3 text-[0.8125rem] font-medium hover:bg-page',
+              'frost inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold hover:bg-white',
               className,
             )}
           >
@@ -41,12 +41,12 @@ export function SortMenu({ value, onChange, canSortByDistance, variant = 'compac
           <button
             type="button"
             className={cn(
-              'inline-flex h-8 items-center gap-2 rounded-xs border border-line-strong bg-surface px-2.5 text-xs font-medium hover:bg-page',
+              'frost inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold hover:bg-white',
               className,
             )}
             aria-label={`Order by: ${SORT_LABELS[value]}`}
           >
-            <ArrowUpDown className="size-3.5 text-muted" aria-hidden />
+            <ArrowUpDown className="size-4" strokeWidth={1.75} aria-hidden />
             {SORT_LABELS[value]}
             <ChevronDown className="size-3.5 text-muted" aria-hidden />
           </button>

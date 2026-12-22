@@ -1,16 +1,16 @@
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { useRef, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import type { PropertyPhoto } from '@/types'
 import { cn } from '@/utils/cn'
 import { PhotoCarousel } from './PhotoCarousel'
 import { Img } from '@/components/ui/img'
 
-function PhotoCredit({ photo, className }: { photo: PropertyPhoto | undefined; className?: string }) {
+export function PhotoCredit({ photo, className }: { photo: PropertyPhoto | undefined; className?: string }) {
   if (!photo?.credit) return null
   const { author, license, licenseUrl, source } = photo.credit
   return (
-    <p className={cn('text-[0.6875rem]', className)}>
+    <p className={cn('text-xs', className)}>
       Photo:{' '}
       <a href={source} target="_blank" rel="noreferrer" className="underline">
         {author}
@@ -90,43 +90,65 @@ function Lightbox({ photos, name, index, onIndexChange, open, onOpenChange, retu
   )
 }
 
-/** Details-page gallery: large carousel, thumbnail strip and a zoom view. */
-export function PropertyGallery({ photos, name, className }: { photos: PropertyPhoto[]; name: string; className?: string }) {
+/**
+ * Details-page gallery: a large swipeable photo, a thumbnail strip on wider screens and a zoom view.
+ * `overlay` sits on top of the photo (the back, share and save buttons on phones).
+ */
+export function PropertyGallery({
+  photos,
+  name,
+  className,
+  overlay,
+}: {
+  photos: PropertyPhoto[]
+  name: string
+  className?: string
+  overlay?: ReactNode
+}) {
   const [index, setIndex] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const zoomButtonRef = useRef<HTMLButtonElement>(null)
 
   return (
     <div className={className}>
-      <PhotoCarousel
-        photos={photos}
-        name={name}
-        quality="full"
-        arrows="always"
-        index={index}
-        onIndexChange={setIndex}
-        onPhotoClick={(i) => {
-          setIndex(i)
-          setZoomed(true)
-        }}
-        eager
-        className="aspect-[3/2] md:rounded-sm"
-      >
-        {photos.length > 0 && (
-          <button
-            type="button"
-            ref={zoomButtonRef}
-            onClick={() => setZoomed(true)}
-            aria-haspopup="dialog"
-            className="absolute right-2.5 bottom-2.5 z-10 inline-flex h-8 items-center gap-1.5 rounded-xs bg-white/95 px-2.5 text-xs font-medium text-ink shadow-card hover:bg-white"
-          >
-            <Expand className="size-3.5" aria-hidden />
-            {photos.length} photos
-          </button>
-        )}
-      </PhotoCarousel>
+      {/* Shares its name with the card that was tapped, so that photo grows into this one. */}
+      <div style={{ viewTransitionName: 'listing-photo' }}>
+        <PhotoCarousel
+          photos={photos}
+          name={name}
+          quality="full"
+          arrows="hover"
+          index={index}
+          onIndexChange={setIndex}
+          onPhotoClick={(i) => {
+            setIndex(i)
+            setZoomed(true)
+          }}
+          eager
+          className="h-[min(58svh,34rem)] min-h-80 lg:h-auto lg:min-h-0 lg:aspect-[3/2] lg:rounded-2xl"
+        >
+          {overlay}
+          <PhotoCredit
+            photo={photos[index]}
+            className="frost-blur absolute bottom-11.5 left-4 z-10 max-w-[calc(100%-9rem)] truncate rounded-full px-3 py-1 text-ink lg:hidden"
+          />
+          {photos.length > 0 && (
+            <button
+              type="button"
+              ref={zoomButtonRef}
+              onClick={() => setZoomed(true)}
+              aria-haspopup="dialog"
+              aria-label={`Photo ${index + 1} of ${photos.length}. Open all photos`}
+              className="frost-blur absolute right-4 bottom-11 z-10 inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[0.8125rem] font-semibold text-ink tabular-nums hover:bg-white/85 lg:bottom-4"
+            >
+              <Expand className="size-3.5" aria-hidden />
+              {index + 1} / {photos.length}
+            </button>
+          )}
+        </PhotoCarousel>
+      </div>
       {photos.length > 1 && (
-        <ul className="scrollbar-none mt-2 hidden gap-2 overflow-x-auto md:flex" aria-label="Choose a photo">
+        <ul className="scrollbar-none mt-3 hidden gap-2.5 overflow-x-auto lg:flex" aria-label="Choose a photo">
           {photos.map((photo, i) => (
             <li key={photo.id} className="shrink-0">
               <button
@@ -135,8 +157,8 @@ export function PropertyGallery({ photos, name, className }: { photos: PropertyP
                 aria-label={`Photo ${i + 1}: ${photo.alt}`}
                 aria-current={i === index}
                 className={cn(
-                  'block h-16 w-24 overflow-hidden rounded-xs border-2 transition-opacity',
-                  i === index ? 'border-navy-800' : 'border-transparent opacity-70 hover:opacity-100',
+                  'block h-16 w-24 overflow-hidden rounded-[14px] border-2 transition-opacity',
+                  i === index ? 'border-charcoal' : 'border-transparent opacity-70 hover:opacity-100',
                 )}
               >
                 <Img src={photo.thumbUrl ?? photo.url} alt="" loading="lazy" className="size-full object-cover" />
@@ -145,8 +167,16 @@ export function PropertyGallery({ photos, name, className }: { photos: PropertyP
           ))}
         </ul>
       )}
-      <PhotoCredit photo={photos[index]} className="mt-1.5 px-4 text-muted md:px-0" />
-      <Lightbox photos={photos} name={name} index={index} onIndexChange={setIndex} open={zoomed} onOpenChange={setZoomed} returnFocusRef={zoomButtonRef} />
+      <PhotoCredit photo={photos[index]} className="mt-1.5 hidden text-muted lg:block" />
+      <Lightbox
+        photos={photos}
+        name={name}
+        index={index}
+        onIndexChange={setIndex}
+        open={zoomed}
+        onOpenChange={setZoomed}
+        returnFocusRef={zoomButtonRef}
+      />
     </div>
   )
 }

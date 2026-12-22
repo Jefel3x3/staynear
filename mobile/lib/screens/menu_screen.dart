@@ -8,6 +8,7 @@ import '../models/enums.dart';
 import '../router/routes.dart';
 import '../state/session.dart';
 import '../theme/colors.dart';
+import '../theme/theme.dart';
 import '../widgets/common.dart';
 import '../widgets/tab_header.dart';
 
@@ -220,7 +221,7 @@ class _WorkspaceSwitch extends StatelessWidget {
                       child: AnimatedDefaultTextStyle(
                         duration: AppMotion.medium,
                         style: TextStyle(
-                          fontFamily: 'DMSans',
+                          fontFamily: AppTheme.fontFamily,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: w == value ? Colors.white : AppColors.ink,

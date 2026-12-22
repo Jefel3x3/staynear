@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app has a light look only, so the launch screen is white in dark mode too. -->
+<!-- The app has a light look only, so the launch screen is fog in dark mode too. -->
 <resources>
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@drawable/launch_background</item>

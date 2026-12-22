@@ -84,7 +84,7 @@ export function PhotoCarousel({
   }
 
   const arrowClass =
-    'absolute top-1/2 z-10 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-card transition-opacity hover:bg-white focus-visible:opacity-100'
+    'frost-blur absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full text-ink transition-opacity hover:bg-white/85 focus-visible:opacity-100'
   const arrowVisibility = arrows === 'hover' ? 'opacity-0 group-hover/carousel:opacity-100' : ''
 
   return (
@@ -128,10 +128,10 @@ export function PhotoCarousel({
 
       {arrows !== 'none' && photos.length > 1 && (
         <>
-          <button type="button" onClick={prev} className={cn(arrowClass, arrowVisibility, 'left-2.5')} aria-label="Previous photo">
+          <button type="button" onClick={prev} className={cn(arrowClass, arrowVisibility, 'left-3')} aria-label="Previous photo">
             <ChevronLeft className="size-4" />
           </button>
-          <button type="button" onClick={next} className={cn(arrowClass, arrowVisibility, 'right-2.5')} aria-label="Next photo">
+          <button type="button" onClick={next} className={cn(arrowClass, arrowVisibility, 'right-3')} aria-label="Next photo">
             <ChevronRight className="size-4" />
           </button>
         </>
@@ -142,7 +142,7 @@ export function PhotoCarousel({
           {photos.slice(0, 6).map((photo, i) => (
             <span
               key={photo.id}
-              className={cn('size-1.5 rounded-full bg-white/60 transition-colors', i === selected % 6 && 'bg-coral-500')}
+              className={cn('size-1.5 rounded-full bg-white/50 transition-colors', i === selected % 6 && 'bg-white')}
             />
           ))}
         </div>

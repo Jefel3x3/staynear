@@ -63,7 +63,7 @@ export function ActiveFilterChips({
           <button
             type="button"
             onClick={() => onChange(chip.remove(filters))}
-            className="inline-flex h-7 items-center gap-1 rounded-full bg-lavender pr-1.5 pl-2.5 text-xs font-medium text-navy-800 hover:bg-lavender-strong"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong bg-white/60 pr-2.5 pl-3.5 text-[0.8125rem] font-semibold text-ink hover:bg-white"
             aria-label={`Remove filter: ${chip.label}`}
           >
             {chip.label}

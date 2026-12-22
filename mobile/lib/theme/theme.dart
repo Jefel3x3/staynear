@@ -6,10 +6,10 @@ import 'colors.dart';
 /// The app-wide theme. Sizes follow the website's type scale (12, 14, 16, 18, 20, 24)
 /// and controls are 48 px tall, the comfortable touch size on phones.
 abstract final class AppTheme {
-  static const fontFamily = 'DMSans';
+  static const fontFamily = 'Urbanist';
 
-  /// DM Sans' alternate letterforms, switched on across the website too.
-  static final _features = [FontFeature.stylisticSet(1)];
+  /// Lining figures, so prices line up the same way as on the website.
+  static final _features = [const FontFeature.liningFigures()];
 
   static const controlHeight = 48.0;
 
@@ -18,7 +18,7 @@ abstract final class AppTheme {
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
     statusBarBrightness: Brightness.light,
-    systemNavigationBarColor: AppColors.surface,
+    systemNavigationBarColor: AppColors.fog,
     systemNavigationBarIconBrightness: Brightness.dark,
   );
 
@@ -40,7 +40,8 @@ abstract final class AppTheme {
 
   static final TextTheme textTheme = TextTheme(
     // Page titles
-    headlineMedium: _t(24, FontWeight.w600, height: 1.25, spacing: -0.3),
+    headlineLarge: _t(28, FontWeight.w700, height: 1.12, spacing: -0.4),
+    headlineMedium: _t(24, FontWeight.w700, height: 1.2, spacing: -0.3),
     headlineSmall: _t(20, FontWeight.w600, height: 1.3, spacing: -0.2),
     // Section and card titles
     titleLarge: _t(18, FontWeight.w600, height: 1.3, spacing: -0.1),
@@ -51,23 +52,23 @@ abstract final class AppTheme {
     bodyMedium: _t(14, FontWeight.w400, height: 1.5),
     bodySmall: _t(12, FontWeight.w400, height: 1.45, color: AppColors.muted),
     // Buttons, tabs, chips
-    labelLarge: _t(15, FontWeight.w500, height: 1.2),
-    labelMedium: _t(14, FontWeight.w500, height: 1.2),
-    labelSmall: _t(12, FontWeight.w500, height: 1.2, spacing: 0.1),
+    labelLarge: _t(15, FontWeight.w600, height: 1.2),
+    labelMedium: _t(14, FontWeight.w600, height: 1.2),
+    labelSmall: _t(12, FontWeight.w600, height: 1.2, spacing: 0.1),
   );
 
   static ThemeData get light {
     const scheme = ColorScheme(
       brightness: Brightness.light,
-      primary: AppColors.coral600,
+      primary: AppColors.charcoal,
       onPrimary: Colors.white,
-      primaryContainer: AppColors.peach,
-      onPrimaryContainer: AppColors.coral800,
-      secondary: AppColors.navy800,
+      primaryContainer: AppColors.fogDeep,
+      onPrimaryContainer: AppColors.ink,
+      secondary: AppColors.charcoal,
       onSecondary: Colors.white,
       secondaryContainer: AppColors.lavender,
-      onSecondaryContainer: AppColors.navy800,
-      tertiary: AppColors.navy700,
+      onSecondaryContainer: AppColors.ink,
+      tertiary: AppColors.available,
       onTertiary: Colors.white,
       error: AppColors.danger,
       onError: Colors.white,
@@ -77,26 +78,27 @@ abstract final class AppTheme {
       onSurface: AppColors.ink,
       onSurfaceVariant: AppColors.muted,
       surfaceContainerLowest: AppColors.surface,
-      surfaceContainerLow: AppColors.page,
-      surfaceContainer: AppColors.page,
-      surfaceContainerHigh: AppColors.page,
-      surfaceContainerHighest: AppColors.line,
+      surfaceContainerLow: AppColors.panelSolid,
+      surfaceContainer: AppColors.fog,
+      surfaceContainerHigh: AppColors.fog,
+      surfaceContainerHighest: AppColors.fogDeep,
       outline: AppColors.lineStrong,
       outlineVariant: AppColors.line,
-      shadow: Color(0xFF141432),
-      scrim: Color(0x66141432),
+      shadow: Color(0xFF28241E),
+      scrim: Color(0x801F2222),
       inverseSurface: AppColors.ink,
       onInverseSurface: Colors.white,
       inversePrimary: AppColors.coral400,
       surfaceTint: Colors.transparent,
     );
 
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm));
+    // Buttons are pills, like the reference.
+    const shape = StadiumBorder();
     const buttonSize = Size(64, controlHeight);
-    const buttonPadding = EdgeInsets.symmetric(horizontal: 20);
+    const buttonPadding = EdgeInsets.symmetric(horizontal: 22);
 
     OutlineInputBorder field(Color color, [double width = 1]) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.sm),
+      borderRadius: BorderRadius.circular(14),
       borderSide: BorderSide(color: color, width: width),
     );
 
@@ -105,8 +107,8 @@ abstract final class AppTheme {
       colorScheme: scheme,
       fontFamily: fontFamily,
       textTheme: textTheme,
-      scaffoldBackgroundColor: AppColors.surface,
-      canvasColor: AppColors.surface,
+      scaffoldBackgroundColor: AppColors.fog,
+      canvasColor: AppColors.fog,
       dividerColor: AppColors.line,
       splashFactory: InkRipple.splashFactory,
       visualDensity: VisualDensity.standard,
@@ -114,7 +116,7 @@ abstract final class AppTheme {
       dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1, space: 1),
       iconTheme: const IconThemeData(color: AppColors.ink, size: 22),
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.fog,
         foregroundColor: AppColors.ink,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -128,9 +130,9 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.coral600,
+          backgroundColor: AppColors.charcoal,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.coral600.withValues(alpha: 0.5),
+          disabledBackgroundColor: AppColors.charcoal.withValues(alpha: 0.5),
           disabledForegroundColor: Colors.white,
           minimumSize: buttonSize,
           padding: buttonPadding,
@@ -141,7 +143,7 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.surface,
+          backgroundColor: const Color(0x99FFFFFF),
           foregroundColor: AppColors.ink,
           minimumSize: buttonSize,
           padding: buttonPadding,
@@ -152,9 +154,9 @@ abstract final class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.coral700,
-          minimumSize: const Size(48, 40),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          foregroundColor: AppColors.ink,
+          minimumSize: const Size(48, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           shape: shape,
           textStyle: textTheme.labelLarge,
         ),
@@ -169,21 +171,21 @@ abstract final class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         hintStyle: textTheme.bodyLarge!.copyWith(color: AppColors.muted),
         labelStyle: textTheme.bodyMedium!.copyWith(color: AppColors.muted),
-        floatingLabelStyle: textTheme.bodyMedium!.copyWith(color: AppColors.navy700),
+        floatingLabelStyle: textTheme.bodyMedium!.copyWith(color: AppColors.charcoal),
         prefixIconColor: AppColors.muted,
         suffixIconColor: AppColors.muted,
         border: field(AppColors.lineStrong),
         enabledBorder: field(AppColors.lineStrong),
-        focusedBorder: field(AppColors.navy700, 1.5),
+        focusedBorder: field(AppColors.charcoal, 1.5),
         errorBorder: field(AppColors.danger),
         focusedErrorBorder: field(AppColors.danger, 1.5),
         disabledBorder: field(AppColors.line),
         errorStyle: textTheme.bodySmall!.copyWith(color: AppColors.danger),
       ),
       textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: AppColors.navy700,
-        selectionColor: AppColors.lavenderStrong,
-        selectionHandleColor: AppColors.navy700,
+        cursorColor: AppColors.charcoal,
+        selectionColor: AppColors.fogDeep,
+        selectionHandleColor: AppColors.charcoal,
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
@@ -191,14 +193,14 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           side: const BorderSide(color: AppColors.line),
         ),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surface,
-        selectedColor: AppColors.navy800,
-        disabledColor: AppColors.page,
+        selectedColor: AppColors.charcoal,
+        disabledColor: AppColors.fog,
         side: const BorderSide(color: AppColors.lineStrong),
         shape: const StadiumBorder(),
         labelStyle: textTheme.labelMedium,
@@ -207,24 +209,24 @@ abstract final class AppTheme {
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.panelSolid,
         surfaceTintColor: Colors.transparent,
-        modalBackgroundColor: AppColors.surface,
+        modalBackgroundColor: AppColors.panelSolid,
         showDragHandle: true,
         dragHandleColor: AppColors.lineStrong,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl))),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.panelSolid,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xxl)),
         titleTextStyle: textTheme.titleLarge,
         contentTextStyle: textTheme.bodyMedium!.copyWith(color: AppColors.inkSoft),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.ink,
+        backgroundColor: AppColors.charcoal,
         contentTextStyle: textTheme.bodyMedium!.copyWith(color: Colors.white),
-        actionTextColor: AppColors.coral400,
+        actionTextColor: Colors.white,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
       ),
@@ -237,28 +239,28 @@ abstract final class AppTheme {
         minVerticalPadding: 12,
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.navy800,
-        linearTrackColor: AppColors.lavender,
+        color: AppColors.charcoal,
+        linearTrackColor: AppColors.fogDeep,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? Colors.white : AppColors.muted,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.navy800 : AppColors.line,
+          (s) => s.contains(WidgetState.selected) ? AppColors.charcoal : AppColors.line,
         ),
         trackOutlineColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.navy800 : AppColors.lineStrong,
+          (s) => s.contains(WidgetState.selected) ? AppColors.charcoal : AppColors.lineStrong,
         ),
       ),
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.navy800 : null),
+        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.charcoal : null),
         side: const BorderSide(color: AppColors.lineStrong, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xs)),
       ),
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.navy800 : AppColors.lineStrong,
+          (s) => s.contains(WidgetState.selected) ? AppColors.charcoal : AppColors.lineStrong,
         ),
       ),
       // Page transitions stay Flutter's defaults: Android's own (with predictive back)

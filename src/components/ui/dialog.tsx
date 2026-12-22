@@ -35,7 +35,7 @@ function Overlay({ className, ...props }: ComponentProps<typeof DialogPrimitive.
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        'fixed inset-0 z-50 bg-ink/45 duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
+        'fixed inset-0 z-50 bg-charcoal-strong/50 duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
         className,
       )}
       {...props}
@@ -60,8 +60,8 @@ export function DialogContent({ className, title, description, eyebrow, hideTitl
       <Overlay />
       <DialogPrimitive.Content
         className={cn(
-          'fixed z-50 flex max-h-[92dvh] w-full flex-col bg-surface shadow-raised focus:outline-none',
-          'inset-x-0 bottom-0 rounded-t-lg sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-md',
+          'fixed z-50 flex max-h-[92dvh] w-full flex-col overflow-hidden bg-panel-solid shadow-raised focus:outline-none',
+          'inset-x-0 bottom-0 rounded-t-[28px] sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[28px]',
           'duration-300 ease-panel sm:duration-200 sm:ease-smooth',
           'data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom-8 sm:data-[state=open]:slide-in-from-bottom-2 sm:data-[state=open]:zoom-in-[0.97] data-[state=open]:fade-in-0',
           'data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom-8 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=closed]:zoom-out-[0.97] data-[state=closed]:fade-out-0',
@@ -70,22 +70,25 @@ export function DialogContent({ className, title, description, eyebrow, hideTitl
         {...props}
         {...focus}
       >
-        <div className={cn('flex items-start gap-4 border-b border-line px-5 py-4', hideTitle && 'sr-only')}>
+        <div className={cn('flex items-start gap-4 px-5 pt-5 pb-3 sm:px-6', hideTitle && 'sr-only')}>
           <div className="min-w-0 flex-1">
-            {eyebrow && <div className="mb-1 text-sm text-coral-700">{eyebrow}</div>}
-            <DialogPrimitive.Title className="text-lg font-semibold text-ink">{title}</DialogPrimitive.Title>
+            {eyebrow && <div className="mb-1 text-sm text-muted">{eyebrow}</div>}
+            <DialogPrimitive.Title className="text-xl font-semibold tracking-tight text-ink">{title}</DialogPrimitive.Title>
             {description ? (
               <DialogPrimitive.Description className="mt-1 text-sm text-muted">{description}</DialogPrimitive.Description>
             ) : (
               <DialogPrimitive.Description className="sr-only">{typeof title === 'string' ? title : 'Dialog'}</DialogPrimitive.Description>
             )}
           </div>
-          <DialogPrimitive.Close className="-mr-1 rounded-sm p-1 text-ink hover:bg-page" aria-label="Close">
+          <DialogPrimitive.Close
+            className="-mt-1 -mr-1 grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-ink hover:bg-fog"
+            aria-label="Close"
+          >
             <X className="size-5" />
           </DialogPrimitive.Close>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-3 pb-safe">{footer}</div>}
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-1 pb-4 sm:px-6">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-3 pb-safe sm:px-6">{footer}</div>}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )
@@ -107,10 +110,10 @@ export function SheetContent({ className, title, side = 'right', hideHeader, foo
       <DialogPrimitive.Content
         aria-describedby={undefined}
         className={cn(
-          'fixed z-50 flex flex-col bg-surface shadow-raised ease-panel focus:outline-none data-[state=open]:animate-in data-[state=open]:duration-300 data-[state=closed]:animate-out data-[state=closed]:duration-200',
+          'fixed z-50 flex flex-col bg-panel-solid shadow-raised ease-panel focus:outline-none data-[state=open]:animate-in data-[state=open]:duration-300 data-[state=closed]:animate-out data-[state=closed]:duration-200',
           side === 'right' && 'inset-y-0 right-0 w-[min(24rem,92vw)] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
           side === 'left' && 'inset-y-0 left-0 w-[min(24rem,92vw)] data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left',
-          side === 'bottom' && 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-lg data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
+          side === 'bottom' && 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-[28px] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
           className,
         )}
         {...props}
@@ -118,7 +121,10 @@ export function SheetContent({ className, title, side = 'right', hideHeader, foo
       >
         <div className={cn('flex items-center justify-between border-b border-line px-5 py-4', hideHeader && 'sr-only')}>
           <DialogPrimitive.Title className="text-base font-semibold">{title}</DialogPrimitive.Title>
-          <DialogPrimitive.Close className="-mr-1 rounded-sm p-1 hover:bg-page" aria-label="Close">
+          <DialogPrimitive.Close
+            className="-my-1 -mr-1 grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-ink hover:bg-fog"
+            aria-label="Close"
+          >
             <X className="size-5" />
           </DialogPrimitive.Close>
         </div>

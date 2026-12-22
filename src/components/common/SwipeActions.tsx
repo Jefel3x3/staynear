@@ -18,6 +18,8 @@ interface SwipeActionsProps {
   end?: SwipeAction
   children: ReactNode
   className?: string
+  /** Classes for the sliding layer, e.g. its background and corners. Defaults to white. */
+  contentClassName?: string
 }
 
 /**
@@ -25,7 +27,7 @@ interface SwipeActionsProps {
  * Favorites, swipe right for the main action. The actions are real buttons, so
  * keyboard and screen-reader users reach them by Tab; focusing one slides it into view.
  */
-export function SwipeActions({ start, end, children, className }: SwipeActionsProps) {
+export function SwipeActions({ start, end, children, className, contentClassName = 'bg-surface' }: SwipeActionsProps) {
   const [offset, setOffset] = useState(0)
   const [dragging, setDragging] = useState(false)
   const drag = useRef<{ x: number; y: number; base: number; locked: 'x' | 'y' | null } | null>(null)
@@ -97,7 +99,7 @@ export function SwipeActions({ start, end, children, className }: SwipeActionsPr
         </button>
       )}
       <div
-        className={cn('relative bg-surface touch-pan-y', !dragging && 'transition-transform duration-200 ease-out')}
+        className={cn('relative touch-pan-y', contentClassName, !dragging && 'transition-transform duration-200 ease-out')}
         style={{ transform: `translateX(${offset}px)` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

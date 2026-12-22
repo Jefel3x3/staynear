@@ -10,14 +10,14 @@ import 'dart:ui' as ui;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _navy = ui.Color(0xFF1B1A75);
+const _charcoal = ui.Color(0xFF2F3333);
 
-/// public/favicon.svg with a white pin and a navy house, for the navy tile.
+/// public/favicon.svg with a white pin and a charcoal house, for the charcoal tile.
 const _mark =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
     '<path fill="#fff" d="M16 1.5c-6.4 0-11.5 5-11.5 11.3 0 7.9 9.6 16.4 10.4 17.1.6.5 1.5.5 2.2 0 .8-.7 10.4-9.2 10.4-17.1C27.5 6.5 22.4 1.5 16 1.5Z"/>'
-    '<path fill="#1B1A75" d="M16 7.2 9.6 12.6v6.6c0 .6.4 1 1 1h3.4v-4.4h4v4.4h3.4c.6 0 1-.4 1-1v-6.6L16 7.2Z"/>'
-    '<circle cx="23.5" cy="8.5" r="2.6" fill="#EF5350"/></svg>';
+    '<path fill="#2F3333" d="M16 7.2 9.6 12.6v6.6c0 .6.4 1 1 1h3.4v-4.4h4v4.4h3.4c.6 0 1-.4 1-1v-6.6L16 7.2Z"/>'
+    '<circle cx="23.5" cy="8.5" r="2.6" fill="#2F8F5B"/></svg>';
 
 const _densities = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192};
 
@@ -32,7 +32,7 @@ void main() {
           final s = size.toDouble();
           // Legacy icons keep a 1/24 margin, as Android's own icons do.
           final tile = ui.Rect.fromLTWH(s / 24, s / 24, s * 22 / 24, s * 22 / 24);
-          final paint = ui.Paint()..color = _navy;
+          final paint = ui.Paint()..color = _charcoal;
           if (round) {
             canvas.drawOval(tile, paint);
           } else {

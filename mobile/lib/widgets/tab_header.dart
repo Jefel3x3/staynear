@@ -7,6 +7,7 @@ import '../router/routes.dart';
 import '../state/messages.dart';
 import '../state/session.dart';
 import '../theme/colors.dart';
+import 'common.dart';
 import 'logo.dart';
 
 /// The top bar of each tab's first screen: the logo or a title, then the notification
@@ -33,19 +34,17 @@ class TabHeader extends ConsumerWidget implements PreferredSizeWidget {
     return AppBar(
       automaticallyImplyLeading: false,
       title: title == null ? const Logo() : Text(title!, style: Theme.of(context).textTheme.headlineSmall),
-      shape: const Border(bottom: BorderSide(color: AppColors.line)),
       actions: [
         ...actions,
         if (session.isSignedIn)
-          IconButton(
-            tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
-            icon: Badge(
-              isLabelVisible: unread > 0,
-              smallSize: 9,
-              backgroundColor: AppColors.coral600,
-              child: const Icon(LucideIcons300.bell),
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: FrostIconButton(
+              tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
+              icon: LucideIcons300.bell,
+              badge: unread > 0 ? const AlertDot() : null,
+              onPressed: () => context.push(Routes.notifications),
             ),
-            onPressed: () => context.push(Routes.notifications),
           )
         else if (session.status == SessionStatus.guest && showSignIn)
           TextButton.icon(

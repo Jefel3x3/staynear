@@ -156,8 +156,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.map, builder: (context, state) => const MapScreen()),
       GoRoute(
         path: '/properties/:id',
-        builder: (context, state) =>
-            PropertyScreen(id: state.pathParameters['id']!, openInquiry: state.uri.queryParameters['inquire'] == '1'),
+        builder: (context, state) => PropertyScreen(
+          id: state.pathParameters['id']!,
+          openInquiry: state.uri.queryParameters['inquire'] == '1',
+          previewPhoto: state.extra is String ? state.extra! as String : null,
+        ),
       ),
       GoRoute(
         path: '/chat/:id',

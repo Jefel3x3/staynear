@@ -275,7 +275,7 @@ export function IllustratedMap({ markers, selectedId, highlightedId, onSelect, f
           <Expand className="size-4" />
         </button>
       </div>
-      <p className="pointer-events-none absolute bottom-2 left-2 z-10 rounded-xs bg-white/85 px-1.5 py-0.5 text-[0.625rem] text-muted">
+      <p className="pointer-events-none absolute bottom-2 left-2 z-10 rounded-full bg-white/85 px-2 py-0.5 text-xs text-muted">
         Demo map · street layout is illustrative
       </p>
       {children}

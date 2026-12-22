@@ -74,7 +74,7 @@ export function AppLayout() {
       <SessionSync />
       <a
         href="#main"
-        className="sr-only z-50 rounded-sm bg-navy-800 px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-50 rounded-full bg-charcoal px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
@@ -82,13 +82,13 @@ export function AppLayout() {
       <Header />
       <MobileHeader />
       <AnnouncementBar />
-      <main id="main" className={cn('flex flex-1 flex-col', handle.fullHeight && 'min-h-0', !handle.hideTabBar && 'pb-16 md:pb-0')}>
+      <main id="main" className={cn('flex flex-1 flex-col', handle.fullHeight && 'min-h-0', !handle.hideTabBar && 'pb-24 md:pb-0')}>
         <Suspense fallback={<LoadingState className="flex-1" />}>
           <Outlet />
         </Suspense>
       </main>
       {!handle.hideFooter && (
-        <div className={cn(handle.hideTabBar ? 'hidden md:block' : 'mb-16 md:mb-0')}>
+        <div className={cn(handle.hideTabBar ? 'hidden md:block' : 'mb-24 md:mb-0')}>
           <Footer />
         </div>
       )}

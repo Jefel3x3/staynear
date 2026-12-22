@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- StayNear navy 800 and white, as in lib/theme/colors.dart -->
-    <color name="brand_navy">#1B1A75</color>
-    <color name="splash_background">#FFFFFF</color>
+    <!-- StayNear charcoal and fog, as in lib/theme/colors.dart -->
+    <color name="brand_charcoal">#2F3333</color>
+    <color name="splash_background">#ECEAE6</color>
 </resources>

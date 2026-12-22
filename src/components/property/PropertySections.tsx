@@ -16,8 +16,8 @@ import {
   VISITORS_POLICIES,
 } from '@/constants/property'
 import { allAmenities, fullAddress, isRoomOpen, openSlots, propertyTypeLabel, startingPrice } from '@/features/properties/selectors'
-import { useAsync } from '@/hooks/useAsync'
-import { services } from '@/services'
+import type { AsyncResult } from '@/hooks/useAsync'
+import { averageRating, type PropertyReviews } from '@/features/properties/reviews'
 import type { Property, PublicOwner, Room, RoomStatus } from '@/types'
 import { cn } from '@/utils/cn'
 import { formatDate, formatPeso, formatPesoCompact, pluralize } from '@/utils/format'
@@ -25,8 +25,12 @@ import { AMENITY_ICONS } from './icons'
 
 export function Section({ title, children, className, id }: { title: string; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={cn('border-t border-line py-6 first:border-t-0 first:pt-0', className)} aria-labelledby={id ? `${id}-title` : undefined}>
-      <h2 id={id ? `${id}-title` : undefined} className="mb-4 text-lg font-semibold tracking-tight text-ink">
+    <section
+      id={id}
+      className={cn('frost scroll-mt-24 rounded-[24px] p-5 md:p-6', className)}
+      aria-labelledby={id ? `${id}-title` : undefined}
+    >
+      <h2 id={id ? `${id}-title` : undefined} className="mb-4 text-xl font-semibold tracking-tight text-ink">
         {title}
       </h2>
       {children}
@@ -51,9 +55,9 @@ export function DetailsTable({ property }: { property: Property }) {
     ['Open now', openSlots(property) > 0 ? pluralize(openSlots(property), 'slot') : 'Full'],
   ]
   return (
-    <dl className="grid overflow-hidden rounded-sm border border-line sm:grid-cols-2">
+    <dl className="grid gap-x-8 sm:grid-cols-2">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex justify-between gap-4 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0 sm:odd:border-r">
+        <div key={label} className="flex justify-between gap-4 border-b border-line py-2.5 text-sm last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0">
           <dt className="text-muted">{label}</dt>
           <dd className="text-right font-medium text-ink">{value}</dd>
         </div>
@@ -75,7 +79,7 @@ function RoomRow({ room, onInquire }: { room: Room; onInquire?: (roomId: string)
   const open = isRoomOpen(room)
   const status = open ? 'available' : room.status === 'available' ? 'full' : room.status
   return (
-    <li className="flex flex-col gap-3 rounded-sm border border-line p-4 sm:flex-row sm:items-center">
+    <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-medium text-ink">{room.name}</h3>
@@ -94,7 +98,7 @@ function RoomRow({ room, onInquire }: { room: Room; onInquire?: (roomId: string)
           <span className="ml-0.5 text-xs text-muted">/mo{room.type === 'bedspace' || room.type === 'shared' ? ' per person' : ''}</span>
         </p>
         {onInquire && open && (
-          <Button size="sm" variant="soft" onClick={() => onInquire(room.id)}>
+          <Button size="sm" variant="outline" onClick={() => onInquire(room.id)}>
             Inquire about this room
           </Button>
         )}
@@ -106,7 +110,7 @@ function RoomRow({ room, onInquire }: { room: Room; onInquire?: (roomId: string)
 export function RoomsSection({ property, onInquire }: { property: Property; onInquire?: (roomId: string) => void }) {
   if (property.rooms.length === 0) return <p className="text-sm text-muted">The owner hasn’t added rooms yet.</p>
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="divide-y divide-line">
       {property.rooms.map((room) => (
         <RoomRow key={room.id} room={room} onInquire={onInquire} />
       ))}
@@ -126,7 +130,7 @@ export function AmenitiesGrid({ property }: { property: Property }) {
         const Icon = AMENITY_ICONS[amenity]
         return (
           <li key={amenity} className="flex items-center gap-2.5 text-sm text-ink">
-            <Icon className="size-5 shrink-0 text-navy-700" strokeWidth={1.6} aria-hidden />
+            <Icon className="size-5 shrink-0 text-charcoal" strokeWidth={1.6} aria-hidden />
             <span>
               {labelOf(AMENITIES, amenity)}
               {partial.has(amenity) && <span className="block text-xs text-muted">Some rooms</span>}
@@ -151,7 +155,7 @@ export function HouseRules({ property }: { property: Property }) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item.label} className="flex items-center gap-2.5 text-sm">
-            <item.icon className="size-5 shrink-0 text-navy-700" strokeWidth={1.6} aria-hidden />
+            <item.icon className="size-5 shrink-0 text-charcoal" strokeWidth={1.6} aria-hidden />
             {item.label}
           </li>
         ))}
@@ -169,7 +173,7 @@ export function HouseRules({ property }: { property: Property }) {
 
 export function Description({ property }: { property: Property }) {
   return (
-    <div className="space-y-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+    <div className="max-w-[68ch] space-y-3 text-base leading-relaxed text-pretty text-ink-soft">
       {property.description.split(/\n{2,}/).map((paragraph) => (
         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
       ))}
@@ -184,7 +188,7 @@ export function LocationSection({ property }: { property: Property }) {
   return (
     <>
       <p className="flex items-start gap-2 text-sm text-ink">
-        <MapPin className="mt-0.5 size-4 shrink-0 text-navy-700" aria-hidden />
+        <MapPin className="mt-0.5 size-4 shrink-0 text-charcoal" aria-hidden />
         {fullAddress(property)}
       </p>
       {location.landmark && <p className="mt-1 pl-6 text-sm text-muted">{location.landmark}</p>}
@@ -198,7 +202,7 @@ export function LocationSection({ property }: { property: Property }) {
           },
         ]}
         selectedId={property.id}
-        className="mt-4 h-64 rounded-sm border border-line md:h-80"
+        className="mt-4 h-64 overflow-hidden rounded-[18px] border border-line md:h-80"
       />
     </>
   )
@@ -225,7 +229,7 @@ export function OwnerSummary({ owner }: { owner: PublicOwner | null | undefined 
       <div className="min-w-0">
         <p className="flex items-center gap-1.5 font-medium text-ink">
           <span className="truncate">{owner.fullName}</span>
-          {owner.verified && <BadgeCheck className="size-4 shrink-0 text-navy-700" aria-label="Verified owner" />}
+          {owner.verified && <BadgeCheck className="size-4 shrink-0 text-charcoal" aria-label="Verified owner" />}
         </p>
         <p className="text-xs text-muted">
           {owner.verified ? 'Verified owner' : 'Owner'} · On StayNear since {formatDate(owner.memberSince)}
@@ -242,24 +246,20 @@ function Stars({ rating }: { rating: number }) {
   return (
     <span className="inline-flex" aria-label={`${rating} out of 5`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <Star key={i} className={cn('size-3.5', i < rating ? 'fill-coral-500 text-coral-500' : 'text-line-strong')} aria-hidden />
+        <Star key={i} className={cn('size-3.5', i < rating ? 'fill-charcoal text-charcoal' : 'text-line-strong')} aria-hidden />
       ))}
     </span>
   )
 }
 
-export function ReviewsSection({ propertyId }: { propertyId: string }) {
-  const { state, reload } = useAsync(async () => {
-    const reviews = await services.reviews.listForProperty(propertyId)
-    const names = await services.users.getDisplayNames([...new Set(reviews.map((r) => r.authorId))])
-    return { reviews, names }
-  }, [propertyId])
+export function ReviewsSection({ result }: { result: AsyncResult<PropertyReviews> }) {
+  const { state, reload } = result
 
   if (state.status === 'error' && !state.data) {
     return (
       <p className="text-sm text-muted">
         Reviews didn’t load.{' '}
-        <button type="button" onClick={reload} className="font-medium text-coral-700 hover:underline">
+        <button type="button" onClick={reload} className="font-semibold text-ink underline underline-offset-2">
           Try again
         </button>
       </p>
@@ -269,7 +269,7 @@ export function ReviewsSection({ propertyId }: { propertyId: string }) {
 
   const { reviews, names } = state.data
   if (reviews.length === 0) return <p className="text-sm text-muted">No reviews yet.</p>
-  const average = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+  const average = averageRating(reviews) ?? 0
 
   return (
     <>
@@ -278,9 +278,9 @@ export function ReviewsSection({ propertyId }: { propertyId: string }) {
         <Stars rating={Math.round(average)} />
         <span className="text-muted">from {pluralize(reviews.length, 'review')}</span>
       </p>
-      <ul className="flex flex-col gap-4">
+      <ul className="divide-y divide-line">
         {reviews.map((review) => (
-          <li key={review.id} className="rounded-sm border border-line p-4">
+          <li key={review.id} className="py-4 first:pt-0 last:pb-0">
             <div className="flex items-center gap-2.5">
               <Avatar name={names[review.authorId] ?? 'Renter'} size={32} />
               <div>

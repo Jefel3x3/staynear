@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T06:43:45+00:00",
+  "title": "Design System: StayNear",
+  "extensions": {
+    "colorMeta": {
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "purpose": "Page ground",
+        "tonalRamp": [
+          "#262523",
+          "#3B3936",
+          "#55524E",
+          "#77736D",
+          "#9E9A93",
+          "#C3BEB6",
+          "#D9D5CE",
+          "#ECEAE6"
+        ]
+      },
+      "fog-deep": {
+        "role": "neutral",
+        "displayName": "Fog Deep",
+        "purpose": "Behind photos"
+      },
+      "panel-solid": {
+        "role": "neutral",
+        "displayName": "Panel Solid",
+        "purpose": "Sheets and dialogs"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "purpose": "Fields and chips"
+      },
+      "charcoal": {
+        "role": "primary",
+        "displayName": "Charcoal",
+        "purpose": "Ink and action",
+        "tonalRamp": [
+          "#151818",
+          "#1F2222",
+          "#2F3333",
+          "#474C4C",
+          "#6B7070",
+          "#969A9A",
+          "#C4C7C7",
+          "#ECEDED"
+        ]
+      },
+      "charcoal-strong": {
+        "role": "primary",
+        "displayName": "Charcoal Strong",
+        "purpose": "Hover and press"
+      },
+      "charcoal-soft": {
+        "role": "primary",
+        "displayName": "Charcoal Soft",
+        "purpose": "Secondary dark fill"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "purpose": "Text"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "purpose": "Supporting text"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "purpose": "Secondary text, 5.5:1 on fog"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "purpose": "Dividers"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "purpose": "Outlined controls"
+      },
+      "available": {
+        "role": "signal",
+        "displayName": "Available",
+        "purpose": "Free-now dot",
+        "tonalRamp": [
+          "#0F2E1D",
+          "#17452C",
+          "#1F5E3C",
+          "#2F8F5B",
+          "#4FA977",
+          "#7FC39D",
+          "#B5DDC6",
+          "#E1EFE5"
+        ]
+      },
+      "alert": {
+        "role": "signal",
+        "displayName": "Alert",
+        "purpose": "Unread dot only",
+        "tonalRamp": [
+          "#3D0F0E",
+          "#6B1A18",
+          "#A12523",
+          "#EF5350",
+          "#F37B78",
+          "#F7A5A3",
+          "#FBCFCD",
+          "#FDECEB"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "purpose": "Success badges"
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "purpose": "Errors"
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "purpose": "Warnings"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Listing name on the details page (28px phones, 36px wide)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Screen titles (32px web, 24px app)."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Listing name on a photo card."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and dialog headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and form text, measure up to 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, button text, fact names."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Facts line under a title; smallest informational text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(40 36 30 / 0.05), 0 8px 24px rgb(40 36 30 / 0.07)",
+        "purpose": "Frosted panels and soft buttons."
+      },
+      {
+        "name": "raised",
+        "value": "0 4px 12px rgb(40 36 30 / 0.08), 0 18px 40px rgb(40 36 30 / 0.12)",
+        "purpose": "Floating bars, menus, tab bar."
+      },
+      {
+        "name": "bar",
+        "value": "0 -1px 0 rgb(40 36 30 / 0.05), 0 -8px 24px rgb(40 36 30 / 0.06)",
+        "purpose": "Fixed bottom bars."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-smooth",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Things settling into place; 220ms for the photo transition."
+      },
+      {
+        "name": "ease-panel",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Panels and sheets that slide."
+      },
+      {
+        "name": "duration-medium",
+        "value": "220ms",
+        "purpose": "Standard transition length (AppMotion.medium in the app)."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) over 150ms",
+        "purpose": "Button press."
+      }
+    ],
+    "materials": [
+      {
+        "name": "frost",
+        "value": "background rgb(255 255 255 / 0.72); border 1px solid rgb(255 255 255 / 0.85)",
+        "purpose": "Panels without blur."
+      },
+      {
+        "name": "frost-blur",
+        "value": "background rgb(255 255 255 / 0.62); border rgb(255 255 255 / 0.7); backdrop-filter blur(14px) saturate(1.2)",
+        "purpose": "Small controls over photos and sticky bars only."
+      },
+      {
+        "name": "photo-scrim",
+        "value": "linear-gradient(to top, rgb(18 18 16 / 0.9) 0%, rgb(18 18 16 / 0.74) 45%, rgb(18 18 16 / 0.4) 72%, rgb(18 18 16 / 0) 100%)",
+        "purpose": "Under white text on photos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "416px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Charcoal pill for a main action that does not move the renter forward a step.",
+      "html": "<button class=\"ds-btn\">Apply filters</button>",
+      "css": ".ds-btn { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; height: 44px; padding: 0 20px; border: none; border-radius: 9999px; background: #2F3333; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), scale 150ms; } .ds-btn:hover { background: #1F2222; } .ds-btn:active { scale: 0.97; } .ds-btn:focus-visible { outline: 2px solid #2F3333; outline-offset: 2px; }"
+    },
+    {
+      "name": "Arrow Button",
+      "kind": "button",
+      "refersTo": "button-arrow",
+      "description": "The one forward action on a screen, such as Send inquiry.",
+      "html": "<button class=\"ds-arrow\"><span>Send inquiry</span><span class=\"ds-arrow-chip\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button>",
+      "css": ".ds-arrow { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 200px; height: 52px; padding: 0 6px 0 24px; border: none; border-radius: 9999px; background: #2F3333; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 150ms, scale 150ms; } .ds-arrow:hover { background: #1F2222; } .ds-arrow:active { scale: 0.97; } .ds-arrow-chip { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: #fff; color: #2F3333; } .ds-arrow:focus-visible { outline: 2px solid #2F3333; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Tools such as Sort and room actions.",
+      "html": "<button class=\"ds-outline\">Recommended</button>",
+      "css": ".ds-outline { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; height: 44px; padding: 0 20px; border: 1px solid #CFCAC2; border-radius: 9999px; background: rgb(255 255 255 / 0.6); color: #1F2222; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-outline:hover { background: #fff; border-color: rgb(95 91 86 / 0.5); } .ds-outline:active { scale: 0.97; } .ds-outline:focus-visible { outline: 2px solid #2F3333; outline-offset: 2px; }"
+    },
+    {
+      "name": "Type Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Place-type filter row; selected chip is charcoal.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Boarding houses</button><button class=\"ds-chip\" aria-pressed=\"false\">Dormitories</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / 0.85); border-radius: 9999px; background: #fff; color: #1F2222; font-size: 15px; font-weight: 600; cursor: pointer; } .ds-chip:hover { background: #F7F6F3; } .ds-chip[aria-pressed='true'] { background: #2F3333; color: #fff; border-color: #2F3333; } .ds-chip:focus-visible { outline: 2px solid #2F3333; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with 14px corners and a charcoal focus ring.",
+      "html": "<label class=\"ds-field\"><span>Message to the owner</span><input placeholder=\"Hi! Is the room still free?\"></label>",
+      "css": ".ds-field { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #1F2222; } .ds-field input { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; height: 44px; padding: 0 14px; border: 1px solid #CFCAC2; border-radius: 14px; background: #fff; color: #1F2222; font-size: 15px; } .ds-field input::placeholder { color: #5F5B56; } .ds-field input:focus-visible { outline: none; border-color: #2F3333; box-shadow: 0 0 0 3px rgb(47 51 51 / 0.15); }"
+    },
+    {
+      "name": "Photo Card",
+      "kind": "card",
+      "refersTo": "photo-card",
+      "description": "The listing card: 4:5 photo, pills, heart, facts on a scrim, arrow button.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-top\"><span class=\"ds-pill\"><i class=\"ds-dot\"></i>3 rooms open</span><button class=\"ds-heart\" aria-label=\"Save\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg></button></div><div class=\"ds-card-body\"><p class=\"ds-card-loc\">Krus na Ligas, Quezon City</p><h3>Krus na Ligas Student Dorm</h3><p class=\"ds-card-price\">from <b>₱5,500</b> /month</p><button class=\"ds-arrow\"><span>Send inquiry</span><span class=\"ds-arrow-chip\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button></div></article>",
+      "css": ".ds-card { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; position: relative; width: 320px; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: linear-gradient(160deg, #9DB4C8, #6F6A60); } .ds-card-top { display: flex; justify-content: space-between; padding: 16px; } .ds-pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 9999px; background: rgb(255 255 255 / 0.85); color: #1F2222; font-size: 14px; font-weight: 600; } .ds-dot { width: 8px; height: 8px; border-radius: 9999px; background: #2F8F5B; } .ds-heart { display: grid; place-items: center; width: 44px; height: 44px; border: none; border-radius: 9999px; background: rgb(255 255 255 / 0.85); color: #1F2222; cursor: pointer; } .ds-heart:hover { background: #fff; } .ds-card-body { padding: 16px; background-image: linear-gradient(to top, rgb(18 18 16 / 0.9) 0%, rgb(18 18 16 / 0.74) 45%, rgb(18 18 16 / 0.4) 72%, rgb(18 18 16 / 0) 100%); } .ds-card-body h3 { margin: 4px 0; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; } .ds-card-loc, .ds-card-price { margin: 0 0 8px; font-size: 14px; } .ds-card-price b { font-size: 20px; } .ds-arrow { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; display: flex; width: 100%; align-items: center; justify-content: space-between; height: 52px; padding: 0 6px 0 24px; border: none; border-radius: 9999px; background: #2F3333; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; } .ds-arrow-chip { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: #fff; color: #2F3333; } .ds-arrow:focus-visible, .ds-heart:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Frosted Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Listing section panel: translucent white, hairline edge, no blur.",
+      "html": "<section class=\"ds-panel\"><h2>About this place</h2><p>A quiet dorm five minutes from campus, with study tables on every floor.</p></section>",
+      "css": ".ds-panel { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; max-width: 360px; padding: 20px; border-radius: 24px; background: rgb(255 255 255 / 0.72); border: 1px solid rgb(255 255 255 / 0.85); box-shadow: 0 1px 2px rgb(40 36 30 / 0.05), 0 8px 24px rgb(40 36 30 / 0.07); color: #1F2222; } .ds-panel h2 { margin: 0 0 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; } .ds-panel p { margin: 0; font-size: 16px; line-height: 1.5; }"
+    },
+    {
+      "name": "Fact Tile",
+      "kind": "custom",
+      "refersTo": "fact-tile",
+      "description": "Icon above a muted label and a value.",
+      "html": "<div class=\"ds-tile\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/></svg><span>Floor area</span><b>24 m²</b></div>",
+      "css": ".ds-tile { font-family: 'Urbanist Variable', Urbanist, ui-sans-serif, sans-serif; display: grid; gap: 4px; width: 140px; padding: 14px; border-radius: 18px; background: rgb(255 255 255 / 0.72); border: 1px solid rgb(255 255 255 / 0.85); color: #1F2222; } .ds-tile span { font-size: 13px; font-weight: 500; color: #5F5B56; } .ds-tile b { font-size: 15px; font-weight: 600; }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Floating charcoal capsule; active tab in a white circle; red unread dot.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></a><a class=\"ds-tab\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg></a><a class=\"ds-tab ds-unread\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg></a></nav>",
+      "css": ".ds-tabs { display: flex; justify-content: space-around; align-items: center; width: 340px; height: 64px; border-radius: 9999px; background: #2F3333; box-shadow: 0 4px 12px rgb(40 36 30 / 0.08), 0 18px 40px rgb(40 36 30 / 0.12); } .ds-tab { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 9999px; color: #fff; } .ds-tab:hover { background: rgb(255 255 255 / 0.08); } .ds-tab[aria-current='page'] { background: #fff; color: #2F3333; } .ds-unread::after { content: ''; position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 9999px; background: #EF5350; } .ds-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open House",
+    "overview": "**Creative North Star: \"The Open House\"**\n\nStayNear should feel like being shown around a place by someone calm and honest. The photo is the first thing you see and the biggest thing on the screen, because a renter judges a room with their eyes before anything else. The facts follow on frosted warm-grey panels: what is free, what it costs each month, who owns it, what the rules are. Charcoal does the acting. Every main action is a charcoal pill, so the next step is always easy to find.\n\nThe world is warm fog rather than white: a pale grey-beige ground (#ECEAE6), translucent white panels with a white hairline edge, and dark charcoal ink. Colour comes from the photos, not from the interface. The only other colours are a green dot that means \"free now\" and a red dot that means \"something new for you\".\n\nIt deliberately rejects the old navy-and-coral listing portal and the dense classified-ads grid. Cards are large and few per screen. Text is never small or faint: secondary text stays at 5.5:1 on fog, and text on photos sits on a dark scrim. The website and the app share one design, on Android and iPhone alike.",
+    "keyCharacteristics": [
+      "Big real photos (4:5 cards, about half the screen on a listing) with credit shown.",
+      "Fog ground, frosted panels, charcoal pills.",
+      "One typeface (Urbanist) with lining figures for prices.",
+      "Generous rounding: 28 on photo cards, 24 on panels, 18 on tiles, full on pills.",
+      "Real blur only where it earns its cost; everything else is a cheap translucent fill.",
+      "Short, settling motion (220ms ease-out), and none when the person asks for reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Photos Bring the Colour Rule",
+        "body": "The interface stays fog, white and charcoal. If a screen needs a colour to look alive, it needs a better photo, not a tinted panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Red Dot Rule",
+        "body": "Alert red appears only as the small unread dot. It is never a button, a price, a heading or a border.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Floor Rule",
+        "body": "No text below 12px, and nothing smaller than 13px carries information a renter needs to decide. Secondary text uses Muted, never a lighter grey.",
+        "section": "typography"
+      },
+      {
+        "name": "The Blur Has to Earn It Rule",
+        "body": "Real backdrop blur (14px) is only used on small surfaces that float over photos or scrolling content: the icon buttons and pills on photos, the web tab bar and the sticky action bars. Every other \"frosted\" panel is a translucent white fill (white at 72% with a white 85% hairline) with no blur, because blur is slow on budget phones. The app's tab bar is solid charcoal for the same reason.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Scrim Rule",
+        "body": "White text on a photo always sits on the dark bottom scrim (from 90% to 0% of rgb(18 18 16) over the lower 72% of the card), so it stays above 4.5:1 whatever the photo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do lead every listing with its real photo, and keep the photo credit visible.",
+      "Do use Fog (#ECEAE6) as the page ground and frosted white panels (white 72%, white 85% hairline) for content.",
+      "Do make the one forward action an arrow button in Charcoal (#2F3333); everything else is soft, outline or link.",
+      "Do show availability with the green dot (#2F8F5B) and a plain sentence (\"3 rooms open\").",
+      "Do put white text on photos only over the scrim.",
+      "Do keep touch targets at 44px (web) and 48dp (app), and secondary text in Muted (#5F5B56).",
+      "Do keep motion at 220ms ease-out (cubic-bezier(0.22, 1, 0.36, 1)) and turn it off under reduced motion.",
+      "Do show prices as ₱ per month with lining figures."
+    ],
+    "donts": [
+      "Don't bring back navy or coral as brand colours; red is only the unread dot.",
+      "Don't add backdrop blur to panels, cards or long lists; use the translucent fill.",
+      "Don't put a panel inside a panel; use dividers.",
+      "Don't use text smaller than 12px, or grey lighter than Muted for text.",
+      "Don't add sideways card carousels to the results; sideways swipes already mean inquire and save.",
+      "Don't suggest that payments go through StayNear; costs are always shown as paid to the owner."
+    ]
+  }
+}

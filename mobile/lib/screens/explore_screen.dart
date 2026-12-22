@@ -1,6 +1,7 @@
 /// Search: the first tab. Mirrors the phone layout of `ExplorePage` on the website:
-/// search field, Filters / Sort / Map view, active filter chips, then the results as a
-/// compact list (swipe to inquire or save) or as large cards.
+/// where you're searching, the search field with its filter button, "Places for rent"
+/// with Map view, type chips, then the results as large photo cards (swipe to inquire
+/// or save) or a compact list.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -39,7 +40,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   bool _loadingMore = false;
   String? _error;
   int _request = 0;
-  bool _cards = false;
+  bool _cards = true;
 
   @override
   void initState() {
@@ -107,7 +108,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         actions: [
           IconButton(
             tooltip: _cards ? 'Show compact list' : 'Show large cards',
-            icon: Icon(_cards ? LucideIcons.list : LucideIcons.layoutGrid, size: 22),
+            icon: Icon(_cards ? LucideIcons.rows3 : LucideIcons.galleryVertical, size: 22),
             onPressed: () => setState(() => _cards = !_cards),
           ),
         ],
@@ -120,17 +121,34 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             SliverToBoxAdapter(child: _controls(query, filterCount)),
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    items == null && _error == null
-                        ? 'Searching…'
-                        : _total == 0
-                        ? 'No places found'
-                        : '${pluralize(_total, 'place')} found',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.muted),
-                  ),
+                padding: const EdgeInsets.fromLTRB(16, 4, 8, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              items == null && _error == null
+                                  ? 'Searching…'
+                                  : _total == 0
+                                  ? 'No places found'
+                                  : '${pluralize(_total, 'place')} found',
+                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.muted),
+                            ),
+                            if (items != null && items.isNotEmpty)
+                              const Text(
+                                'Swipe a place right to inquire, left to save.',
+                                style: TextStyle(fontSize: 12, color: AppColors.muted),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    _SortButton(query: query),
+                  ],
                 ),
               ),
             ),
@@ -143,7 +161,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     children: [
                       Text(
                         'Showing ${items.length} of $_total',
-                        style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                        style: const TextStyle(fontSize: 13, color: AppColors.muted),
                       ),
                       const SizedBox(height: 8),
                       OutlinedButton(
@@ -165,86 +183,145 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     );
   }
 
+  String _searchingLabel(PropertyFilters f) {
+    if (f.near != null) return '${f.near!.label} · ${f.near!.radiusKm} km';
+    if (f.query.trim().isNotEmpty) return '“${f.query.trim()}”';
+    if (f.city != null) return f.city!;
+    if (f.province != null) return f.province!;
+    return 'All of the Philippines';
+  }
+
   Widget _controls(SearchQuery query, int filterCount) {
     final chips = activeFilterChips(query.filters);
     final notifier = ref.read(searchQueryProvider.notifier);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(bottom: BorderSide(color: AppColors.line)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ValueListenableBuilder(
-            valueListenable: _search,
-            builder: (context, value, _) => TextField(
-              controller: _search,
-              textInputAction: TextInputAction.search,
-              onSubmitted: notifier.setText,
-              decoration: InputDecoration(
-                hintText: 'City, barangay or school',
-                prefixIcon: const Icon(LucideIcons.search, size: 18),
-                suffixIcon: value.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'Clear search',
-                        icon: const Icon(LucideIcons.x, size: 18),
-                        onPressed: () {
-                          _search.clear();
-                          notifier.setText('');
-                        },
-                      ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _ControlButton(
-                  icon: LucideIcons.slidersHorizontal,
-                  label: 'Filters',
-                  badge: filterCount,
-                  onPressed: _openFilters,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(child: _SortButton(query: query)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _ControlButton(
-                  icon: LucideIcons.map,
-                  label: 'Map view',
-                  filled: true,
-                  onPressed: () => context.push(Routes.map),
-                ),
-              ),
-            ],
-          ),
-          if (chips.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final chip in chips)
-                  _FilterPill(
-                    label: chip.label,
-                    onRemove: () {
-                      final next = chip.remove(query.filters);
-                      if (chip.key == 'q') _search.clear();
-                      notifier.setFilters(next);
-                    },
+                const Text('Searching', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    const Icon(LucideIcons.mapPin, size: 16, color: AppColors.ink),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _searchingLabel(query.filters),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                ValueListenableBuilder(
+                  valueListenable: _search,
+                  builder: (context, value, _) => TextField(
+                    controller: _search,
+                    textInputAction: TextInputAction.search,
+                    onSubmitted: notifier.setText,
+                    decoration: InputDecoration(
+                      hintText: 'City, barangay or school',
+                      filled: true,
+                      fillColor: Colors.white.withValues(alpha: 0.8),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
+                      border: _pillBorder,
+                      enabledBorder: _pillBorder,
+                      focusedBorder: _pillBorder.copyWith(
+                        borderSide: const BorderSide(color: AppColors.charcoal, width: 1.5),
+                      ),
+                      prefixIcon: const Padding(
+                        padding: EdgeInsets.only(left: 8),
+                        child: Icon(LucideIcons.search, size: 20, color: AppColors.ink),
+                      ),
+                      suffixIcon: Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (value.text.isNotEmpty)
+                              IconButton(
+                                tooltip: 'Clear search',
+                                icon: const Icon(LucideIcons.x, size: 18),
+                                onPressed: () {
+                                  _search.clear();
+                                  notifier.setText('');
+                                },
+                              ),
+                            _FilterCircle(count: filterCount, onPressed: _openFilters),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text('Places for rent', style: Theme.of(context).textTheme.headlineMedium),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => context.push(Routes.map),
+                      style: TextButton.styleFrom(
+                        textStyle: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                      child: const Text('Map view'),
+                    ),
+                  ],
+                ),
               ],
             ),
-          ],
+          ),
+          const SizedBox(height: 8),
+          _TypeChips(
+            selected: query.filters.types,
+            onChanged: (types) => notifier.setFilters(query.filters.copyWith(types: types)),
+          ),
+          if (chips.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final chip in chips)
+                    _FilterPill(
+                      label: chip.label,
+                      onRemove: () {
+                        final next = chip.remove(query.filters);
+                        if (chip.key == 'q') _search.clear();
+                        notifier.setFilters(next);
+                      },
+                    ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 12),
         ],
       ),
     );
   }
+
+  static final _pillBorder = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(28),
+    borderSide: const BorderSide(color: AppColors.panelBorder),
+  );
 
   List<Widget> _results(List<Property>? items, SearchQuery query, int filterCount) {
     if (_error != null && items == null) {
@@ -294,92 +371,164 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
           sliver: SliverList.separated(
             itemCount: items?.length ?? 2,
             separatorBuilder: (_, _) => const SizedBox(height: 16),
-            itemBuilder: (context, i) => items == null
-                ? const AspectRatio(
-                    aspectRatio: 16 / 13,
-                    child: ColoredBox(color: AppColors.line),
-                  )
-                : PropertyFeatureCard(items[i]),
+            itemBuilder: (context, i) =>
+                items == null ? const PropertyPhotoCardSkeleton() : PropertyPhotoCard(items[i]),
           ),
         ),
       ];
     }
     return [
-      if (items != null && items.isNotEmpty)
-        const SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(
-              'Swipe a place right to inquire, left to save.',
-              style: TextStyle(fontSize: 11, color: AppColors.muted),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        sliver: DecoratedSliver(
+          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.lg)),
+          sliver: SliverClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            sliver: SliverList.builder(
+              itemCount: items?.length ?? 6,
+              itemBuilder: (context, i) => items == null ? const PropertyRowSkeleton() : PropertyListRow(items[i]),
             ),
           ),
         ),
-      const SliverToBoxAdapter(child: Divider(height: 1)),
-      SliverList.builder(
-        itemCount: items?.length ?? 6,
-        itemBuilder: (context, i) => items == null ? const PropertyRowSkeleton() : PropertyListRow(items[i]),
       ),
     ];
   }
 }
 
-class _ControlButton extends StatelessWidget {
-  const _ControlButton({
-    required this.icon,
-    required this.label,
-    required this.onPressed,
-    this.badge = 0,
-    this.filled = false,
-  });
+/// The charcoal filter button inside the search field, with the number of filters on.
+class _FilterCircle extends StatelessWidget {
+  const _FilterCircle({required this.count, required this.onPressed});
 
-  final IconData icon;
-  final String label;
+  final int count;
   final VoidCallback onPressed;
-  final int badge;
-  final bool filled;
 
   @override
-  Widget build(BuildContext context) {
-    final fg = filled ? Colors.white : AppColors.ink;
-    return Semantics(
+  Widget build(BuildContext context) => Tooltip(
+    message: 'Filters',
+    child: Semantics(
       button: true,
-      label: badge > 0 ? '$label, $badge on' : label,
-      child: ExcludeSemantics(
-        child: Material(
-          color: filled ? AppColors.navy800 : AppColors.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            side: filled ? BorderSide.none : const BorderSide(color: AppColors.lineStrong),
-          ),
-          child: InkWell(
-            onTap: onPressed,
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            child: SizedBox(
-              height: 44,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(icon, size: 16, color: fg),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.fade,
-                      softWrap: false,
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: fg),
+      label: count > 0 ? 'Filters, $count on' : 'Filters',
+      excludeSemantics: true,
+      child: Material(
+        color: AppColors.charcoal,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: 44,
+            child: Stack(
+              alignment: Alignment.center,
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(LucideIcons.slidersHorizontal, size: 18, color: Colors.white),
+                if (count > 0)
+                  Positioned(
+                    top: 2,
+                    right: 0,
+                    child: Container(
+                      constraints: const BoxConstraints(minWidth: 18),
+                      height: 18,
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(9),
+                        border: Border.all(color: AppColors.charcoal),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '$count',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          height: 1,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.charcoal,
+                        ),
+                      ),
                     ),
                   ),
-                  if (badge > 0) ...[const SizedBox(width: 6), CountBubble(badge, color: AppColors.navy800)],
-                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// "All" plus one chip per kind of place, as in the reference. Several can be on.
+class _TypeChips extends StatelessWidget {
+  const _TypeChips({required this.selected, required this.onChanged});
+
+  final Set<PropertyType> selected;
+  final ValueChanged<Set<PropertyType>> onChanged;
+
+  static const _order = [
+    PropertyType.boardingHouse,
+    PropertyType.dormitory,
+    PropertyType.roomForRent,
+    PropertyType.sharedAccommodation,
+    PropertyType.studioUnit,
+    PropertyType.apartment,
+  ];
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 48,
+    child: ListView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      children: [
+        _Chip(label: 'All', selected: selected.isEmpty, onTap: () => onChanged(const {})),
+        for (final type in _order)
+          _Chip(
+            label: type.plural,
+            selected: selected.contains(type),
+            onTap: () => onChanged(selected.contains(type) ? ({...selected}..remove(type)) : {...selected, type}),
+          ),
+      ],
+    ),
+  );
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.selected, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(right: 8),
+    child: Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? AppColors.charcoal : Colors.white.withValues(alpha: 0.72),
+        shape: StadiumBorder(side: BorderSide(color: selected ? AppColors.charcoal : AppColors.panelBorder)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: selected ? Colors.white : AppColors.ink,
+                ),
               ),
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 class _SortButton extends ConsumerWidget {
@@ -391,35 +540,59 @@ class _SortButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final canDistance = query.filters.near != null;
     return Builder(
-      builder: (context) => _ControlButton(
-        icon: LucideIcons.arrowUpDown,
-        label: 'Sort',
-        onPressed: () async {
-          final box = context.findRenderObject()! as RenderBox;
-          final origin = box.localToGlobal(Offset(0, box.size.height + 4));
-          final picked = await showMenu<SortOption>(
-            context: context,
-            position: RelativeRect.fromLTRB(origin.dx, origin.dy, origin.dx + box.size.width, 0),
-            items: [
-              for (final option in SortOption.values)
-                CheckedPopupMenuItem(
-                  value: option,
-                  checked: option == query.sort,
-                  enabled: option != SortOption.distance || canDistance,
-                  child: Text(
-                    option == SortOption.distance && !canDistance ? 'Nearest (pick a place first)' : option.label,
-                  ),
+      builder: (context) => Semantics(
+        button: true,
+        label: 'Sort: ${query.sort.label}',
+        excludeSemantics: true,
+        child: Material(
+          color: Colors.white.withValues(alpha: 0.72),
+          shape: const StadiumBorder(side: BorderSide(color: AppColors.panelBorder)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () async {
+              final box = context.findRenderObject()! as RenderBox;
+              final origin = box.localToGlobal(Offset(0, box.size.height + 4));
+              final picked = await showMenu<SortOption>(
+                context: context,
+                position: RelativeRect.fromLTRB(origin.dx, origin.dy, origin.dx + box.size.width, 0),
+                items: [
+                  for (final option in SortOption.values)
+                    CheckedPopupMenuItem(
+                      value: option,
+                      checked: option == query.sort,
+                      enabled: option != SortOption.distance || canDistance,
+                      child: Text(
+                        option == SortOption.distance && !canDistance ? 'Nearest (pick a place first)' : option.label,
+                      ),
+                    ),
+                ],
+              );
+              if (picked != null) ref.read(searchQueryProvider.notifier).setSort(picked);
+            },
+            child: SizedBox(
+              height: 44,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(LucideIcons.arrowUpDown, size: 16, color: AppColors.ink),
+                    const SizedBox(width: 6),
+                    Text(query.sort.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                    const SizedBox(width: 2),
+                    const Icon(LucideIcons.chevronDown, size: 16, color: AppColors.muted),
+                  ],
                 ),
-            ],
-          );
-          if (picked != null) ref.read(searchQueryProvider.notifier).setSort(picked);
-        },
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
-/// Lavender pill with an X that removes one filter.
+/// A pill with an X that removes one filter.
 class _FilterPill extends StatelessWidget {
   const _FilterPill({required this.label, required this.onRemove});
 
@@ -432,13 +605,13 @@ class _FilterPill extends StatelessWidget {
     label: 'Remove filter: $label',
     child: ExcludeSemantics(
       child: Material(
-        color: AppColors.lavender,
-        borderRadius: BorderRadius.circular(16),
+        color: Colors.white.withValues(alpha: 0.6),
+        shape: const StadiumBorder(side: BorderSide(color: AppColors.lineStrong)),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onRemove,
-          borderRadius: BorderRadius.circular(16),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
+            padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -448,11 +621,11 @@ class _FilterPill extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.navy800),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink),
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(LucideIcons.x, size: 14, color: AppColors.navy800),
+                const Icon(LucideIcons.x, size: 14, color: AppColors.ink),
               ],
             ),
           ),

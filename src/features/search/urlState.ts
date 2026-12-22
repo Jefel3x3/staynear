@@ -7,7 +7,8 @@ import { RADIUS_OPTIONS } from '@/constants/locations'
 import type { PropertyFilters, RadiusKm, SortOption } from '@/types'
 import { EMPTY_FILTERS } from './filterProperties'
 
-export type ResultsView = 'list' | 'grid' | 'map'
+/** cards: large photo cards (the default); compact: short rows, phone only; map: the map. */
+export type ResultsView = 'cards' | 'compact' | 'map'
 
 const SORTS: SortOption[] = ['recommended', 'price-asc', 'price-desc', 'newest', 'distance']
 
@@ -86,5 +87,5 @@ export function sortFromParams(params: URLSearchParams, hasNear: boolean): SortO
 
 export function viewFromParams(params: URLSearchParams): ResultsView {
   const view = params.get('view')
-  return view === 'grid' || view === 'map' ? view : 'list'
+  return view === 'compact' || view === 'map' ? view : 'cards'
 }

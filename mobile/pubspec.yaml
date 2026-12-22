@@ -73,16 +73,16 @@ flutter:
     - assets/demo/
     - assets/images/properties/
 
-  # DM Sans (SIL Open Font License, assets/fonts/OFL.txt), static weights made from
-  # the Google Fonts variable font at optical size 14.
+  # Urbanist (SIL Open Font License, assets/fonts/OFL.txt), the static weights
+  # published by the Urbanist project.
   fonts:
-    - family: DMSans
+    - family: Urbanist
       fonts:
-        - asset: assets/fonts/DMSans-Regular.ttf
+        - asset: assets/fonts/Urbanist-Regular.ttf
           weight: 400
-        - asset: assets/fonts/DMSans-Medium.ttf
+        - asset: assets/fonts/Urbanist-Medium.ttf
           weight: 500
-        - asset: assets/fonts/DMSans-SemiBold.ttf
+        - asset: assets/fonts/Urbanist-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/DMSans-Bold.ttf
+        - asset: assets/fonts/Urbanist-Bold.ttf
           weight: 700

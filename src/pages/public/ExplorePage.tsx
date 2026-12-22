@@ -1,4 +1,4 @@
-import { LayoutGrid, List, Map as MapIcon, SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { GalleryVertical, List, Map as MapIcon, MapPin, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { EmptyState, ErrorState } from '@/components/common/states'
@@ -6,17 +6,18 @@ import { MapView } from '@/components/map/MapView'
 import type { MapMarker } from '@/components/map/types'
 import {
   PropertyCardSkeleton,
-  PropertyFeatureCard,
-  PropertyGridCard,
   PropertyListRow,
   PropertyMiniCard,
+  PropertyPhotoCard,
   PropertyRowCard,
+  SwipePhotoCard,
 } from '@/components/property/PropertyCards'
 import { ActiveFilterChips } from '@/components/search/ActiveFilterChips'
 import { FilterPanel } from '@/components/search/FilterPanel'
 import { HeaderSearch } from '@/components/search/HeaderSearch'
 import { QuickFilters } from '@/components/search/QuickFilters'
 import { SortMenu } from '@/components/search/SortMenu'
+import { TypeChips } from '@/components/search/TypeChips'
 import { Button } from '@/components/ui/button'
 import { CountBubble } from '@/components/ui/misc'
 import { startingPrice } from '@/features/properties/selectors'
@@ -137,43 +138,46 @@ function DesktopResults({ search, results, filterCount }: ResultsProps) {
   const { state, reload } = results
   const items = state.data?.items
   return (
-    <div className="mx-auto w-full max-w-[1280px] px-6 pt-8 pb-12">
-      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-ink">Rental spaces</h2>
-          <p className="mt-1 text-sm text-muted">
-            {resultsLabel(state.data?.total)}
-            {search.filters.near && ` within ${search.filters.near.radiusKm} km of ${search.filters.near.label}`}
-          </p>
-        </div>
-        <div className="ml-auto flex items-center gap-3">
-          {filterCount > 0 && (
-            <Button variant="link" size="sm" onClick={search.clearFilters}>
-              Clear all filters
-            </Button>
-          )}
-          <SortMenu value={search.sort} onChange={search.setSort} canSortByDistance={search.filters.near !== null} />
-          <Button variant="outline" size="sm" onClick={() => search.setView('map')}>
-            <MapIcon aria-hidden />
-            Open map
-          </Button>
-        </div>
-      </div>
-      <ActiveFilterChips filters={search.filters} onChange={search.setFilters} className="mt-4" />
-
-      <div className="mt-6">
-        {state.status === 'error' && !items ? (
-          <ErrorState error={state.error} onRetry={reload} title="We couldn’t load places" />
-        ) : items && items.length === 0 ? (
-          <NoResults search={search} filterCount={filterCount} />
-        ) : (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {items
-              ? items.map((property, i) => <PropertyGridCard key={property.id} property={property} eager={i < 4} />)
-              : Array.from({ length: 8 }, (_, i) => <PropertyCardSkeleton key={i} variant="grid" />)}
+    <div className="fog-ground flex-1">
+      <div className="mx-auto w-full max-w-[1280px] px-6 pt-8 pb-16">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+          <div>
+            <h2 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-ink">Places for rent</h2>
+            <p className="mt-1 text-sm text-muted">
+              {resultsLabel(state.data?.total)}
+              {search.filters.near && ` within ${search.filters.near.radiusKm} km of ${search.filters.near.label}`}
+            </p>
           </div>
-        )}
-        <ShowMore results={results} />
+          <div className="ml-auto flex items-center gap-2">
+            {filterCount > 0 && (
+              <Button variant="link" size="sm" onClick={search.clearFilters} className="mr-2">
+                Clear all filters
+              </Button>
+            )}
+            <SortMenu value={search.sort} onChange={search.setSort} canSortByDistance={search.filters.near !== null} />
+            <Button onClick={() => search.setView('map')}>
+              <MapIcon aria-hidden />
+              Map view
+            </Button>
+          </div>
+        </div>
+        <TypeChips filters={search.filters} onChange={search.setFilters} className="mt-5" />
+        <ActiveFilterChips filters={search.filters} onChange={search.setFilters} className="mt-3" />
+
+        <div className="mt-6">
+          {state.status === 'error' && !items ? (
+            <ErrorState error={state.error} onRetry={reload} title="We couldn’t load places" />
+          ) : items && items.length === 0 ? (
+            <NoResults search={search} filterCount={filterCount} />
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {items
+                ? items.map((property, i) => <PropertyPhotoCard key={property.id} property={property} eager={i < 3} carousel />)
+                : Array.from({ length: 6 }, (_, i) => <PropertyCardSkeleton key={i} variant="photo" />)}
+            </div>
+          )}
+          <ShowMore results={results} />
+        </div>
       </div>
     </div>
   )
@@ -243,7 +247,7 @@ function DesktopMapView({ search, results, filterCount, onOpenFilters }: Results
           focus={near ? { position: near.center, label: near.label, radiusKm: near.radiusKm } : null}
           className="size-full"
         >
-          <Button variant="navy" size="sm" className="absolute top-3 right-3 z-30 shadow-raised" onClick={() => search.setView('list')}>
+          <Button size="sm" className="absolute top-3 right-3 z-30 shadow-raised" onClick={() => search.setView('cards')}>
             <X aria-hidden />
             Close map
           </Button>
@@ -255,79 +259,98 @@ function DesktopMapView({ search, results, filterCount, onOpenFilters }: Results
 
 /* ---------- Phone ---------- */
 
-function ViewSwitch({ view, onChange }: { view: 'list' | 'grid'; onChange: (view: 'list' | 'grid') => void }) {
-  const next = view === 'list' ? 'grid' : 'list'
-  const Icon = view === 'list' ? LayoutGrid : List
+function ViewSwitch({ view, onChange }: { view: 'cards' | 'compact'; onChange: (view: 'cards' | 'compact') => void }) {
+  const next = view === 'cards' ? 'compact' : 'cards'
+  const Icon = view === 'cards' ? List : GalleryVertical
   return (
     <button
       type="button"
       onClick={() => onChange(next)}
-      className="grid size-10 place-items-center rounded-sm text-ink hover:bg-page"
-      aria-label={view === 'list' ? 'Show large cards' : 'Show compact list'}
+      className="frost ml-1 grid size-11 place-items-center rounded-full text-ink hover:bg-white"
+      aria-label={view === 'cards' ? 'Show a compact list' : 'Show large photo cards'}
     >
-      <Icon className="size-5" strokeWidth={1.6} aria-hidden />
+      <Icon className="size-5" strokeWidth={1.75} aria-hidden />
     </button>
   )
+}
+
+/** "Near UP Diliman · 3 km", the searched words, or the whole country. */
+function searchingLabel(filters: ResultsProps['search']['filters']): string {
+  if (filters.near) return `Near ${filters.near.label} · ${filters.near.radiusKm} km`
+  if (filters.query.trim()) return `“${filters.query.trim()}”`
+  return 'All of the Philippines'
 }
 
 function PhoneResults({ search, results, filterCount, onOpenFilters }: ResultsProps) {
   const slot = usePortalSlot('mobile-header-actions')
   const { state, reload } = results
   const items = state.data?.items
-  const listView = search.view === 'grid' ? 'grid' : 'list'
+  const view = search.view === 'compact' ? 'compact' : 'cards'
 
   if (search.view === 'map') return <PhoneMap search={search} results={results} filterCount={filterCount} onOpenFilters={onOpenFilters} />
 
   return (
-    <div className="flex flex-col">
-      {slot && createPortal(<ViewSwitch view={listView} onChange={search.setView} />, slot)}
-      <div className="border-b border-line bg-surface px-4 pt-3 pb-3">
-        <HeaderSearch />
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            onClick={onOpenFilters}
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-sm border border-line-strong bg-surface px-1.5 text-[0.8125rem] font-medium hover:bg-page whitespace-nowrap max-[359px]:[&>svg]:hidden"
-          >
-            <SlidersHorizontal className="size-4" aria-hidden />
-            Filters
-            <CountBubble count={filterCount} className="bg-navy-800" />
-          </button>
-          <SortMenu variant="button" className="gap-1.5 px-1.5 whitespace-nowrap max-[359px]:[&>svg]:hidden" value={search.sort} onChange={search.setSort} canSortByDistance={search.filters.near !== null} />
+    <div className="fog-ground flex flex-col">
+      {slot && createPortal(<ViewSwitch view={view} onChange={search.setView} />, slot)}
+      <div className="px-4 pt-2">
+        <p className="text-xs text-muted">Searching</p>
+        <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[0.9375rem] font-semibold text-ink">
+          <MapPin className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+          <span className="truncate">{searchingLabel(search.filters)}</span>
+        </p>
+        <HeaderSearch
+          className="mt-3"
+          trailing={
+            <button
+              type="button"
+              onClick={onOpenFilters}
+              className="relative grid size-10 place-items-center rounded-full bg-charcoal text-white hover:bg-charcoal-strong"
+              aria-label={filterCount > 0 ? `Filters, ${filterCount} on` : 'Filters'}
+            >
+              <SlidersHorizontal className="size-[18px]" strokeWidth={1.75} aria-hidden />
+              {filterCount > 0 && (
+                <CountBubble count={filterCount} className="absolute -top-1 -right-1 bg-white text-charcoal ring-2 ring-charcoal" />
+              )}
+            </button>
+          }
+        />
+        <div className="mt-6 flex items-center justify-between gap-3">
+          <h2 className="text-[1.375rem] leading-tight font-semibold tracking-[-0.01em] text-ink">Places for rent</h2>
           <button
             type="button"
             onClick={() => search.setView('map')}
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-sm bg-navy-800 px-1.5 text-[0.8125rem] font-medium text-white hover:bg-navy-900 whitespace-nowrap max-[359px]:[&>svg]:hidden"
+            className="inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4"
           >
-            <MapIcon className="size-4" aria-hidden />
             Map view
           </button>
         </div>
-        <ActiveFilterChips filters={search.filters} onChange={search.setFilters} className="mt-3" />
       </div>
+      <TypeChips filters={search.filters} onChange={search.setFilters} className="mt-2 px-4" />
+      <ActiveFilterChips filters={search.filters} onChange={search.setFilters} className="mt-3 px-4" />
 
-      <p className="px-4 pt-4 pb-2 text-xs font-medium text-muted">{resultsLabel(state.data?.total)}</p>
+      <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
+        <p className="text-sm text-muted">
+          {resultsLabel(state.data?.total)}
+          {items && items.length > 0 && <span className="block text-xs">Swipe a place right to inquire, left to save.</span>}
+        </p>
+        <SortMenu value={search.sort} onChange={search.setSort} canSortByDistance={search.filters.near !== null} />
+      </div>
 
       {state.status === 'error' && !items ? (
         <ErrorState error={state.error} onRetry={reload} title="We couldn’t load places" />
       ) : items && items.length === 0 ? (
         <NoResults search={search} filterCount={filterCount} />
-      ) : listView === 'list' ? (
-        <>
-          {items && items.length > 0 && (
-            <p className="px-4 pb-2 text-[0.6875rem] text-muted">Swipe a place right to inquire, left to save.</p>
-          )}
-          <div className="border-t border-line bg-surface">
-            {items
-              ? items.map((property) => <PropertyListRow key={property.id} property={property} />)
-              : Array.from({ length: 6 }, (_, i) => <PropertyCardSkeleton key={i} variant="list" />)}
-          </div>
-        </>
+      ) : view === 'compact' ? (
+        <div className="mx-4 overflow-hidden rounded-xl bg-surface shadow-card">
+          {items
+            ? items.map((property) => <PropertyListRow key={property.id} property={property} />)
+            : Array.from({ length: 6 }, (_, i) => <PropertyCardSkeleton key={i} variant="list" />)}
+        </div>
       ) : (
         <div className="flex flex-col gap-4 px-4">
           {items
-            ? items.map((property, i) => <PropertyFeatureCard key={property.id} property={property} eager={i < 1} />)
-            : Array.from({ length: 3 }, (_, i) => <PropertyCardSkeleton key={i} variant="feature" />)}
+            ? items.map((property, i) => <SwipePhotoCard key={property.id} property={property} eager={i < 1} />)
+            : Array.from({ length: 2 }, (_, i) => <PropertyCardSkeleton key={i} variant="photo" />)}
         </div>
       )}
       <ShowMore results={results} />
@@ -363,8 +386,8 @@ function PhoneMap({ search, results, filterCount, onOpenFilters }: ResultsProps)
       >
         <button
           type="button"
-          onClick={() => search.setView('list')}
-          className="absolute top-3 left-3 z-30 grid size-11 place-items-center rounded-sm bg-surface text-ink shadow-raised"
+          onClick={() => search.setView('cards')}
+          className="frost-blur absolute top-3 left-3 z-30 grid size-11 place-items-center rounded-full text-ink shadow-raised"
           aria-label="Close map"
         >
           <X className="size-5" aria-hidden />
@@ -372,11 +395,11 @@ function PhoneMap({ search, results, filterCount, onOpenFilters }: ResultsProps)
         <button
           type="button"
           onClick={onOpenFilters}
-          className="absolute top-3 left-1/2 z-30 inline-flex h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-navy-800 px-4 text-sm font-medium text-white shadow-raised"
+          className="absolute top-3 left-1/2 z-30 inline-flex h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-charcoal px-4 text-sm font-semibold text-white shadow-raised"
         >
           <SlidersHorizontal className="size-4" aria-hidden />
           Filters
-          <CountBubble count={filterCount} className="bg-coral-600" />
+          <CountBubble count={filterCount} className="bg-white text-charcoal" />
         </button>
       </MapView>
 
@@ -407,7 +430,7 @@ function PhoneMap({ search, results, filterCount, onOpenFilters }: ResultsProps)
               <li key={property.id} data-id={property.id} className="w-[85%] max-w-sm shrink-0 snap-center">
                 <PropertyMiniCard
                   property={property}
-                  className={cn('h-full', property.id === selectedId && 'ring-2 ring-coral-500')}
+                  className={cn('h-full', property.id === selectedId && 'ring-2 ring-charcoal')}
                 />
               </li>
             ))}

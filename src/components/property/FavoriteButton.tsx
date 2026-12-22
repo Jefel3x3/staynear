@@ -7,7 +7,7 @@ interface FavoriteButtonProps {
   propertyId: string
   propertyName: string
   /**
-   * heart — over photos on phones (white heart in a frosted square)
+   * heart — over photos (a heart in a frosted circle; charcoal once saved)
    * star  — small bordered square on desktop cards, as in the references
    * text  — "Add to favorites" link on the details page
    */
@@ -40,7 +40,7 @@ export function FavoriteButton({ propertyId, propertyName, variant = 'heart', cl
         disabled={pending}
         className={cn('inline-flex items-center gap-1.5 text-sm text-ink hover:text-coral-700', className)}
       >
-        <Star key={String(saved)} className={cn('size-4', saved && 'fill-coral-500 text-coral-500', pop)} aria-hidden />
+        <Star key={String(saved)} className={cn('size-4', saved && 'fill-current', pop)} aria-hidden />
         {saved ? 'Saved' : 'Add to favorites'}
       </button>
     )
@@ -55,8 +55,8 @@ export function FavoriteButton({ propertyId, propertyName, variant = 'heart', cl
         aria-label={label}
         disabled={pending}
         className={cn(
-          'grid size-7 place-items-center rounded-xs border border-line bg-white/95 text-muted shadow-card transition-colors hover:text-coral-600',
-          saved && 'text-coral-500',
+          'grid size-8 place-items-center rounded-full border border-line bg-white/95 text-muted shadow-card transition-colors hover:text-ink',
+          saved && 'text-ink',
           className,
         )}
       >
@@ -73,12 +73,12 @@ export function FavoriteButton({ propertyId, propertyName, variant = 'heart', cl
       aria-label={label}
       disabled={pending}
       className={cn(
-        'grid size-9 place-items-center rounded-sm border border-white/70 bg-white/25 text-white backdrop-blur-sm transition-colors hover:bg-white/40',
-        saved && 'border-white bg-white text-coral-500 hover:bg-white',
+        'frost-blur grid size-11 place-items-center rounded-full text-ink transition-colors duration-150 hover:bg-white/85',
+        saved && 'border-charcoal bg-charcoal text-white hover:bg-charcoal-strong',
         className,
       )}
     >
-      <Heart key={String(saved)} className={cn('size-[18px]', saved && 'fill-current', pop)} aria-hidden />
+      <Heart key={String(saved)} className={cn('size-5', saved && 'fill-current', pop)} strokeWidth={1.75} aria-hidden />
     </button>
   )
 }

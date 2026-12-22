@@ -51,7 +51,7 @@ class SheetFrame extends StatelessWidget {
                 if (eyebrow != null)
                   Text(
                     eyebrow!,
-                    style: text.labelMedium!.copyWith(color: AppColors.navy800),
+                    style: text.labelMedium!.copyWith(color: AppColors.muted, fontWeight: FontWeight.w500),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -68,13 +68,13 @@ class SheetFrame extends StatelessWidget {
           ),
           DecoratedBox(
             decoration: const BoxDecoration(
-              color: AppColors.surface,
+              color: AppColors.panelSolid,
               border: Border(top: BorderSide(color: AppColors.line)),
             ),
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
                 child: Row(
                   children: [
                     TextButton(

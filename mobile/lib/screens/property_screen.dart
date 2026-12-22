@@ -1,6 +1,7 @@
-/// Listing details, as on the website's phone layout (`PropertyDetailsPage`): photos,
-/// the header with price, "Property info" and "Description" tabs, the owner, reviews,
-/// and a bar at the bottom with the price and "Send inquiry".
+/// Listing details, as on the website's phone layout (`PropertyDetailsPage`): a tall
+/// photo with round back, share and save buttons, then a fog sheet rising over it with
+/// the name, rating, fact tiles, description, the landlord and the sections, and a
+/// floating bar with the monthly rent and "Send inquiry".
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -29,9 +30,12 @@ import 'listing_sheets.dart';
 import 'photo_viewer.dart';
 
 class PropertyScreen extends ConsumerStatefulWidget {
-  const PropertyScreen({super.key, required this.id, this.openInquiry = false});
+  const PropertyScreen({super.key, required this.id, this.openInquiry = false, this.previewPhoto});
 
   final String id;
+
+  /// The card's photo, shown while the listing loads so the photo can fly in from the card.
+  final String? previewPhoto;
 
   /// Opened by swiping a list row right: go straight to the inquiry.
   final bool openInquiry;
@@ -43,7 +47,6 @@ class PropertyScreen extends ConsumerStatefulWidget {
 class _PropertyScreenState extends ConsumerState<PropertyScreen> {
   bool _counted = false;
   bool _messaging = false;
-  int _tab = 0;
 
   /// Counts the visit once, and adds the place to the person's recently viewed.
   void _onLoaded(Property property) {
@@ -151,25 +154,7 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
     final isOwner = data != null && data.property.ownerId == viewerId;
 
     final appBar = AppBar(
-      leadingWidth: 132,
-      leading: TextButton.icon(
-        onPressed: _back,
-        style: TextButton.styleFrom(foregroundColor: AppColors.ink, padding: const EdgeInsets.only(left: 8)),
-        icon: const Icon(LucideIcons.chevronLeft, size: 20),
-        label: const Text('All places'),
-      ),
-      actions: [
-        if (data != null) ...[
-          TextButton.icon(
-            onPressed: () => _share(data.property),
-            style: TextButton.styleFrom(foregroundColor: AppColors.ink),
-            icon: const Icon(LucideIcons.share2, size: 17),
-            label: const Text('Share'),
-          ),
-          if (!isOwner) FavoriteTextButton(data.property),
-          const SizedBox(width: 4),
-        ],
-      ],
+      leading: IconButton(tooltip: 'Back', icon: const Icon(LucideIcons.chevronLeft), onPressed: _back),
     );
 
     if (details.hasError && data == null) {
@@ -184,10 +169,42 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
         ),
       );
     }
+    final photoHeight = (MediaQuery.sizeOf(context).height * 0.52).clamp(280.0, 460.0);
     if (details.isLoading && data == null) {
+      final preview = widget.previewPhoto;
+      if (preview == null) {
+        return Scaffold(
+          appBar: appBar,
+          body: const LoadingState(label: 'Loading listing'),
+        );
+      }
       return Scaffold(
-        appBar: appBar,
-        body: const LoadingState(label: 'Loading listing'),
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: photoHeight,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ListingHero(
+                      tag: listingHeroTag(widget.id),
+                      child: LayoutBuilder(builder: (context, c) => PropertyImage(preview, decodeWidth: c.maxWidth)),
+                    ),
+                    Positioned(
+                      top: 12,
+                      left: 16,
+                      child: FrostIconButton(icon: LucideIcons.chevronLeft, tooltip: 'Back', onPressed: _back),
+                    ),
+                  ],
+                ),
+              ),
+              const Expanded(child: LoadingState(label: 'Loading listing')),
+            ],
+          ),
+        ),
       );
     }
     if (data == null) {
@@ -205,8 +222,8 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
     }
 
     final property = data.property;
+    const overlap = 28.0;
     return Scaffold(
-      appBar: appBar,
       bottomNavigationBar: isOwner
           ? null
           : _ActionBar(
@@ -215,84 +232,112 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
               onInquire: () => _inquire(property),
               onOpenChat: _openInquiryChat,
             ),
-      body: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          if (property.status != ListingStatus.active)
-            Container(
-              color: AppColors.page,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Text.rich(
-                TextSpan(
-                  text: isOwner
-                      ? 'Only you can see this page. Status: '
-                      : 'Only you and the listing owner can see this page. Status: ',
-                  children: [
-                    TextSpan(
-                      text: property.status.label,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    if (property.rejectionReason != null) TextSpan(text: ' — ${property.rejectionReason}'),
-                  ],
-                ),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14, color: AppColors.inkSoft),
-              ),
-            ),
-          _Gallery(property: property),
-          _Header(property: property),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Tabs(value: _tab, onChanged: (i) => setState(() => _tab = i)),
-                const SizedBox(height: 24),
-                if (_tab == 0) ...[
-                  _Section(title: 'Details', child: _DetailsTable(property)),
-                  _Section(
-                    title: 'Rooms and prices',
-                    child: _Rooms(
-                      property: property,
-                      onInquire: isOwner ? null : (room) => _inquire(property, room: room),
-                    ),
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            if (property.status != ListingStatus.active)
+              Container(
+                color: AppColors.panelSolid,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Text.rich(
+                  TextSpan(
+                    text: isOwner
+                        ? 'Only you can see this page. Status: '
+                        : 'Only you and the listing owner can see this page. Status: ',
+                    children: [
+                      TextSpan(
+                        text: property.status.label,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      if (property.rejectionReason != null) TextSpan(text: ' — ${property.rejectionReason}'),
+                    ],
                   ),
-                  _Section(title: 'Amenities', child: _Amenities(property)),
-                  _Section(title: 'House rules', child: _HouseRules(property.rules)),
-                  _Section(title: 'Location', child: _Location(property)),
-                ] else
-                  _Section(title: 'About this place', child: _Description(property)),
-                _Section(
-                  title: 'Owner',
-                  divider: true,
-                  child: isOwner
-                      ? _OwnerTools(property)
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _OwnerSummary(data.owner),
-                            const SizedBox(height: 16),
-                            OutlinedButton.icon(
-                              onPressed: _messaging ? null : () => _message(data.property),
-                              icon: const Icon(LucideIcons.messageCircle, size: 18),
-                              label: const Text('Message owner'),
-                            ),
-                            const SizedBox(height: 4),
-                            TextButton.icon(
-                              onPressed: () => _report(data.property),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 14, color: AppColors.inkSoft),
+                ),
+              ),
+            // The photo, with the sheet rising over its bottom edge.
+            Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: photoHeight,
+                  child: _Gallery(
+                    property: property,
+                    bottomInset: overlap,
+                    onBack: _back,
+                    onShare: () => _share(property),
+                    showSave: !isOwner,
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(top: photoHeight - overlap),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: AppColors.fog,
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(overlap)),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _Header(property: property, reviews: data.reviews),
+                        const SizedBox(height: 20),
+                        _FactTiles(property),
+                        const SizedBox(height: 16),
+                        _Panel(title: 'About this place', child: _Description(property)),
+                        const SizedBox(height: 16),
+                        _LandlordCard(
+                          owner: data.owner,
+                          property: property,
+                          isOwner: isOwner,
+                          messaging: _messaging,
+                          onMessage: () => _message(property),
+                        ),
+                        const SizedBox(height: 16),
+                        _Panel(
+                          title: 'Rooms and prices',
+                          child: _Rooms(
+                            property: property,
+                            onInquire: isOwner ? null : (room) => _inquire(property, room: room),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        _Panel(title: 'Details', child: _DetailsTable(property)),
+                        const SizedBox(height: 16),
+                        _Panel(title: 'Amenities', child: _Amenities(property)),
+                        const SizedBox(height: 16),
+                        _Panel(title: 'House rules', child: _HouseRules(property.rules)),
+                        const SizedBox(height: 16),
+                        _Panel(title: 'Location', child: _Location(property)),
+                        const SizedBox(height: 16),
+                        _Panel(title: 'Reviews', child: _Reviews(data.reviews, data.reviewerNames)),
+                        if (!isOwner) ...[
+                          const SizedBox(height: 8),
+                          Center(
+                            child: TextButton.icon(
+                              onPressed: () => _report(property),
                               style: TextButton.styleFrom(foregroundColor: AppColors.muted),
                               icon: const Icon(LucideIcons.flag, size: 14),
-                              label: const Text('Report this listing', style: TextStyle(fontSize: 12)),
+                              label: const Text(
+                                'Report this listing',
+                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                              ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ),
-                _Section(title: 'Reviews', divider: true, child: _Reviews(data.reviews, data.reviewerNames)),
-                const SizedBox(height: 16),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -301,9 +346,21 @@ class _PropertyScreenState extends ConsumerState<PropertyScreen> {
 /* ---------- Photos ---------- */
 
 class _Gallery extends StatefulWidget {
-  const _Gallery({required this.property});
+  const _Gallery({
+    required this.property,
+    required this.bottomInset,
+    required this.onBack,
+    required this.onShare,
+    required this.showSave,
+  });
 
   final Property property;
+
+  /// How much of the photo's bottom the sheet covers.
+  final double bottomInset;
+  final VoidCallback onBack;
+  final VoidCallback onShare;
+  final bool showSave;
 
   @override
   State<_Gallery> createState() => _GalleryState();
@@ -316,35 +373,81 @@ class _GalleryState extends State<_Gallery> {
   Widget build(BuildContext context) {
     final p = widget.property;
     final photos = p.photos;
-    return AspectRatio(
-      aspectRatio: 3 / 2,
-      child: PhotoCarousel(
-        photos: photos,
-        name: p.name,
-        useFullSize: true,
-        onPageChanged: (i) => _index = i,
-        onTap: (i) => PhotoViewer.open(context, photos, p.name, i),
-        overlay: [
-          if (photos.isNotEmpty)
-            Positioned(
-              right: 12,
-              bottom: 12,
+    final credit = photos.isEmpty ? null : photos[_index.clamp(0, photos.length - 1)].credit;
+    final bottom = widget.bottomInset + 12;
+    return PhotoCarousel(
+      photos: photos,
+      name: p.name,
+      useFullSize: true,
+      dots: false,
+      heroTag: listingHeroTag(p.id),
+      onPageChanged: (i) => setState(() => _index = i),
+      onTap: (i) => PhotoViewer.open(context, photos, p.name, i),
+      overlay: [
+        Positioned(
+          top: 12,
+          left: 16,
+          right: 16,
+          child: Row(
+            children: [
+              FrostIconButton(icon: LucideIcons.chevronLeft, tooltip: 'Back', onPressed: widget.onBack),
+              const Spacer(),
+              FrostIconButton(icon: LucideIcons.share2, tooltip: 'Share', onPressed: widget.onShare),
+              if (widget.showSave) ...[const SizedBox(width: 8), FavoriteHeart(p)],
+            ],
+          ),
+        ),
+        if (credit != null)
+          Positioned(
+            left: 16,
+            right: 110,
+            bottom: bottom + 6,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.85),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  'Photo: ${credit.author}, ${credit.license}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12, color: AppColors.ink),
+                ),
+              ),
+            ),
+          ),
+        if (photos.isNotEmpty)
+          Positioned(
+            right: 16,
+            bottom: bottom,
+            child: Semantics(
+              button: true,
+              label: 'Photo ${_index + 1} of ${photos.length}. Open all photos',
+              excludeSemantics: true,
               child: Material(
-                color: Colors.white.withValues(alpha: 0.95),
-                borderRadius: BorderRadius.circular(AppRadius.sm),
+                color: Colors.white.withValues(alpha: 0.85),
+                shape: const StadiumBorder(side: BorderSide(color: AppColors.panelBorder)),
+                clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => PhotoViewer.open(context, photos, p.name, _index),
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(LucideIcons.images, size: 15, color: AppColors.ink),
+                        const Icon(LucideIcons.maximize, size: 14, color: AppColors.ink),
                         const SizedBox(width: 6),
                         Text(
-                          pluralize(photos.length, 'photo'),
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.ink),
+                          '${_index + 1} / ${photos.length}',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.ink,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
                         ),
                       ],
                     ),
@@ -352,9 +455,8 @@ class _GalleryState extends State<_Gallery> {
                 ),
               ),
             ),
-          if (p.isVerified) const Positioned(top: 12, left: 12, child: VerifiedPhotoBadge()),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -362,128 +464,142 @@ class _GalleryState extends State<_Gallery> {
 /* ---------- Header ---------- */
 
 class _Header extends StatelessWidget {
-  const _Header({required this.property});
+  const _Header({required this.property, required this.reviews});
+
+  final Property property;
+  final List<Review> reviews;
+
+  @override
+  Widget build(BuildContext context) {
+    final average = reviews.isEmpty ? null : reviews.fold<int>(0, (sum, r) => sum + r.rating) / reviews.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            AvailabilityPill(property),
+            if (property.isVerified) const InfoPill(label: 'Verified listing', icon: LucideIcons.badgeCheck),
+            if (property.category != PropertyCategory.general)
+              InfoPill(label: 'For ${property.category.label.toLowerCase()}'),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Semantics(header: true, child: Text(property.name, style: Theme.of(context).textTheme.headlineLarge)),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.mapPin, size: 15, color: AppColors.inkSoft),
+                const SizedBox(width: 5),
+                Text(property.location.short, style: const TextStyle(fontSize: 14, color: AppColors.inkSoft)),
+              ],
+            ),
+            if (average != null)
+              Semantics(
+                label: 'Rated ${average.toStringAsFixed(1)} out of 5 from ${pluralize(reviews.length, 'review')}',
+                excludeSemantics: true,
+                child: Container(
+                  height: 34,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: frostDecoration(radius: 17),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.star_rounded, size: 16, color: AppColors.charcoal),
+                      const SizedBox(width: 4),
+                      Text(
+                        average.toStringAsFixed(1),
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        ' · ${pluralize(reviews.length, 'review')}',
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Type, open slots, floor area and furnishing, as tiles like the reference.
+class _FactTiles extends StatelessWidget {
+  const _FactTiles(this.property);
 
   final Property property;
 
   @override
   Widget build(BuildContext context) {
     final slots = property.openSlots;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          PropertyMeta(property),
-          const SizedBox(height: 6),
-          Semantics(
-            header: true,
-            child: Text(
-              property.name,
-              style: const TextStyle(fontSize: 24, height: 30 / 24, fontWeight: FontWeight.w600, letterSpacing: -0.3),
-            ),
-          ),
-          const SizedBox(height: 6),
-          LocationLine(property),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (property.isVerified)
-                const StatusBadge('Verified listing', tone: BadgeTone.navy, icon: LucideIcons.badgeCheck),
-              if (property.category != PropertyCategory.general)
-                StatusBadge('For ${property.category.label.toLowerCase()}', tone: BadgeTone.coral),
-              StatusBadge(slots > 0 ? '${pluralize(slots, 'slot')} open' : 'Full right now'),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.end,
-            spacing: 16,
-            runSpacing: 4,
-            children: [
-              PriceText(property, size: PriceSize.lg),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  'Deposit ${formatPeso(property.terms.securityDeposit)} · ${property.terms.minimumStayMonths} mo minimum',
-                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
+    final tiles = [
+      (LucideIcons.building2, 'Type', property.type.label),
+      (LucideIcons.doorOpen, 'Open now', slots > 0 ? pluralize(slots, 'slot') : 'Full'),
+      (
+        LucideIcons.maximize2,
+        'Floor area',
+        property.floorAreaSqm == null ? 'Not given' : '${formatArea(property.floorAreaSqm!)} m²',
+      ),
+      (LucideIcons.sofa, 'Furnishing', property.furnishing.label),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = (constraints.maxWidth - 10) / 2;
+        return Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final (icon, label, value) in tiles)
+              Container(
+                width: width,
+                padding: const EdgeInsets.all(14),
+                decoration: frostDecoration(radius: AppRadius.tile),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.fogDeep.withValues(alpha: 0.7),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(icon, size: 18, color: AppColors.charcoal),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(label, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                    Text(value, style: const TextStyle(fontSize: 15, height: 1.3, fontWeight: FontWeight.w600)),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }
 
-class _Tabs extends StatelessWidget {
-  const _Tabs({required this.value, required this.onChanged});
-
-  final int value;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: AppColors.line)),
-    ),
-    // Scrolls sideways if a large text size makes the tabs wider than the screen.
-    child: SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (final (i, label) in const ['Property info', 'Description'].indexed)
-            Semantics(
-              selected: i == value,
-              button: true,
-              child: InkWell(
-                onTap: () => onChanged(i),
-                child: Container(
-                  height: 44,
-                  margin: const EdgeInsets.only(right: 20),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: i == value ? AppColors.navy800 : Colors.transparent, width: 2),
-                    ),
-                  ),
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: i == value ? FontWeight.w600 : FontWeight.w500,
-                      color: i == value ? AppColors.ink : AppColors.muted,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child, this.divider = false});
+/// A frosted panel with a heading, for each section of the page.
+class _Panel extends StatelessWidget {
+  const _Panel({required this.title, required this.child});
 
   final String title;
   final Widget child;
 
-  /// A line above, for the sections after the tabs.
-  final bool divider;
-
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.only(top: divider ? 24 : 0, bottom: 28),
-    decoration: divider
-        ? const BoxDecoration(
-            border: Border(top: BorderSide(color: AppColors.line)),
-          )
-        : null,
+    padding: const EdgeInsets.all(20),
+    decoration: frostDecoration(),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -491,7 +607,7 @@ class _Section extends StatelessWidget {
           header: true,
           child: Text(
             title,
-            style: const TextStyle(fontSize: 18, height: 24 / 18, fontWeight: FontWeight.w600),
+            style: const TextStyle(fontSize: 20, height: 26 / 20, fontWeight: FontWeight.w600, letterSpacing: -0.2),
           ),
         ),
         const SizedBox(height: 14),
@@ -517,47 +633,39 @@ class _DetailsTable extends StatelessWidget {
       ('Best for', property.category.label),
       ('Who can stay', property.genderPolicy.label),
       ('Furnishing', property.furnishing.label),
-      ('Floor area', property.floorAreaSqm == null ? 'Not given' : '${_area(property.floorAreaSqm!)} m²'),
+      ('Floor area', property.floorAreaSqm == null ? 'Not given' : '${formatArea(property.floorAreaSqm!)} m²'),
       ('Rent', '${formatPeso(property.startingPrice)} /mo${property.rooms.length > 1 ? ' and up' : ''}'),
       ('Security deposit', t.securityDeposit > 0 ? formatPeso(t.securityDeposit) : 'None'),
       ('Advance payment', t.advancePayment > 0 ? formatPeso(t.advancePayment) : 'None'),
       ('Minimum stay', pluralize(t.minimumStayMonths, 'month')),
       ('Open now', slots > 0 ? pluralize(slots, 'slot') : 'Full'),
     ];
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.line),
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-      ),
-      child: Column(
-        children: [
-          for (final (i, (label, value)) in rows.indexed)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                border: i == rows.length - 1 ? null : const Border(bottom: BorderSide(color: AppColors.line)),
-              ),
-              child: Row(
-                children: [
-                  Text(label, style: const TextStyle(fontSize: 14, color: AppColors.muted)),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      value,
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                    ),
-                  ),
-                ],
-              ),
+    return Column(
+      children: [
+        for (final (i, (label, value)) in rows.indexed)
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              border: i == rows.length - 1 ? null : const Border(bottom: BorderSide(color: AppColors.line)),
             ),
-        ],
-      ),
+            child: Row(
+              children: [
+                Text(label, style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.right,
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
-
-String _area(double sqm) => sqm == sqm.roundToDouble() ? sqm.toInt().toString() : sqm.toStringAsFixed(1);
 
 class _Rooms extends StatelessWidget {
   const _Rooms({required this.property, required this.onInquire});
@@ -572,7 +680,10 @@ class _Rooms extends StatelessWidget {
     }
     return Column(
       children: [
-        for (final room in property.rooms) ...[_RoomRow(room: room, onInquire: onInquire), const SizedBox(height: 10)],
+        for (final (i, room) in property.rooms.indexed) ...[
+          if (i > 0) const Divider(height: 28),
+          _RoomRow(room: room, onInquire: onInquire),
+        ],
       ],
     );
   }
@@ -598,71 +709,61 @@ class _RoomRow extends StatelessWidget {
       _ => BadgeTone.neutral,
     };
     final perBed = room.type == RoomType.bedspace || room.type == RoomType.shared;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.line),
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(room.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
-              ),
-              const SizedBox(width: 8),
-              StatusBadge(status.label, tone: tone),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '${room.type.label} · ${room.occupied} of '
-            '${pluralize(room.capacity, perBed ? 'bed' : 'person', perBed ? 'beds' : 'people')} taken',
-            style: const TextStyle(fontSize: 13, color: AppColors.muted),
-          ),
-          if (room.amenities.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              room.amenities.map((a) => a.label).join(' · '),
-              style: const TextStyle(fontSize: 12, color: AppColors.muted),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(room.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             ),
+            const SizedBox(width: 8),
+            StatusBadge(status.label, tone: tone),
           ],
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: formatPeso(room.price),
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                    children: [
-                      TextSpan(
-                        text: ' /mo${perBed ? ' per person' : ''}',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              if (onInquire != null && open)
-                FilledButton(
-                  onPressed: () => onInquire!(room),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.peach,
-                    foregroundColor: AppColors.coral800,
-                    minimumSize: const Size(0, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
-                  ),
-                  child: const Text('Inquire about this room'),
-                ),
-            ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${room.type.label} · ${room.occupied} of '
+          '${pluralize(room.capacity, perBed ? 'bed' : 'person', perBed ? 'beds' : 'people')} taken',
+          style: const TextStyle(fontSize: 13, color: AppColors.muted),
+        ),
+        if (room.amenities.isNotEmpty) ...[
+          const SizedBox(height: 2),
+          Text(
+            room.amenities.map((a) => a.label).join(' · '),
+            style: const TextStyle(fontSize: 12, color: AppColors.muted),
           ),
         ],
-      ),
+        const SizedBox(height: 8),
+        Text.rich(
+          TextSpan(
+            text: formatPeso(room.price),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            children: [
+              TextSpan(
+                text: ' /mo${perBed ? ' per person' : ''}',
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.muted),
+              ),
+            ],
+          ),
+        ),
+        if (onInquire != null && open) ...[
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton(
+              onPressed: () => onInquire!(room),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+              ),
+              child: const Text('Inquire about this room'),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -687,7 +788,7 @@ class _Amenities extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(amenityIcon(a), size: 18, color: AppColors.navy700),
+                  Icon(amenityIcon(a), size: 18, color: AppColors.charcoal),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -729,7 +830,7 @@ class _HouseRules extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(
               children: [
-                Icon(icon, size: 18, color: AppColors.navy700),
+                Icon(icon, size: 18, color: AppColors.charcoal),
                 const SizedBox(width: 10),
                 Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
               ],
@@ -793,7 +894,7 @@ class _Location extends StatelessWidget {
           ),
         const SizedBox(height: 14),
         ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderRadius: BorderRadius.circular(AppRadius.tile),
           child: SizedBox(
             height: 200,
             // A still preview: dragging here scrolls the page rather than the map.
@@ -818,22 +919,49 @@ class _Location extends StatelessWidget {
   }
 }
 
-class _Description extends StatelessWidget {
+/// The description, cut to five lines on long listings with "Read more".
+class _Description extends StatefulWidget {
   const _Description(this.property);
 
   final Property property;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      for (final paragraph in property.description.split(RegExp(r'\n{2,}')))
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Text(paragraph, style: const TextStyle(fontSize: 15, height: 1.6, color: AppColors.inkSoft)),
+  State<_Description> createState() => _DescriptionState();
+}
+
+class _DescriptionState extends State<_Description> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = widget.property.description.split(RegExp(r'\n{2,}')).join('\n\n');
+    final long = text.length > 360;
+    const style = TextStyle(fontSize: 16, height: 1.6, color: AppColors.inkSoft);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          text,
+          style: style,
+          maxLines: long && !_expanded ? 5 : null,
+          overflow: long && !_expanded ? TextOverflow.ellipsis : null,
         ),
-    ],
-  );
+        if (long)
+          TextButton(
+            onPressed: () => setState(() => _expanded = !_expanded),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                decoration: TextDecoration.underline,
+              ),
+            ),
+            child: Text(_expanded ? 'Show less' : 'Read more'),
+          ),
+      ],
+    );
+  }
 }
 
 /* ---------- Owner and reviews ---------- */
@@ -866,7 +994,7 @@ class _OwnerSummary extends StatelessWidget {
                     const SizedBox(width: 6),
                     Semantics(
                       label: 'Verified owner',
-                      child: const Icon(LucideIcons.badgeCheck, size: 16, color: AppColors.navy700),
+                      child: const Icon(LucideIcons.badgeCheck, size: 16, color: AppColors.charcoal),
                     ),
                   ],
                 ],
@@ -885,22 +1013,83 @@ class _OwnerSummary extends StatelessWidget {
   }
 }
 
+/// The landlord, with a dark round chat button like the reference. Owners see their own
+/// tools instead.
+class _LandlordCard extends StatelessWidget {
+  const _LandlordCard({
+    required this.owner,
+    required this.property,
+    required this.isOwner,
+    required this.messaging,
+    required this.onMessage,
+  });
+
+  final PublicOwner? owner;
+  final Property property;
+  final bool isOwner;
+  final bool messaging;
+  final VoidCallback onMessage;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: frostDecoration(),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: _OwnerSummary(owner)),
+            if (!isOwner) ...[
+              const SizedBox(width: 12),
+              Tooltip(
+                message: 'Message owner',
+                child: Semantics(
+                  button: true,
+                  label: 'Message owner',
+                  excludeSemantics: true,
+                  child: Material(
+                    color: AppColors.charcoal,
+                    shape: const CircleBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: messaging ? null : onMessage,
+                      child: SizedBox.square(
+                        dimension: 52,
+                        child: Center(
+                          child: messaging
+                              ? const SizedBox.square(
+                                  dimension: 20,
+                                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                )
+                              : const Icon(LucideIcons.messageCircle, size: 21, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (isOwner) ...[const SizedBox(height: 14), _OwnerTools(property)],
+      ],
+    ),
+  );
+}
+
 class _OwnerTools extends StatelessWidget {
   const _OwnerTools(this.property);
 
   final Property property;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: AppColors.lavender.withValues(alpha: 0.6),
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-    ),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.zero,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('This is your listing.', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+        const Text('This is your listing.', style: TextStyle(fontSize: 14, color: AppColors.muted)),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -940,7 +1129,7 @@ class _Stars extends StatelessWidget {
           Icon(
             i < rating ? Icons.star_rounded : LucideIcons.star,
             size: i < rating ? 16 : 14,
-            color: i < rating ? AppColors.coral500 : AppColors.lineStrong,
+            color: i < rating ? AppColors.charcoal : AppColors.lineStrong,
           ),
       ],
     ),
@@ -973,20 +1162,20 @@ class _Reviews extends StatelessWidget {
             const SizedBox(width: 8),
             _Stars(average.round()),
             const SizedBox(width: 8),
-            Text(
-              'from ${pluralize(reviews.length, 'review')}',
-              style: const TextStyle(fontSize: 14, color: AppColors.muted),
+            Flexible(
+              child: Text(
+                'from ${pluralize(reviews.length, 'review')}',
+                style: const TextStyle(fontSize: 14, color: AppColors.muted),
+              ),
             ),
           ],
         ),
         const SizedBox(height: 16),
-        for (final review in reviews)
+        for (final (i, review) in reviews.indexed)
           Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.symmetric(vertical: 14),
             decoration: BoxDecoration(
-              border: Border.all(color: AppColors.line),
-              borderRadius: BorderRadius.circular(AppRadius.sm),
+              border: i == 0 ? null : const Border(top: BorderSide(color: AppColors.line)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1041,52 +1230,64 @@ class _ActionBar extends StatelessWidget {
   final ValueChanged<Inquiry> onOpenChat;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: AppColors.surface,
-      border: Border(top: BorderSide(color: AppColors.line)),
-      boxShadow: [BoxShadow(color: Color(0x0F141432), blurRadius: 12, offset: Offset(0, -2))],
-    ),
+  Widget build(BuildContext context) => ColoredBox(
+    color: AppColors.fog,
     child: SafeArea(
       top: false,
+      minimum: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: Align(alignment: Alignment.centerLeft, heightFactor: 1, child: PriceText(property)),
-            ),
-            const SizedBox(width: 12),
-            if (openInquiry case final inquiry?)
-              // Capped so a large text size wraps the label instead of pushing out the price.
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 220),
-                child: FilledButton.icon(
-                  onPressed: () => onOpenChat(inquiry),
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(144, 48),
-                    backgroundColor: AppColors.peach,
-                    foregroundColor: AppColors.coral800,
-                  ),
-                  icon: const Icon(LucideIcons.messageCircle, size: 17),
-                  label: const Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Inquiry sent', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500)),
-                      Text('Open chat'),
-                    ],
-                  ),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+        // A floating capsule, like the tab bar it replaces on this screen.
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 6, 6, 6),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(34),
+            boxShadow: AppShadows.raised,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Monthly rent', style: TextStyle(fontSize: 12, color: AppColors.muted)),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          if (property.hasPriceRange)
+                            const TextSpan(
+                              text: 'from ',
+                              style: TextStyle(fontSize: 13, color: AppColors.muted),
+                            ),
+                          TextSpan(
+                            text: formatPeso(property.startingPrice),
+                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -0.3),
+                          ),
+                          const TextSpan(
+                            text: ' /mo',
+                            style: TextStyle(fontSize: 13, color: AppColors.muted),
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.fade,
+                    ),
+                  ],
                 ),
-              )
-            else
-              FilledButton.icon(
-                onPressed: onInquire,
-                style: FilledButton.styleFrom(minimumSize: const Size(144, 48)),
-                icon: const Icon(LucideIcons.send, size: 17),
-                label: const Text('Send inquiry'),
               ),
-          ],
+              const SizedBox(width: 10),
+              SizedBox(
+                width: 184,
+                child: switch (openInquiry) {
+                  final inquiry? => ArrowPillButton(label: 'Open chat', onPressed: () => onOpenChat(inquiry)),
+                  null => ArrowPillButton(label: 'Send inquiry', onPressed: onInquire),
+                },
+              ),
+            ],
+          ),
         ),
       ),
     ),

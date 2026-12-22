@@ -16,24 +16,24 @@ function MenuButton() {
     <button
       type="button"
       onClick={() => setMenuOpen(true)}
-      className="grid size-10 place-items-center rounded-sm text-ink transition-colors duration-150 hover:bg-page"
+      className="frost grid size-11 place-items-center rounded-full text-ink transition-colors duration-150 hover:bg-white"
       aria-label="Open menu"
     >
-      <Menu className="size-6" strokeWidth={1.5} />
+      <Menu className="size-5" strokeWidth={1.75} />
     </button>
   )
 }
 
-/** Desktop and tablet header: mark, search, Filters, Shared, bell and menu — as in the references. */
+/** Desktop and tablet header: mark, search, Filters, Shared, bell and menu on the fog ground. */
 export function Header() {
   const status = useSession((s) => s.status)
   const loginHref = useLoginHref()
 
   return (
-    <header className="sticky top-0 z-40 hidden border-b border-line bg-surface/95 backdrop-blur md:block">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-6">
+    <header className="sticky top-0 z-40 hidden bg-fog/92 md:block">
+      <div className="mx-auto flex h-18 max-w-[1280px] items-center gap-3 px-6">
         <Logo markOnly className="mr-2" />
-        <HeaderSearch className="w-full max-w-72" />
+        <HeaderSearch className="w-full max-w-80" />
         <FiltersButton />
         <SharedToggle />
         <div className="ml-auto flex items-center gap-1">
@@ -42,7 +42,7 @@ export function Header() {
               <Button variant="ghost" asChild>
                 <Link to={loginHref}>Sign in</Link>
               </Button>
-              <Button variant="soft" asChild className="mr-1">
+              <Button asChild className="mr-2">
                 <Link to={ROUTES.register}>Sign up</Link>
               </Button>
             </>
@@ -59,12 +59,12 @@ export function Header() {
 export function MobileHeader() {
   const status = useSession((s) => s.status)
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur md:hidden">
-      <div className="flex h-14 items-center gap-1 px-4">
+    <header className="sticky top-0 z-40 bg-fog/92 md:hidden">
+      <div className="flex h-15 items-center gap-1 px-4">
         <Logo />
         <div className="ml-auto flex items-center gap-1">
           {status === 'guest' && (
-            <Link to={ROUTES.register} className="inline-flex h-10 items-center gap-1.5 px-2 text-sm font-medium">
+            <Link to={ROUTES.register} className="frost inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold">
               Sign up
               <LogIn className="size-4.5" aria-hidden />
             </Link>

@@ -80,11 +80,11 @@ export function NotificationBell({ className }: { className?: string }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className={cn('relative grid size-10 place-items-center rounded-sm text-ink hover:bg-page', className)}
+          className={cn('frost relative grid size-11 place-items-center rounded-full text-ink hover:bg-white', className)}
           aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
         >
-          <Bell className="size-[22px]" strokeWidth={1.6} />
-          {unread > 0 && <span className="absolute top-2 right-2.5 size-2 rounded-full bg-coral-600 ring-2 ring-white" />}
+          <Bell className="size-5" strokeWidth={1.75} />
+          {unread > 0 && <span className="absolute top-2.5 right-3 size-2 rounded-full bg-alert ring-2 ring-white" />}
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(24rem,calc(100vw-1.5rem))] p-0">

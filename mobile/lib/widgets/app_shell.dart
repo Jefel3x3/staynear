@@ -23,7 +23,7 @@ class TabItem {
   final IconData icon;
   final IconData activeIcon;
 
-  /// Coral dot for unread messages.
+  /// Alert dot for unread messages.
   final bool showDot;
 
   /// The Messages tab, which gets the dot while any chat has something unread.
@@ -61,6 +61,8 @@ class AppShell extends ConsumerWidget {
   }
 }
 
+/// The floating dark capsule from the reference. It sits on the fog below the page
+/// rather than over it, so nothing scrolls underneath and no blur is needed.
 class AppTabBar extends StatelessWidget {
   const AppTabBar({super.key, required this.tabs, required this.currentIndex, required this.onSelect});
 
@@ -72,23 +74,29 @@ class AppTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.line)),
-        boxShadow: [BoxShadow(color: Color(0x0D141432), blurRadius: 20, offset: Offset(0, -6))],
-      ),
+    return ColoredBox(
+      color: AppColors.fog,
       child: SafeArea(
         top: false,
-        child: SizedBox(
-          height: height,
-          child: Row(
-            children: [
-              for (var i = 0; i < tabs.length; i++)
-                Expanded(
-                  child: _Tab(item: tabs[i], active: i == currentIndex, onTap: () => onSelect(i)),
-                ),
-            ],
+        minimum: const EdgeInsets.only(bottom: 12),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+          child: Container(
+            height: height,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            decoration: const BoxDecoration(
+              color: AppColors.charcoal,
+              borderRadius: BorderRadius.all(Radius.circular(height / 2)),
+              boxShadow: AppShadows.raised,
+            ),
+            child: Row(
+              children: [
+                for (var i = 0; i < tabs.length; i++)
+                  Expanded(
+                    child: _Tab(item: tabs[i], active: i == currentIndex, onTap: () => onSelect(i)),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -105,7 +113,6 @@ class _Tab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.navy800 : AppColors.ink;
     return Semantics(
       button: true,
       selected: active,
@@ -116,57 +123,43 @@ class _Tab extends StatelessWidget {
         triggerMode: TooltipTriggerMode.longPress,
         child: InkResponse(
           onTap: onTap,
-          radius: 32,
+          radius: 28,
           highlightColor: Colors.transparent,
-          child: Stack(
-            // Fill the whole tab so the line sits on the bar's top edge.
-            fit: StackFit.expand,
-            alignment: Alignment.center,
-            children: [
-              // The short navy line above the active tab's icon, as in the references.
-              Positioned(
-                top: 0,
-                child: AnimatedOpacity(
-                  opacity: active ? 1 : 0,
-                  duration: AppMotion.medium,
-                  curve: AppMotion.smooth,
-                  child: Container(
-                    width: 40,
-                    height: 3,
-                    decoration: const BoxDecoration(
-                      color: AppColors.navy800,
-                      borderRadius: BorderRadius.vertical(bottom: Radius.circular(3)),
-                    ),
+          splashColor: Colors.white24,
+          child: Center(
+            // The active tab sits in a white circle, as in the reference.
+            child: AnimatedContainer(
+              duration: AppMotion.medium,
+              curve: AppMotion.smooth,
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(color: active ? Colors.white : Colors.transparent, shape: BoxShape.circle),
+              child: Stack(
+                alignment: Alignment.center,
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(
+                    active ? item.activeIcon : item.icon,
+                    size: 23,
+                    color: active ? AppColors.charcoal : Colors.white.withValues(alpha: 0.78),
                   ),
-                ),
-              ),
-              Center(
-                child: AnimatedSwitcher(
-                  duration: AppMotion.fast,
-                  child: Stack(
-                    key: ValueKey(active),
-                    clipBehavior: Clip.none,
-                    children: [
-                      Icon(active ? item.activeIcon : item.icon, size: 24, color: color),
-                      if (item.showDot)
-                        Positioned(
-                          top: -2,
-                          right: -4,
-                          child: Container(
-                            width: 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: AppColors.coral500,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: Colors.white, width: 2),
-                            ),
-                          ),
+                  if (item.showDot)
+                    Positioned(
+                      top: 11,
+                      right: 10,
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: AppColors.alert,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: active ? Colors.white : AppColors.charcoal, width: 2),
                         ),
-                    ],
-                  ),
-                ),
+                      ),
+                    ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

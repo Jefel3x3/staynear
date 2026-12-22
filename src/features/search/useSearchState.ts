@@ -43,7 +43,7 @@ export function useSearchState() {
       setParams(
         (current) => {
           const updated = new URLSearchParams(current)
-          if (next === 'list') updated.delete('view')
+          if (next === 'cards') updated.delete('view')
           else updated.set('view', next)
           return updated
         },

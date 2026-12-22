@@ -15,6 +15,8 @@ import '../services/contracts.dart';
 import '../state/favorites.dart';
 import '../state/session.dart';
 import '../theme/colors.dart';
+import '../utils/format.dart';
+import 'common.dart';
 import 'property_bits.dart';
 
 /// Sends a guest to sign in, with a note on why, and brings them back afterwards.
@@ -46,7 +48,7 @@ Future<void> toggleFavorite(BuildContext context, WidgetRef ref, Property proper
   }
 }
 
-/// White heart in a frosted square over photos; solid white with a coral heart once saved.
+/// A frosted round heart over photos; charcoal with a white heart once saved.
 class FavoriteHeart extends ConsumerWidget {
   const FavoriteHeart(this.property, {super.key});
 
@@ -63,29 +65,25 @@ class FavoriteHeart extends ConsumerWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => toggleFavorite(context, ref, property),
-          // 44px touch target around the 36px square.
-          child: Padding(
-            padding: const EdgeInsets.all(4),
-            child: AnimatedContainer(
-              duration: AppMotion.fast,
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: saved ? Colors.white : Colors.black.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                border: Border.all(color: saved ? Colors.white : Colors.white.withValues(alpha: 0.7)),
-              ),
-              child: TweenAnimationBuilder<double>(
-                key: ValueKey(saved),
-                tween: Tween(begin: saved ? 0.6 : 1, end: 1),
-                duration: AppMotion.slow,
-                curve: Curves.elasticOut,
-                builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
-                child: Icon(
-                  saved ? Icons.favorite_rounded : LucideIcons.heart,
-                  size: 18,
-                  color: saved ? AppColors.coral500 : Colors.white,
-                ),
+          child: AnimatedContainer(
+            duration: AppMotion.fast,
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: saved ? AppColors.charcoal : Colors.white.withValues(alpha: 0.85),
+              shape: BoxShape.circle,
+              border: Border.all(color: saved ? AppColors.charcoal : AppColors.panelBorder),
+            ),
+            child: TweenAnimationBuilder<double>(
+              key: ValueKey(saved),
+              tween: Tween(begin: saved ? 0.6 : 1, end: 1),
+              duration: AppMotion.slow,
+              curve: Curves.elasticOut,
+              builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+              child: Icon(
+                saved ? Icons.favorite_rounded : LucideIcons.heart,
+                size: 19,
+                color: saved ? Colors.white : AppColors.ink,
               ),
             ),
           ),
@@ -109,11 +107,7 @@ class FavoriteTextButton extends ConsumerWidget {
       child: TextButton.icon(
         onPressed: () => toggleFavorite(context, ref, property),
         style: TextButton.styleFrom(foregroundColor: AppColors.ink),
-        icon: Icon(
-          saved ? Icons.star_rounded : LucideIcons.star,
-          size: saved ? 20 : 17,
-          color: saved ? AppColors.coral500 : AppColors.ink,
-        ),
+        icon: Icon(saved ? Icons.star_rounded : LucideIcons.star, size: saved ? 20 : 17, color: AppColors.ink),
         label: Text(saved ? 'Saved' : 'Add to favorites'),
       ),
     );
@@ -190,14 +184,15 @@ class PropertyListRow extends ConsumerWidget {
     return Dismissible(
       key: ValueKey('row-${property.id}'),
       dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
-      background: _SwipeAction(
-        color: AppColors.coral600,
+      background: const _SwipeAction(
+        color: AppColors.charcoal,
         icon: LucideIcons.send,
         label: 'Inquire',
         alignment: Alignment.centerLeft,
       ),
       secondaryBackground: _SwipeAction(
-        color: AppColors.navy800,
+        color: AppColors.fogDeep,
+        foreground: AppColors.ink,
         icon: saved ? Icons.favorite_rounded : LucideIcons.heart,
         label: saved ? 'Saved' : 'Favorites',
         alignment: Alignment.centerRight,
@@ -244,16 +239,25 @@ class PropertyListRow extends ConsumerWidget {
 }
 
 class _SwipeAction extends StatelessWidget {
-  const _SwipeAction({required this.color, required this.icon, required this.label, required this.alignment});
+  const _SwipeAction({
+    required this.color,
+    required this.icon,
+    required this.label,
+    required this.alignment,
+    this.foreground = Colors.white,
+    this.radius = 0,
+  });
 
   final Color color;
+  final Color foreground;
+  final double radius;
   final IconData icon;
   final String label;
   final Alignment alignment;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: color,
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius)),
     child: Align(
       alignment: alignment,
       child: Padding(
@@ -261,11 +265,11 @@ class _SwipeAction extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 20, color: Colors.white),
+            Icon(icon, size: 20, color: foreground),
             const SizedBox(height: 4),
             Text(
               label,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: foreground),
             ),
           ],
         ),
@@ -307,82 +311,208 @@ class PropertyMiniCard extends StatelessWidget {
   );
 }
 
-/// The large phone card: photos you can swipe, heart, verified tag, then the details.
-class PropertyFeatureCard extends StatelessWidget {
-  const PropertyFeatureCard(this.property, {super.key});
+/// The large photo card from the reference: one tall photo with the availability and
+/// verified pills, the heart, and the name, price, facts and "Send inquiry" over a dark
+/// fade. Swipe right to inquire, left to save, like the list rows.
+class PropertyPhotoCard extends ConsumerWidget {
+  const PropertyPhotoCard(this.property, {super.key});
 
   final Property property;
 
   @override
-  Widget build(BuildContext context) {
-    void open() => context.push(Routes.property(property.id));
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        boxShadow: AppShadows.card,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final saved = ref.watch(favoritesProvider.select((ids) => ids.contains(property.id)));
+    final photo = property.primaryPhoto;
+    // The photo goes along so the details screen can show it while the listing loads.
+    void open() => context.push(Routes.property(property.id), extra: photo?.thumb);
+    void inquire() => context.push('${Routes.property(property.id)}?inquire=1');
+    final facts = <(IconData, String)>[
+      (LucideIcons.building2, property.type.label),
+      if (property.floorAreaSqm != null) (LucideIcons.maximize2, '${formatArea(property.floorAreaSqm!)} m²'),
+      (LucideIcons.sofa, property.furnishing.label),
+    ];
+
+    return Dismissible(
+      key: ValueKey('card-${property.id}'),
+      dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
+      background: const _SwipeAction(
+        color: AppColors.charcoal,
+        icon: LucideIcons.send,
+        label: 'Inquire',
+        alignment: Alignment.centerLeft,
+        radius: AppRadius.xxl,
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AspectRatio(
-              aspectRatio: 16 / 11,
-              child: PhotoCarousel(
-                photos: property.photos,
-                name: property.name,
-                onTap: (_) => open(),
-                overlay: [
-                  if (property.isVerified) const Positioned(top: 10, left: 10, child: VerifiedPhotoBadge()),
-                  Positioned(top: 6, right: 6, child: FavoriteHeart(property)),
-                ],
-              ),
-            ),
-            Material(
-              color: AppColors.surface,
-              child: InkWell(
-                onTap: open,
-                child: Semantics(
-                  label: _cardLabel(property),
-                  button: true,
-                  child: ExcludeSemantics(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(child: PropertyMeta(property)),
-                              const SizedBox(width: 12),
-                              PriceText(property, size: PriceSize.sm),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            property.name,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 17, height: 23 / 17, fontWeight: FontWeight.w500),
-                          ),
-                          const SizedBox(height: 4),
-                          LocationLine(property),
-                          const SizedBox(height: 2),
-                          AmenitySummary(property, max: 4),
-                        ],
+      secondaryBackground: _SwipeAction(
+        color: AppColors.fogDeep,
+        foreground: AppColors.ink,
+        icon: saved ? Icons.favorite_rounded : LucideIcons.heart,
+        label: saved ? 'Saved' : 'Save',
+        alignment: Alignment.centerRight,
+        radius: AppRadius.xxl,
+      ),
+      confirmDismiss: (direction) async {
+        HapticFeedback.mediumImpact();
+        if (direction == DismissDirection.startToEnd) {
+          inquire();
+        } else {
+          toggleFavorite(context, ref, property);
+        }
+        return false;
+      },
+      child: AspectRatio(
+        aspectRatio: 4 / 5,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.xxl),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: AppColors.fogDeep),
+              if (photo != null)
+                ListingHero(
+                  tag: listingHeroTag(property.id),
+                  child: LayoutBuilder(builder: (context, c) => PropertyImage(photo.thumb, decodeWidth: c.maxWidth)),
+                ),
+              // The dark fade that keeps the white text readable on bright photos.
+              const Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        stops: [0, 0.32, 0.52, 0.72],
+                        colors: [Color(0xE6121210), Color(0xBD121210), Color(0x66121210), Color(0x00121210)],
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+              Positioned.fill(
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: InkWell(
+                    onTap: open,
+                    child: Semantics(
+                      label: _cardLabel(property),
+                      button: true,
+                      customSemanticsActions: {
+                        CustomSemanticsAction(label: saved ? 'Remove from saved' : 'Save'): () =>
+                            toggleFavorite(context, ref, property),
+                        const CustomSemanticsAction(label: 'Inquire'): inquire,
+                      },
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 14,
+                left: 14,
+                right: 64,
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [AvailabilityPill(property), if (property.isVerified) const VerifiedPhotoBadge()],
+                ),
+              ),
+              Positioned(top: 10, right: 10, child: FavoriteHeart(property)),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 16,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ExcludeSemantics(
+                      child: IgnorePointer(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(LucideIcons.mapPin, size: 14, color: Colors.white),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: Text(
+                                    property.location.short,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontSize: 13, color: Colors.white),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              property.name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 26,
+                                height: 1.1,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -0.4,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text.rich(
+                              TextSpan(
+                                children: [
+                                  if (property.hasPriceRange) const TextSpan(text: 'from '),
+                                  TextSpan(
+                                    text: formatPeso(property.startingPrice),
+                                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+                                  ),
+                                  const TextSpan(text: ' /month'),
+                                ],
+                              ),
+                              style: const TextStyle(fontSize: 14, color: Colors.white),
+                            ),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 14,
+                              runSpacing: 4,
+                              children: [
+                                for (final (icon, label) in facts)
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(icon, size: 14, color: Colors.white),
+                                      const SizedBox(width: 5),
+                                      Text(label, style: const TextStyle(fontSize: 13, color: Colors.white)),
+                                    ],
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    ArrowPillButton(label: 'Send inquiry', onPressed: inquire),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// The photo card's shape while the first page loads.
+class PropertyPhotoCardSkeleton extends StatelessWidget {
+  const PropertyPhotoCardSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) => AspectRatio(
+    aspectRatio: 4 / 5,
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: AppColors.fogDeep, borderRadius: BorderRadius.circular(AppRadius.xxl)),
+    ),
+  );
 }
 
 /// Grey blocks shown while the first page loads.

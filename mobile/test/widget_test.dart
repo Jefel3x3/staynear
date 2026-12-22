@@ -23,6 +23,8 @@ import 'package:staynear/utils/format.dart';
 import 'package:staynear/utils/listing_form.dart';
 import 'package:staynear/utils/validators.dart';
 import 'package:staynear/widgets/auth_widgets.dart';
+import 'package:staynear/widgets/common.dart';
+import 'package:staynear/widgets/property_cards.dart';
 
 /// Loads the bundled demo data straight from disk, with no simulated delay.
 /// The page's vertical list, not the photo carousels inside it.
@@ -370,28 +372,28 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    /// Opens the first listing by tapping its photo, below the pills and above the text.
+    Future<void> openFirstListing(WidgetTester tester) async {
+      final card = find.byType(PropertyPhotoCard).first;
+      await tester.tapAt(tester.getTopLeft(card) + const Offset(40, 140));
+      await tester.pumpAndSettle();
+    }
+
     testWidgets('a listing opens from search and shows its rooms', (tester) async {
       await pumpApp(tester);
-      final row = find.byType(Dismissible).first;
-      await tester.tap(row);
-      await tester.pumpAndSettle();
+      await openFirstListing(tester);
       expect(find.text('Send inquiry'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('About this place'), 300, scrollable: verticalList.first);
+      expect(find.text('About this place'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Rooms and prices'), 300, scrollable: verticalList.first);
       expect(find.text('Rooms and prices'), findsOneWidget);
-
-      await tester.ensureVisible(find.text('Description'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Description'));
-      await tester.pumpAndSettle();
-      expect(find.text('About this place'), findsOneWidget);
-      expect(find.text('Rooms and prices'), findsNothing);
     });
 
     testWidgets('a guest who taps the heart is asked to sign in', (tester) async {
       await pumpApp(tester);
-      await tester.tap(find.byType(Dismissible).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Add to favorites'));
+      await openFirstListing(tester);
+      final heart = find.bySemanticsLabel(RegExp(r'^(Save |Remove .* from saved)'));
+      await tester.tap(heart);
       await tester.pumpAndSettle();
       expect(find.text('Try a demo account'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
@@ -401,17 +403,17 @@ void main() {
       await tester.tap(find.text('Renter'));
       await tester.pumpAndSettle();
       expect(find.text('Try a demo account'), findsNothing);
-      final wasSaved = find.text('Saved').evaluate().isNotEmpty;
-      await tester.tap(find.text(wasSaved ? 'Saved' : 'Add to favorites'));
+      final wasSaved = find.bySemanticsLabel(RegExp(r'^Remove .* from saved')).evaluate().isNotEmpty;
+      await tester.tap(heart);
       await tester.pumpAndSettle();
-      expect(find.text(wasSaved ? 'Add to favorites' : 'Saved'), findsOneWidget);
+      expect(find.bySemanticsLabel(wasSaved ? RegExp(r'^Save ') : RegExp(r'^Remove .* from saved')), findsOneWidget);
       await tester.pump(const Duration(seconds: 10));
       await tester.pumpAndSettle();
     });
 
     testWidgets('filters narrow the results and show as chips', (tester) async {
       await pumpApp(tester);
-      await tester.tap(find.text('Filters'));
+      await tester.tap(find.byTooltip('Filters'));
       await tester.pumpAndSettle();
       final switchTile = find.text('Only places with a free room or bed');
       await tester.scrollUntilVisible(switchTile, 300, scrollable: verticalList.last);
@@ -715,12 +717,14 @@ void main() {
       await open(tester, container, Routes.property(p.id));
       await tapAndSettle(tester, find.text('Send inquiry'));
       expect(find.text('Send an inquiry'), findsOneWidget);
-      expect(find.textContaining('Hi! I’m Andrea and I’m interested in ${p.name}.'), findsOneWidget);
+      final greeting = find.textContaining('Hi! I’m Andrea and I’m interested in ${p.name}.');
+      await tester.scrollUntilVisible(greeting, 300, scrollable: verticalList.last);
+      expect(greeting, findsOneWidget);
 
       await tapAndSettle(tester, find.text('Send inquiry').last);
       expect(find.text('Inquiry sent. We’ll let you know when the owner replies.'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'Inquiry sent'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'Open chat'), findsOneWidget);
+      expect(find.widgetWithText(ArrowPillButton, 'Open chat'), findsOneWidget);
+      expect(find.widgetWithText(ArrowPillButton, 'Send inquiry'), findsNothing);
       expect(db.inquiries.first.propertyId, p.id);
       await letSnackBarsGo(tester);
 
@@ -1232,7 +1236,9 @@ void main() {
       final container = await signedInAs(tester, 'u-andrea');
       container.read(routerProvider).push(Routes.property('sn-003'));
       await tester.pumpAndSettle();
-      await tapAndSettle(tester, find.text('Message owner'));
+      await tester.ensureVisible(find.byTooltip('Message owner'));
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.byTooltip('Message owner'));
       expect(find.textContaining('Say hello.'), findsOneWidget);
 
       await tapAndSettle(tester, find.byTooltip('Conversation options'));

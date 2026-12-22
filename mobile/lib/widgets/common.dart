@@ -234,3 +234,122 @@ class _LoadingStateState extends State<LoadingState> {
     );
   }
 }
+
+/// The reference's main action: a charcoal pill with a white circle holding an arrow.
+class ArrowPillButton extends StatelessWidget {
+  const ArrowPillButton({super.key, required this.label, required this.onPressed, this.loading = false});
+
+  final String label;
+  final VoidCallback? onPressed;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null && !loading;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: enabled || loading ? AppColors.charcoal : AppColors.charcoal.withValues(alpha: 0.5),
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: enabled ? onPressed : null,
+          splashColor: Colors.white24,
+          child: SizedBox(
+            height: 52,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 22, right: 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                    alignment: Alignment.center,
+                    child: loading
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.charcoal),
+                          )
+                        : const Icon(Icons.arrow_forward_rounded, size: 20, color: AppColors.charcoal),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A round frosted button, for the header and for controls over photos.
+class FrostIconButton extends StatelessWidget {
+  const FrostIconButton({super.key, required this.icon, required this.tooltip, required this.onPressed, this.badge});
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  /// Optional small widget in the top corner, e.g. an alert dot.
+  final Widget? badge;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: Semantics(
+      button: true,
+      label: tooltip,
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.85),
+        shape: const CircleBorder(side: BorderSide(color: AppColors.panelBorder)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: 44,
+            child: Stack(
+              alignment: Alignment.center,
+              clipBehavior: Clip.none,
+              children: [
+                Icon(icon, size: 20, color: AppColors.ink),
+                if (badge != null) Positioned(top: 9, right: 10, child: badge!),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The small red dot for unread things.
+class AlertDot extends StatelessWidget {
+  const AlertDot({super.key, this.ring = Colors.white});
+
+  final Color ring;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 10,
+    height: 10,
+    decoration: BoxDecoration(
+      color: AppColors.alert,
+      shape: BoxShape.circle,
+      border: Border.all(color: ring, width: 2),
+    ),
+  );
+}

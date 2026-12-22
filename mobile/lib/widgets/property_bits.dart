@@ -53,27 +53,21 @@ class PropertyMeta extends StatelessWidget {
     final parts = <(String, bool)>[
       (property.type.label, false),
       open > 0 ? ('${pluralize(open, 'room')} open', false) : ('Full', true),
-      if (property.floorAreaSqm != null) ('${_area(property.floorAreaSqm!)} m²', false),
+      if (property.floorAreaSqm != null) ('${formatArea(property.floorAreaSqm!)} m²', false),
     ];
-    const style = TextStyle(
-      fontSize: 11,
-      height: 16 / 11,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 0.66,
-      color: AppColors.navy800,
-    );
+    const style = TextStyle(fontSize: 13, height: 18 / 13, fontWeight: FontWeight.w500, color: AppColors.muted);
     return Text.rich(
       TextSpan(
         children: [
           for (final (i, (label, full)) in parts.indexed) ...[
             if (i > 0)
               TextSpan(
-                text: '  •  ',
-                style: style.copyWith(color: AppColors.navy800.withValues(alpha: 0.4)),
+                text: ' · ',
+                style: style.copyWith(color: AppColors.lineStrong),
               ),
             TextSpan(
-              text: label.toUpperCase(),
-              style: full ? style.copyWith(color: AppColors.coral700) : null,
+              text: label,
+              style: full ? style.copyWith(color: AppColors.ink, fontWeight: FontWeight.w600) : null,
             ),
           ],
         ],
@@ -85,7 +79,8 @@ class PropertyMeta extends StatelessWidget {
   }
 }
 
-String _area(double sqm) => sqm == sqm.roundToDouble() ? sqm.toInt().toString() : sqm.toStringAsFixed(1);
+/// "18" or "18.5", for floor areas.
+String formatArea(double sqm) => sqm == sqm.roundToDouble() ? sqm.toInt().toString() : sqm.toStringAsFixed(1);
 
 enum PriceSize { sm, md, lg }
 
@@ -185,30 +180,68 @@ class AmenitySummary extends StatelessWidget {
   }
 }
 
-/// White "Verified" tag laid over photos.
-class VerifiedPhotoBadge extends StatelessWidget {
-  const VerifiedPhotoBadge({super.key});
+/// A small frosted pill, for labels over photos and on the details sheet.
+class InfoPill extends StatelessWidget {
+  const InfoPill({super.key, required this.label, this.icon, this.dot});
+
+  final String label;
+  final IconData? icon;
+
+  /// A coloured dot before the label (availability).
+  final Color? dot;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    height: 32,
+    padding: const EdgeInsets.symmetric(horizontal: 12),
     decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.95),
-      borderRadius: BorderRadius.circular(AppRadius.xs),
-      boxShadow: AppShadows.card,
+      color: Colors.white.withValues(alpha: 0.85),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: AppColors.panelBorder),
     ),
-    child: const Row(
+    child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(LucideIcons.badgeCheck, size: 14, color: AppColors.navy800),
-        SizedBox(width: 4),
+        if (dot != null) ...[
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+        ],
+        if (icon != null) ...[Icon(icon, size: 14, color: AppColors.ink), const SizedBox(width: 5)],
         Text(
-          'Verified',
-          style: TextStyle(fontSize: 11, height: 16 / 11, fontWeight: FontWeight.w600, color: AppColors.navy800),
+          label,
+          style: const TextStyle(fontSize: 12, height: 16 / 12, fontWeight: FontWeight.w600, color: AppColors.ink),
         ),
       ],
     ),
   );
+}
+
+/// "3 rooms open" with a green dot, or "Full right now".
+class AvailabilityPill extends StatelessWidget {
+  const AvailabilityPill(this.property, {super.key});
+
+  final Property property;
+
+  @override
+  Widget build(BuildContext context) {
+    final open = property.openRooms.length;
+    return InfoPill(
+      label: open > 0 ? '${pluralize(open, 'room')} open' : 'Full right now',
+      dot: open > 0 ? AppColors.available : AppColors.muted,
+    );
+  }
+}
+
+/// The "Verified" pill laid over photos.
+class VerifiedPhotoBadge extends StatelessWidget {
+  const VerifiedPhotoBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) => const InfoPill(label: 'Verified', icon: LucideIcons.badgeCheck);
 }
 
 enum BadgeTone { navy, coral, success, warning, danger, neutral }
@@ -232,8 +265,8 @@ class StatusBadge extends StatelessWidget {
       BadgeTone.neutral => (AppColors.page, AppColors.inkSoft),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppRadius.xs)),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -299,6 +332,7 @@ class PhotoCarousel extends StatefulWidget {
     this.onPageChanged,
     this.dots = true,
     this.useFullSize = false,
+    this.heroTag,
   });
 
   final List<PropertyPhoto> photos;
@@ -310,6 +344,9 @@ class PhotoCarousel extends StatefulWidget {
 
   /// Details page: full-size photos. Cards: thumbnails.
   final bool useFullSize;
+
+  /// Shared with the card's photo, so the first photo flies between them.
+  final Object? heroTag;
 
   @override
   State<PhotoCarousel> createState() => _PhotoCarouselState();
@@ -325,7 +362,7 @@ class _PhotoCarouselState extends State<PhotoCarousel> {
       builder: (context, constraints) => Stack(
         fit: StackFit.expand,
         children: [
-          const ColoredBox(color: AppColors.page),
+          const ColoredBox(color: AppColors.fogDeep),
           if (photos.isEmpty)
             const Center(child: Icon(LucideIcons.imageOff, size: 28, color: AppColors.muted))
           else
@@ -337,13 +374,14 @@ class _PhotoCarouselState extends State<PhotoCarousel> {
                   setState(() => _index = i);
                   widget.onPageChanged?.call(i);
                 },
-                itemBuilder: (context, i) => GestureDetector(
-                  onTap: widget.onTap == null ? null : () => widget.onTap!(i),
-                  child: PropertyImage(
+                itemBuilder: (context, i) {
+                  Widget image = PropertyImage(
                     widget.useFullSize ? photos[i].url : photos[i].thumb,
                     decodeWidth: constraints.maxWidth,
-                  ),
-                ),
+                  );
+                  if (i == 0 && widget.heroTag != null) image = ListingHero(tag: widget.heroTag!, child: image);
+                  return GestureDetector(onTap: widget.onTap == null ? null : () => widget.onTap!(i), child: image);
+                },
               ),
             ),
           if (widget.dots && photos.length > 1)
@@ -376,4 +414,21 @@ class _PhotoCarouselState extends State<PhotoCarousel> {
       ),
     );
   }
+}
+
+/// The tag a listing's photo flies under from its card to its details screen.
+Object listingHeroTag(String propertyId) => 'listing-photo-$propertyId';
+
+/// A [Hero] for listing photos that stays put when the person has turned animations off.
+class ListingHero extends StatelessWidget {
+  const ListingHero({super.key, required this.tag, required this.child});
+
+  final Object tag;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => HeroMode(
+    enabled: !MediaQuery.disableAnimationsOf(context),
+    child: Hero(tag: tag, transitionOnUserGestures: true, child: child),
+  );
 }
