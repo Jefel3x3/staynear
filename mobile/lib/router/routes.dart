@@ -29,6 +29,10 @@ abstract final class Routes {
   static const renterInquiries = '/inquiries';
   static const ownerProperties = '/owner/properties';
   static const ownerNewProperty = '/owner/properties/new';
+  static String ownerEditProperty(String id) => '/owner/properties/$id/edit';
+
+  /// A renter's profile as an owner who received their inquiry sees it.
+  static String renterProfile(String id) => '/renters/$id';
   static const ownerRooms = '/owner/rooms';
   static const ownerVerification = '/owner/verification';
 

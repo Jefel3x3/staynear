@@ -21,11 +21,13 @@ class Services {
     required this.auth,
     required this.users,
     required this.properties,
+    required this.rooms,
     required this.favorites,
     required this.recentlyViewed,
     required this.reviews,
     required this.inquiries,
     required this.reports,
+    required this.verification,
     required this.settings,
     required this.places,
   });
@@ -34,11 +36,13 @@ class Services {
     auth: MockAuthService(db),
     users: MockUserService(db),
     properties: MockPropertyService(db),
+    rooms: MockRoomService(db),
     favorites: MockFavoriteService(db),
     recentlyViewed: MockRecentlyViewedService(db),
     reviews: MockReviewService(db),
     inquiries: MockInquiryService(db),
     reports: MockReportService(db),
+    verification: MockVerificationService(db),
     settings: MockSettingsService(db),
     places: db.places,
   );
@@ -46,11 +50,13 @@ class Services {
   final AuthService auth;
   final UserService users;
   final PropertyService properties;
+  final RoomService rooms;
   final FavoriteService favorites;
   final RecentlyViewedService recentlyViewed;
   final ReviewService reviews;
   final InquiryService inquiries;
   final ReportService reports;
+  final VerificationService verification;
   final SettingsService settings;
 
   /// Cities and landmarks for suggestions. Bundled with the app, not fetched.

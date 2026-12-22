@@ -85,6 +85,9 @@ class DemoMap extends StatefulWidget {
     this.focus,
     this.padding = EdgeInsets.zero,
     this.showControls = true,
+    this.onPick,
+    this.fitTo,
+    this.semanticLabel = 'Map of results. Use the pins to open a place.',
   });
 
   final List<MapMarker> markers;
@@ -98,6 +101,15 @@ class DemoMap extends StatefulWidget {
   /// Off for still previews, which can't be zoomed.
   final bool showControls;
 
+  /// Called with the tapped point, for placing a pin (the listing editor).
+  final ValueChanged<GeoPoint>? onPick;
+
+  /// Points to fit the view to, instead of the markers and focus. Lets a moving pin
+  /// stay where it is without re-zooming the map.
+  final List<GeoPoint>? fitTo;
+
+  final String semanticLabel;
+
   @override
   State<DemoMap> createState() => _DemoMapState();
 }
@@ -108,10 +120,8 @@ class _DemoMapState extends State<DemoMap> {
   _View? _gestureStart;
   Offset _gestureFocal = Offset.zero;
 
-  List<GeoPoint> get _fitPoints => [
-    for (final m in widget.markers) m.position,
-    if (widget.focus != null) widget.focus!.position,
-  ];
+  List<GeoPoint> get _fitPoints =>
+      widget.fitTo ?? [for (final m in widget.markers) m.position, if (widget.focus != null) widget.focus!.position];
 
   void _setView(_View next) =>
       setState(() => _view = _View(next.center, next.spanLng.clamp(_minSpan, _maxSpan).toDouble()));
@@ -140,14 +150,21 @@ class _DemoMapState extends State<DemoMap> {
         final proj = _Projection(view, size);
 
         return Semantics(
-          label: 'Map of results. Use the pins to open a place.',
+          label: widget.semanticLabel,
           child: ClipRect(
             child: Stack(
               children: [
                 Positioned.fill(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => widget.onSelect?.call(null),
+                    onTapUp: (d) {
+                      if (widget.onPick != null) {
+                        HapticFeedback.selectionClick();
+                        widget.onPick!(proj.toGeo(d.localPosition));
+                      } else {
+                        widget.onSelect?.call(null);
+                      }
+                    },
                     onDoubleTap: () => _zoom(0.6),
                     onScaleStart: (d) {
                       _gestureStart = _view;

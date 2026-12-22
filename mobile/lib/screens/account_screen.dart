@@ -649,7 +649,7 @@ class _RenterProfileFormState extends ConsumerState<_RenterProfileForm> {
   VerificationStatus.unverified => ('Not verified', BadgeTone.neutral),
   VerificationStatus.pending => ('Under review', BadgeTone.warning),
   VerificationStatus.verified => ('Verified owner', BadgeTone.success),
-  VerificationStatus.rejected => ('Not approved', BadgeTone.coral),
+  VerificationStatus.rejected => ('Not approved', BadgeTone.danger),
 };
 
 class _OwnerTools extends ConsumerStatefulWidget {

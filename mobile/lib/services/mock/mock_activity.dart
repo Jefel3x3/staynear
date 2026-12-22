@@ -325,3 +325,59 @@ class MockReportService implements ReportService {
     return report;
   }
 }
+
+/// DEMO: verification requests. Only the file names are kept; nothing is uploaded.
+/// Mirrors `mockVerificationService` in `src/services/mock/activity.ts`.
+class MockVerificationService implements VerificationService {
+  MockVerificationService(this._db);
+
+  final DemoDb _db;
+
+  @override
+  Future<List<VerificationRequest>> listForSubmitter(String userId) async {
+    await _db.simulate();
+    return _db.verifications.where((v) => v.submittedBy == userId).toList()
+      ..sort((a, b) => b.submittedAt.compareTo(a.submittedAt));
+  }
+
+  @override
+  Future<VerificationRequest?> getForSubject(String subjectId) async {
+    await _db.simulate();
+    final found = _db.verifications.where((v) => v.subjectId == subjectId).toList()
+      ..sort((a, b) => b.submittedAt.compareTo(a.submittedAt));
+    return found.firstOrNull;
+  }
+
+  @override
+  Future<VerificationRequest> submit({
+    required VerificationKind kind,
+    required String subjectId,
+    required String submittedBy,
+    required List<VerificationDocument> documents,
+  }) async {
+    await _db.simulate();
+    if (documents.isEmpty) throw const ServiceException('Add at least one document.');
+    final request = VerificationRequest(
+      id: _db.newId('v'),
+      kind: kind,
+      subjectId: subjectId,
+      submittedBy: submittedBy,
+      documents: documents,
+      status: VerificationStatus.pending,
+      note: null,
+      submittedAt: DateTime.now().toUtc(),
+      reviewedAt: null,
+    );
+    _db.verifications.insert(0, request);
+    if (kind == VerificationKind.owner) {
+      final user = _db.userById(subjectId);
+      if (user != null) _db.saveUser(user.copyWith(ownerVerificationStatus: VerificationStatus.pending));
+    } else {
+      final i = _db.properties.indexWhere((p) => p.id == subjectId);
+      if (i >= 0) {
+        _db.properties[i] = _db.properties[i].copyWith(verificationStatus: VerificationStatus.pending);
+      }
+    }
+    return request;
+  }
+}

@@ -167,6 +167,15 @@ class PropertyPhoto {
 
   String get thumb => thumbUrl ?? url;
 
+  PropertyPhoto copyWith({String? id, String? alt, bool? isPrimary}) => PropertyPhoto(
+    id: id ?? this.id,
+    url: url,
+    thumbUrl: thumbUrl,
+    alt: alt ?? this.alt,
+    isPrimary: isPrimary ?? this.isPrimary,
+    credit: credit,
+  );
+
   factory PropertyPhoto.fromJson(Json json) => PropertyPhoto(
     id: json['id'] as String,
     url: json['url'] as String,
@@ -210,6 +219,29 @@ class Room {
   final List<Amenity> amenities;
 
   int get openSlots => (capacity - occupied).clamp(0, capacity);
+
+  /// Bedspace and shared rooms are priced per person.
+  bool get perPerson => type == RoomType.bedspace || type == RoomType.shared;
+
+  Room copyWith({
+    String? id,
+    String? name,
+    RoomType? type,
+    int? price,
+    int? capacity,
+    int? occupied,
+    RoomStatus? status,
+    List<Amenity>? amenities,
+  }) => Room(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    type: type ?? this.type,
+    price: price ?? this.price,
+    capacity: capacity ?? this.capacity,
+    occupied: occupied ?? this.occupied,
+    status: status ?? this.status,
+    amenities: amenities ?? this.amenities,
+  );
 
   /// Same rule as `isRoomOpen` on the website.
   bool get isAvailable => status == RoomStatus.available && occupied < capacity;
@@ -331,9 +363,49 @@ class Property {
     ];
   }
 
-  Property copyWith({int? viewCount, int? reportCount}) => Property(
-    id: id,
-    ownerId: ownerId,
+  /// Pass `null` to clear [rejectionReason] or [floorAreaSqm]; leave it out to keep it.
+  Property copyWith({
+    String? id,
+    String? ownerId,
+    ListingStatus? status,
+    VerificationStatus? verificationStatus,
+    Object? rejectionReason = _keep,
+    List<Room>? rooms,
+    int? viewCount,
+    int? reportCount,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    PropertyDraft? draft,
+  }) {
+    final d = draft ?? this.draft;
+    return Property(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      name: d.name,
+      type: d.type,
+      category: d.category,
+      description: d.description,
+      location: d.location,
+      terms: d.terms,
+      rooms: rooms ?? d.rooms,
+      amenities: d.amenities,
+      rules: d.rules,
+      photos: d.photos,
+      floorAreaSqm: d.floorAreaSqm,
+      genderPolicy: d.genderPolicy,
+      furnishing: d.furnishing,
+      status: status ?? this.status,
+      verificationStatus: verificationStatus ?? this.verificationStatus,
+      rejectionReason: identical(rejectionReason, _keep) ? this.rejectionReason : rejectionReason as String?,
+      reportCount: reportCount ?? this.reportCount,
+      viewCount: viewCount ?? this.viewCount,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  /// The parts an owner edits.
+  PropertyDraft get draft => PropertyDraft(
     name: name,
     type: type,
     category: category,
@@ -347,13 +419,6 @@ class Property {
     floorAreaSqm: floorAreaSqm,
     genderPolicy: genderPolicy,
     furnishing: furnishing,
-    status: status,
-    verificationStatus: verificationStatus,
-    rejectionReason: rejectionReason,
-    reportCount: reportCount ?? this.reportCount,
-    viewCount: viewCount ?? this.viewCount,
-    createdAt: createdAt,
-    updatedAt: updatedAt,
   );
 
   factory Property.fromJson(Json json) => Property(
@@ -405,4 +470,42 @@ class Property {
     'createdAt': dateToJson(createdAt),
     'updatedAt': dateToJson(updatedAt),
   };
+}
+
+const _keep = Object();
+
+/// What an owner saves from the listing editor: a [Property] without its id, owner,
+/// status and counters. Same as `PropertyDraft` on the website.
+class PropertyDraft {
+  const PropertyDraft({
+    required this.name,
+    required this.type,
+    required this.category,
+    required this.description,
+    required this.location,
+    required this.terms,
+    required this.rooms,
+    required this.amenities,
+    required this.rules,
+    required this.photos,
+    required this.floorAreaSqm,
+    required this.genderPolicy,
+    required this.furnishing,
+  });
+
+  final String name;
+  final PropertyType type;
+  final PropertyCategory category;
+  final String description;
+  final PropertyLocation location;
+  final RentalTerms terms;
+
+  /// Rooms added in the editor have an empty id until the service assigns one.
+  final List<Room> rooms;
+  final List<Amenity> amenities;
+  final HouseRules rules;
+  final List<PropertyPhoto> photos;
+  final double? floorAreaSqm;
+  final GenderPolicy genderPolicy;
+  final Furnishing furnishing;
 }

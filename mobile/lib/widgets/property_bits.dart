@@ -211,7 +211,7 @@ class VerifiedPhotoBadge extends StatelessWidget {
   );
 }
 
-enum BadgeTone { navy, coral, success, warning, neutral }
+enum BadgeTone { navy, coral, success, warning, danger, neutral }
 
 /// A small tinted label: "Verified listing", "For students", "3 slots open".
 class StatusBadge extends StatelessWidget {
@@ -228,6 +228,7 @@ class StatusBadge extends StatelessWidget {
       BadgeTone.coral => (AppColors.peach, AppColors.coral800),
       BadgeTone.success => (AppColors.successSoft, AppColors.success),
       BadgeTone.warning => (AppColors.warningSoft, AppColors.warning),
+      BadgeTone.danger => (AppColors.dangerSoft, AppColors.danger),
       BadgeTone.neutral => (AppColors.page, AppColors.inkSoft),
     };
     return Container(

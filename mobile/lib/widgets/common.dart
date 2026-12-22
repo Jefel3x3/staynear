@@ -1,3 +1,5 @@
+import 'dart:io' show File;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -44,8 +46,12 @@ class Avatar extends StatelessWidget {
 }
 
 /// Listing photos are bundled assets in the demo and web URLs once the backend exists.
-ImageProvider imageProvider(String url) =>
-    url.startsWith('assets/') ? AssetImage(url) : NetworkImage(url) as ImageProvider;
+/// Bundled `assets/` images, web URLs, or photos picked on this phone (a file path).
+ImageProvider imageProvider(String url) {
+  if (url.startsWith('assets/')) return AssetImage(url);
+  if (url.startsWith('http://') || url.startsWith('https://')) return NetworkImage(url);
+  return FileImage(File(url.startsWith('file://') ? Uri.parse(url).toFilePath() : url));
+}
 
 /// Uppercase grey label used above groups and in detail tables: "MY RENTING", "BUDGET".
 class FieldLabel extends StatelessWidget {

@@ -99,6 +99,7 @@ class User {
     Object? avatarUrl = _keep,
     Object? renterProfile = _keep,
     bool? ownerEnabled,
+    VerificationStatus? ownerVerificationStatus,
     bool? emailVerified,
     DateTime? updatedAt,
   }) => User(
@@ -110,7 +111,7 @@ class User {
     city: city == _keep ? this.city : city as String?,
     accountStatus: accountStatus,
     ownerEnabled: ownerEnabled ?? this.ownerEnabled,
-    ownerVerificationStatus: ownerVerificationStatus,
+    ownerVerificationStatus: ownerVerificationStatus ?? this.ownerVerificationStatus,
     isAdmin: isAdmin,
     renterProfile: renterProfile == _keep ? this.renterProfile : renterProfile as RenterProfile?,
     emailVerified: emailVerified ?? this.emailVerified,

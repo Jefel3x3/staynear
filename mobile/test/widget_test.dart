@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:staynear/app.dart';
+import 'package:staynear/models/activity.dart';
 import 'package:staynear/models/enums.dart';
 import 'package:staynear/models/property.dart';
 import 'package:staynear/models/search.dart';
@@ -18,6 +19,7 @@ import 'package:staynear/state/favorites.dart';
 import 'package:staynear/state/session.dart';
 import 'package:staynear/utils/filter_properties.dart';
 import 'package:staynear/utils/format.dart';
+import 'package:staynear/utils/listing_form.dart';
 import 'package:staynear/utils/validators.dart';
 import 'package:staynear/widgets/auth_widgets.dart';
 
@@ -346,7 +348,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Owner'));
       await tester.pumpAndSettle();
-      expect(find.text('Overview comes in phase 5'), findsOneWidget);
+      expect(find.text('Hi, Ramon'), findsOneWidget);
 
       // Switch to renting from the menu, and back.
       await tester.tap(find.byTooltip('Menu'));
@@ -489,7 +491,7 @@ void main() {
       await tapAndSettle(tester, find.text('Confirm my email'));
       expect(find.text('Email verified'), findsOneWidget);
       await tapAndSettle(tester, find.text('Continue'));
-      expect(find.text('Overview comes in phase 5'), findsOneWidget);
+      expect(find.text('Hi, Lea'), findsOneWidget);
 
       await tapAndSettle(tester, find.byTooltip('Menu'));
       expect(find.text('Lea Santos'), findsOneWidget);
@@ -764,6 +766,259 @@ void main() {
       expect(db.userById('u-andrea')!.phoneNumber, '+63 917 555 0142');
       expect(container.read(sessionProvider).user!.phoneNumber, '+63 917 555 0142');
       expect(find.text('+63 917 555 0142'), findsOneWidget);
+      await letSnackBarsGo(tester);
+    });
+  });
+
+  group('owner services', () {
+    test('a listing goes from draft to review, is copied, then deleted', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      final values = ListingValues.empty;
+      expect(listingErrors(values).keys, containsAll([ListingField.name, ListingField.pin, ListingField.rooms]));
+
+      final draft = await services.properties.create(
+        'u-ramon',
+        ListingValues(
+          name: 'Banilad Bedspace',
+          type: values.type,
+          category: values.category,
+          genderPolicy: values.genderPolicy,
+          furnishing: values.furnishing,
+          floorArea: '',
+          description: '',
+          province: '',
+          city: '',
+          barangay: '',
+          street: '',
+          landmark: '',
+          pin: null,
+          rooms: const [],
+          monthlyRent: '5000',
+          securityDeposit: '5000',
+          advancePayment: '5000',
+          minimumStay: '6',
+          amenities: const {},
+          hasCurfew: false,
+          curfewTime: '22:00',
+          visitors: values.visitors,
+          pets: values.pets,
+          smoking: values.smoking,
+          otherRules: '',
+          photos: const [],
+        ).toDraft(db.places.cities),
+        submit: false,
+      );
+      expect(draft.status, ListingStatus.draft);
+      expect(draft.ownerId, 'u-ramon');
+      expect(isReadyToSubmit(draft), isFalse);
+      expect((await services.properties.listByOwner('u-ramon')).first.id, draft.id);
+
+      // A complete listing goes to review, since the demo asks for it.
+      final live = db.properties.firstWhere((p) => p.id == 'sn-001');
+      expect(isReadyToSubmit(live), isTrue);
+      final sent = await services.properties.update(draft.id, live.draft, submit: true);
+      expect(sent.status, ListingStatus.pending);
+      expect(sent.rooms.every((r) => r.id.isNotEmpty), isTrue);
+
+      final copy = await services.properties.duplicate('sn-002');
+      expect(copy.name, 'Lahug Garden Studios (copy)');
+      expect(copy.status, ListingStatus.draft);
+      expect(copy.rooms.every((r) => r.occupied == 0 && r.status == RoomStatus.available), isTrue);
+
+      expect(db.favorites['u-andrea'], contains('sn-002'));
+      await services.properties.delete('sn-002');
+      expect(db.propertyById('sn-002'), isNull);
+      expect(db.favorites['u-andrea'], isNot(contains('sn-002')));
+    });
+
+    test('a full room closes itself, and savers hear when one opens', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      final p = db.propertyById('sn-002')!;
+      final reserved = p.rooms.firstWhere((r) => r.status == RoomStatus.reserved);
+
+      final full = await services.rooms.save(p.id, reserved.copyWith(status: RoomStatus.available, occupied: 2));
+      expect(full.rooms.firstWhere((r) => r.id == reserved.id).status, RoomStatus.full);
+
+      final opened = await services.rooms.save(p.id, reserved.copyWith(status: RoomStatus.available, occupied: 1));
+      expect(opened.rooms.firstWhere((r) => r.id == reserved.id).status, RoomStatus.available);
+      final notice = db.notifications.firstWhere((n) => n.title == '${reserved.name} at ${p.name} is free again');
+      expect(notice.userId, 'u-andrea');
+
+      final added = await services.rooms.save(p.id, emptyRoom.copyWith(name: 'Room 9'));
+      expect(added.rooms.last.id, isNotEmpty);
+      final removed = await services.rooms.remove(p.id, added.rooms.last.id);
+      expect(removed.rooms.any((r) => r.name == 'Room 9'), isFalse);
+
+      expect(roomErrors(name: '', price: '100', capacity: '2', occupied: '3'), {
+        'name': 'Name the room, e.g. “Room 2A”.',
+        'price': 'At least ₱500.',
+        'occupied': 'Can’t be more than the capacity.',
+      });
+    });
+
+    test('verification needs documents and puts the owner in review', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      await services.users.enableOwner('u-andrea');
+      expect(
+        () => services.verification.submit(
+          kind: VerificationKind.owner,
+          subjectId: 'u-andrea',
+          submittedBy: 'u-andrea',
+          documents: const [],
+        ),
+        throwsA(isA<ServiceException>()),
+      );
+      await services.verification.submit(
+        kind: VerificationKind.owner,
+        subjectId: 'u-andrea',
+        submittedBy: 'u-andrea',
+        documents: const [VerificationDocument(label: 'Government ID', fileName: 'id.jpg')],
+      );
+      expect((await services.users.getById('u-andrea'))!.ownerVerificationStatus, VerificationStatus.pending);
+      final requests = await services.verification.listForSubmitter('u-andrea');
+      expect(requests.single.documents.single.fileName, 'id.jpg');
+
+      await services.verification.submit(
+        kind: VerificationKind.property,
+        subjectId: 'sn-004',
+        submittedBy: 'u-ramon',
+        documents: const [VerificationDocument(label: 'Barangay permit', fileName: 'permit.pdf')],
+      );
+      expect(db.propertyById('sn-004')!.verificationStatus, VerificationStatus.pending);
+    });
+
+    test('owners see a renter’s card only after an inquiry, and the phone once accepted', () async {
+      final db = loadDb();
+      final services = Services.demo(db);
+      final accepted = await services.users.getRenterCard('u-andrea', 'u-ramon');
+      expect(accepted?.fullName, isNotEmpty);
+      expect(accepted?.phoneNumber, isNotNull);
+      final pending = await services.users.getRenterCard('u-paolo', 'u-ramon');
+      expect(pending, isNotNull);
+      expect(pending?.phoneNumber, isNull);
+      final stranger = db.users.firstWhere(
+        (u) => u.ownerEnabled && u.id != 'u-ramon' && !db.inquiries.any((i) => i.renterId == 'u-paolo'),
+        orElse: () => db.users.firstWhere((u) => u.id == 'u-bea'),
+      );
+      expect(await services.users.getRenterCard('u-paolo', stranger.id), isNull);
+    });
+  });
+
+  group('owner screens', () {
+    late DemoDb db;
+
+    Future<ProviderContainer> signedInAsRamon(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      db = loadDb();
+      await tester.pumpWidget(
+        ProviderScope(overrides: [servicesProvider.overrideWithValue(Services.demo(db))], child: const StayNearApp()),
+      );
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(tester.element(find.byType(StayNearApp)));
+      // Not awaited directly: the mock's delay only passes as the test clock is pumped.
+      final signIn = container.read(sessionProvider.notifier).signInAsDemo('u-ramon');
+      await tester.pump();
+      await tester.pumpAndSettle();
+      await signIn;
+      container.read(routerProvider).go(Routes.ownerHome);
+      await tester.pumpAndSettle();
+      return container;
+    }
+
+    Future<void> open(WidgetTester tester, ProviderContainer container, String path) async {
+      container.read(routerProvider).push(path);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> letSnackBarsGo(WidgetTester tester) async {
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the overview counts the listings and lists what needs doing', (tester) async {
+      await signedInAsRamon(tester);
+      expect(find.text('Hi, Ramon'), findsOneWidget);
+      expect(find.text('Live listings'), findsOneWidget);
+      expect(find.text('3 inquiries waiting for your answer'), findsOneWidget);
+      expect(find.text('Kamputhaw Room for Rent needs changes before it can go live'), findsOneWidget);
+      expect(find.text('Mabolo Shared House is still a draft'), findsOneWidget);
+      await letSnackBarsGo(tester);
+    });
+
+    testWidgets('an inquiry is accepted from the Inquiries tab', (tester) async {
+      await signedInAsRamon(tester);
+      await tapAndSettle(tester, find.byTooltip('Inquiries'));
+      expect(find.textContaining('Waiting for you'), findsWidgets);
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Accept').first);
+      expect(find.textContaining('’s inquiry?'), findsOneWidget);
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Accept').last);
+      expect(find.textContaining('They get a message in the chat.'), findsOneWidget);
+      expect(db.inquiries.where((i) => i.status == InquiryStatus.accepted), hasLength(2));
+      await letSnackBarsGo(tester);
+    });
+
+    testWidgets('a new listing is saved as a draft, then deleted from My properties', (tester) async {
+      final container = await signedInAsRamon(tester);
+      await letSnackBarsGo(tester);
+      await open(tester, container, Routes.ownerNewProperty);
+      expect(find.text('Add a property'), findsOneWidget);
+      expect(find.text('2 of 6 sections complete'), findsOneWidget);
+
+      await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Save draft'));
+      expect(find.text('Name the place before saving the draft.'), findsOneWidget);
+      expect(find.text('Give the place a name of at least 3 characters.'), findsOneWidget);
+
+      await tester.enterText(find.widgetWithText(TextField, 'Listing name'), 'Banilad Bedspace');
+      await tester.pump();
+      await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Save draft'));
+      expect(find.textContaining('Draft saved'), findsOneWidget);
+      final saved = db.properties.firstWhere((p) => p.name == 'Banilad Bedspace');
+      expect(saved.status, ListingStatus.draft);
+      expect(find.text('Edit listing'), findsOneWidget);
+      expect(find.text('All changes saved'), findsOneWidget);
+
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Submit for review'));
+      expect(find.textContaining('Some details are missing. Start with “Basics”'), findsOneWidget);
+      expect(find.text('Write at least 40 characters: what’s nearby, what’s shared, who it suits.'), findsOneWidget);
+      await letSnackBarsGo(tester);
+
+      await open(tester, container, Routes.ownerProperties);
+      expect(find.text('My properties'), findsOneWidget);
+      await tapAndSettle(tester, find.byTooltip('More actions for Banilad Bedspace'));
+      await tapAndSettle(tester, find.text('Delete'));
+      expect(find.text('Delete Banilad Bedspace?'), findsOneWidget);
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Delete listing'));
+      expect(find.text('Banilad Bedspace was deleted'), findsOneWidget);
+      expect(db.properties.any((p) => p.name == 'Banilad Bedspace'), isFalse);
+      await letSnackBarsGo(tester);
+    });
+
+    testWidgets('a room is added from the Rooms page', (tester) async {
+      final container = await signedInAsRamon(tester);
+      await letSnackBarsGo(tester);
+      await open(tester, container, Routes.ownerRooms);
+      expect(find.text('Slots taken'), findsOneWidget);
+      await tapAndSettle(tester, find.widgetWithText(TextButton, 'Add room').first);
+      expect(find.text('Add a room'), findsOneWidget);
+
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Add room'));
+      expect(find.text('Name the room, e.g. “Room 2A”.'), findsOneWidget);
+      await tester.enterText(find.widgetWithText(TextField, 'Room name'), 'Room 9');
+      await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Add room'));
+      expect(find.textContaining('Room 9 added to'), findsOneWidget);
+      expect(db.properties.where((p) => p.rooms.any((r) => r.name == 'Room 9')), hasLength(1));
       await letSnackBarsGo(tester);
     });
   });

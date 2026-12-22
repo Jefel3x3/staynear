@@ -107,6 +107,7 @@ class SelectField<T> extends StatelessWidget {
     required this.items,
     required this.onChanged,
     this.helperText,
+    this.errorText,
   });
 
   final String label;
@@ -114,13 +115,20 @@ class SelectField<T> extends StatelessWidget {
   final List<(T, String)> items;
   final ValueChanged<T> onChanged;
   final String? helperText;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) => DropdownButtonFormField<T>(
     initialValue: value,
     isExpanded: true,
     style: selectStyle(context),
-    decoration: InputDecoration(labelText: label, helperText: helperText, helperMaxLines: 2),
+    decoration: InputDecoration(
+      labelText: label,
+      helperText: helperText,
+      helperMaxLines: 2,
+      errorText: errorText,
+      errorMaxLines: 2,
+    ),
     items: [
       for (final (v, l) in items)
         DropdownMenuItem(

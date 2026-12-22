@@ -83,7 +83,27 @@ abstract interface class PropertyService {
   /// Counts a visit to a live listing. Owners don't count.
   Future<void> recordView(String id, String? viewerId);
   Future<List<Property>> getMany(List<String> ids);
+
+  /// The owner's listings, most recently changed first.
   Future<List<Property>> listByOwner(String ownerId);
+
+  /// Saves a new listing. With [submit] it goes to review (or straight live when the
+  /// platform doesn't review listings); without, it stays a private draft.
+  Future<Property> create(String ownerId, PropertyDraft draft, {required bool submit});
+  Future<Property> update(String id, PropertyDraft draft, {required bool submit});
+
+  /// A private draft copy with empty rooms.
+  Future<Property> duplicate(String id);
+
+  /// Also drops it from everyone's saved places.
+  Future<void> delete(String id);
+}
+
+abstract interface class RoomService {
+  /// Adds the room when its id is empty, else replaces it. Renters who saved the place
+  /// are notified when a room opens up.
+  Future<Property> save(String propertyId, Room room);
+  Future<Property> remove(String propertyId, String roomId);
 }
 
 /* ---------- Favorites & recently viewed ---------- */

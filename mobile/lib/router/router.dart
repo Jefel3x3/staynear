@@ -7,14 +7,22 @@ import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 import '../models/enums.dart';
 import '../screens/account_screen.dart';
 import '../screens/explore_screen.dart';
+import '../screens/list_your_property_screen.dart';
+import '../screens/listing_editor_screen.dart';
 import '../screens/map_screen.dart';
 import '../screens/menu_screen.dart';
+import '../screens/owner_inquiries_screen.dart';
+import '../screens/owner_overview_screen.dart';
+import '../screens/owner_properties_screen.dart';
+import '../screens/owner_rooms_screen.dart';
+import '../screens/owner_verification_screen.dart';
 import '../screens/password_reset_screens.dart';
 import '../screens/placeholder_screen.dart';
 import '../screens/property_screen.dart';
 import '../screens/recent_screen.dart';
 import '../screens/register_screen.dart';
 import '../screens/renter_inquiries_screen.dart';
+import '../screens/renter_profile_screen.dart';
 import '../screens/saved_screen.dart';
 import '../screens/sign_in_screen.dart';
 import '../screens/verify_email_screen.dart';
@@ -118,26 +126,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell, tabs: _ownerTabs),
         branches: [
-          _branch(
-            Routes.ownerHome,
-            () => const PlaceholderScreen(
-              title: 'Overview',
-              icon: LucideIcons.house,
-              phase: 5,
-              description: 'Your listings, new inquiries and tasks at a glance.',
-              isTabRoot: true,
-            ),
-          ),
-          _branch(
-            Routes.ownerInquiries,
-            () => const PlaceholderScreen(
-              title: 'Inquiries',
-              icon: LucideIcons.userCheck,
-              phase: 5,
-              description: 'Renters’ inquiries, ready to accept or decline.',
-              isTabRoot: true,
-            ),
-          ),
+          _branch(Routes.ownerHome, () => const OwnerOverviewScreen()),
+          _branch(Routes.ownerInquiries, () => const OwnerInquiriesScreen()),
           _branch(
             Routes.ownerMessages,
             () => const PlaceholderScreen(
@@ -207,23 +197,26 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: RenterInquiriesScreen(),
         ),
       ),
-      _soon(Routes.ownerProperties, 'My properties', LucideIcons.building, 5, 'Every listing you own and its status.'),
-      _soon(Routes.ownerNewProperty, 'Add property', LucideIcons.plus, 5, 'List a place in a few steps.'),
-      _soon(Routes.ownerRooms, 'Rooms', LucideIcons.bedDouble, 5, 'Prices, beds and availability per room.'),
-      _soon(
-        Routes.ownerVerification,
-        'Verification',
-        LucideIcons.shieldCheck,
-        5,
-        'Send your documents for the verified badge.',
+      // Owner pages: the workspace redirect keeps renters and guests out.
+      GoRoute(path: Routes.ownerProperties, builder: (context, state) => const OwnerPropertiesScreen()),
+      GoRoute(path: Routes.ownerNewProperty, builder: (context, state) => const ListingEditorScreen()),
+      GoRoute(
+        path: '/owner/properties/:id/edit',
+        builder: (context, state) => ListingEditorScreen(id: state.pathParameters['id']),
       ),
-      _soon(
-        Routes.listYourProperty,
-        'List your property',
-        LucideIcons.plus,
-        5,
-        'Turn on the owner side of your account.',
+      GoRoute(path: Routes.ownerRooms, builder: (context, state) => const OwnerRoomsScreen()),
+      GoRoute(path: Routes.ownerVerification, builder: (context, state) => const OwnerVerificationScreen()),
+      GoRoute(
+        path: '/renters/:id',
+        builder: (context, state) => SignInGate(
+          title: 'Renter profile',
+          heading: 'Sign in to see this profile',
+          icon: LucideIcons.userRound,
+          reason: 'Owners see renter profiles when they get an inquiry.',
+          child: RenterProfileScreen(renterId: state.pathParameters['id']!),
+        ),
       ),
+      GoRoute(path: Routes.listYourProperty, builder: (context, state) => const ListYourPropertyScreen()),
       _soon(Routes.about, 'About', LucideIcons.info, 7, 'What StayNear is and who it’s for.'),
       _soon(Routes.faq, 'Questions & answers', LucideIcons.circleHelp, 7, 'Answers for renters and owners.'),
       _soon(Routes.contact, 'Contact us', LucideIcons.mail, 7, 'Send the StayNear team a message.'),

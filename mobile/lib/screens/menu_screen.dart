@@ -51,7 +51,7 @@ class MenuScreen extends ConsumerWidget {
             title: 'Browse',
             children: [
               const _Link('Map view', LucideIcons300.map, Routes.map),
-              if (user != null && !user.ownerEnabled)
+              if (user == null || !user.ownerEnabled)
                 const _Link('List your property', LucideIcons300.plus, Routes.listYourProperty),
             ],
           ),

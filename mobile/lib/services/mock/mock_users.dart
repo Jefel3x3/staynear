@@ -61,7 +61,28 @@ class MockUserService implements UserService {
   }
 
   @override
-  Future<RenterCard?> getRenterCard(String renterId, String viewerId) => throw UnimplementedError('Phase 5');
+  Future<RenterCard?> getRenterCard(String renterId, String viewerId) async {
+    await _db.simulate();
+    final renter = _db.userById(renterId);
+    final viewer = _db.userById(viewerId);
+    if (renter == null || viewer == null) return null;
+    // Mirrors the rule the backend must enforce: only the renter, admins, and owners
+    // who received an inquiry from this renter may see the profile.
+    final asked = _db.inquiries.where((i) => i.renterId == renterId && i.ownerId == viewerId);
+    if (renterId != viewerId && !viewer.isAdmin && asked.isEmpty) return null;
+    // The phone number only after the owner accepted one of their inquiries.
+    final showPhone = renterId == viewerId || asked.any((i) => i.status == InquiryStatus.accepted);
+    return RenterCard(
+      id: renter.id,
+      fullName: renter.fullName,
+      avatarUrl: renter.avatarUrl,
+      city: renter.city,
+      memberSince: renter.createdAt,
+      emailVerified: renter.emailVerified,
+      profile: renter.renterProfile,
+      phoneNumber: showPhone ? renter.phoneNumber : null,
+    );
+  }
 
   @override
   Future<User> update(String id, {String? fullName, String? phoneNumber, String? city, String? avatarUrl}) async {
